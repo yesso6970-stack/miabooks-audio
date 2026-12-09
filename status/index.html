@@ -125,6 +125,7 @@ nav.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:
 .grid-kdp .lhead,.grid-kdp .row{grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr) minmax(0,1.1fr) 68px minmax(0,.8fr) minmax(0,1.5fr)}
 
 .c-title b{display:block; font-size:14px; font-weight:800; letter-spacing:-.01em; color:var(--navy); word-break:keep-all}
+.c-title .no{display:inline-block; min-width:1.55em; margin-right:.3em; color:var(--gold); font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:0}
 .c-title .s{display:block; font-size:11.5px; color:var(--muted); margin-top:2px}
 .c-isbn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; color:#4A4D53; word-break:break-all; padding-top:2px}
 .c-price{font-size:13px; font-weight:700; color:var(--navy); text-align:left; white-space:nowrap; padding-top:1px; font-variant-numeric:tabular-nums}
@@ -190,6 +191,7 @@ footer .upd{color:#6E6A63; font-weight:700}
   .c-title{display:block !important}
   .c-title::before{display:none}
   .c-title b{font-size:15px}
+  .c-title .no{min-width:1.6em}
   .c-price{font-weight:700}
   .c-note{font-size:12.5px}
   .c-note::before{align-self:flex-start}
@@ -433,10 +435,11 @@ const state = { paper:{f:"all",q:""}, ebook:{f:"all",q:""}, kdp:{f:"all",q:""} }
 
 const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-function rowHTML(tab,r){
+function rowHTML(tab,r,n){
+  const no = `<span class="no">${n}.</span>`;
   if(tab==="kdp"){
     return `<div class="row" role="row">
-      <div class="c-title" role="cell" data-label="도서"><b>${esc(r.title)}</b></div>
+      <div class="c-title" role="cell" data-label="도서"><b>${no}${esc(r.title)}</b></div>
       <div class="c-store" role="cell" data-label="판본"><b>${esc(r.fmt)}</b></div>
       <div class="c-isbn" role="cell" data-label="ASIN / ISBN">${esc(r.id)}</div>
       <div class="c-price" role="cell" data-label="정가">${esc(r.price)}</div>
@@ -445,7 +448,7 @@ function rowHTML(tab,r){
     </div>`;
   }
   return `<div class="row" role="row">
-    <div class="c-title" role="cell"><b>${esc(r.title)}</b><span class="s">${esc(r.sub)}</span></div>
+    <div class="c-title" role="cell"><b>${no}${esc(r.title)}</b><span class="s">${esc(r.sub)}</span></div>
     <div class="c-isbn" role="cell" data-label="ISBN">${esc(r.isbn)}</div>
     <div class="c-price" role="cell" data-label="정가">${esc(r.price)}</div>
     <div class="c-store" role="cell" data-label="판매처"><b>${esc(r.store)}</b><span class="s">${esc(r.sid)}</span></div>
@@ -457,9 +460,9 @@ function rowHTML(tab,r){
 function render(tab){
   const cfg = CFG[tab], st = state[tab];
   const q = st.q.trim().toLowerCase();
-  const rows = cfg.rows.filter(r => cfg.match(r,st.f) && (!q || cfg.fields(r).toLowerCase().includes(q)));
+  const rows = cfg.rows.map((r,i)=>({r, n:i+1})).filter(o => cfg.match(o.r,st.f) && (!q || cfg.fields(o.r).toLowerCase().includes(q)));
   const box = document.getElementById("rows-"+tab);
-  box.innerHTML = rows.length ? rows.map(r=>rowHTML(tab,r)).join("")
+  box.innerHTML = rows.length ? rows.map(o=>rowHTML(tab,o.r,o.n)).join("")
     : `<div class="empty">조건에 맞는 책이 없습니다.</div>`;
   const total = cfg.rows.length;
   document.getElementById("count-"+tab).innerHTML =
