@@ -473,6 +473,10 @@ try{ const saved = localStorage.getItem("miaStatusTab"); if(saved && CFG[saved])
 const hash = (location.hash||"").replace("#","");
 if(CFG[hash]) start = hash;
 showTab(start);
+window.addEventListener("hashchange", ()=>{
+  const h = (location.hash||"").replace("#","");
+  if(CFG[h]) showTab(h);
+});
 </script>
 </body>
 </html>
