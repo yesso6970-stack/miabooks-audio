@@ -120,8 +120,8 @@ nav.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:
 .row{border-bottom:1px solid #F0E9DC}
 .row:last-child{border-bottom:0}
 .row:nth-child(even){background:#FDFBF7}
-.grid-paper .lhead,.grid-paper .row{grid-template-columns:minmax(0,2.05fr) minmax(0,1.05fr) 82px minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.5fr)}
-.grid-ebook .lhead,.grid-ebook .row{grid-template-columns:minmax(0,2.05fr) minmax(0,1.05fr) 82px minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.5fr)}
+.grid-paper .lhead,.grid-paper .row{grid-template-columns:minmax(0,2.0fr) minmax(0,1.0fr) 104px minmax(0,.85fr) minmax(0,1.05fr) minmax(0,1.45fr)}
+.grid-ebook .lhead,.grid-ebook .row{grid-template-columns:minmax(0,2.0fr) minmax(0,1.0fr) 104px minmax(0,.85fr) minmax(0,1.05fr) minmax(0,1.45fr)}
 .grid-kdp .lhead,.grid-kdp .row{grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr) minmax(0,1.1fr) 68px minmax(0,.8fr) minmax(0,1.5fr)}
 
 .c-title b{display:block; font-size:14px; font-weight:800; letter-spacing:-.01em; color:var(--navy); word-break:keep-all}
@@ -129,6 +129,7 @@ nav.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:
 .c-title .s{display:block; font-size:11.5px; color:var(--muted); margin-top:2px}
 .c-isbn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; color:#4A4D53; word-break:break-all; padding-top:2px}
 .c-price{font-size:13px; font-weight:700; color:var(--navy); text-align:left; white-space:nowrap; padding-top:1px; font-variant-numeric:tabular-nums}
+.c-price .s{display:block; font-size:10.5px; font-weight:700; color:var(--muted); margin-top:2px; letter-spacing:-.01em; white-space:normal; line-height:1.3}
 .c-store b{display:block; font-size:12.5px; font-weight:700; color:#3C4048}
 .c-store .s{display:block; font-size:11px; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; word-break:break-all; margin-top:1px}
 .c-status .s{display:block; font-size:11px; color:var(--muted); margin-top:4px}
@@ -155,7 +156,7 @@ footer .upd{color:#6E6A63; font-weight:700}
   .summary{grid-template-columns:repeat(2,1fr)}
   .grid-paper .lhead,.grid-paper .row,
   .grid-ebook .lhead,.grid-ebook .row,
-  .grid-kdp .lhead,.grid-kdp .row{grid-template-columns:minmax(0,1.85fr) minmax(0,1.02fr) 78px minmax(0,.95fr) minmax(0,1.1fr) minmax(0,1.4fr)}
+  .grid-kdp .lhead,.grid-kdp .row{grid-template-columns:minmax(0,1.8fr) minmax(0,1.0fr) 104px minmax(0,.9fr) minmax(0,1.05fr) minmax(0,1.35fr)}
   .lhead,.row{padding:10px 12px; gap:8px}
 }
 @media (max-width:760px){
@@ -262,6 +263,7 @@ footer .upd{color:#6E6A63; font-weight:700}
       <p class="desc">부크크 POD 종이책은 국립중앙도서관 납본 대상입니다. 온라인 <b>납본신청</b> 후 책 2부를 <b>대한출판문화협회</b>로 등기 발송합니다(발행일로부터 30일 이내).</p>
       <p class="links">바로가기 · <a href="https://bookk.co.kr" target="_blank" rel="noopener">부크크 서재</a> · <a href="https://seoji.nl.go.kr" target="_blank" rel="noopener">국립중앙도서관 ISBN·납본</a></p>
     </div>
+    <div class="notice">표시된 정가는 <b>부크크에 등록된 종이책 판매가</b>입니다. 정가 아래 작은 글씨는 같은 책의 <b>전자책 정가</b>입니다. (2026-12-10 05:40 부크크 작가서재·오픈서재 화면 확인값)</div>
     <div class="toolbar">
       <div class="search">
         <label class="sr-only" for="q-paper" style="position:absolute;left:-9999px">종이책 검색</label>
@@ -272,7 +274,7 @@ footer .upd{color:#6E6A63; font-weight:700}
     </div>
     <div class="list grid-paper" id="list-paper" role="table" aria-label="종이책 납본 현황">
       <div class="lhead" role="row">
-        <div role="columnheader">도서</div><div role="columnheader">종이 ISBN</div><div role="columnheader">정가</div>
+        <div role="columnheader">도서</div><div role="columnheader">종이 ISBN</div><div role="columnheader">종이책 정가</div>
         <div role="columnheader">부크크</div><div role="columnheader">납본 상태</div><div role="columnheader">다음 할 일</div>
       </div>
       <div id="rows-paper"></div>
@@ -287,6 +289,7 @@ footer .upd{color:#6E6A63; font-weight:700}
       <p class="desc">유페이퍼 전자책은 <b>대한출판문화협회 전자책 납본</b>으로 접수합니다(PDF 업로드). 보상금은 검수 후 보통 2달 이내 입금되고, 지급 전 면세 전자계산서를 발행합니다.</p>
       <p class="links">바로가기 · <a href="https://napbon.kpa21.or.kr" target="_blank" rel="noopener">전자책 납본(출협)</a> · <a href="https://upaper.kr" target="_blank" rel="noopener">유페이퍼</a></p>
     </div>
+    <div class="notice">표시된 정가는 <b>유페이퍼에 등록된 전자책 판매가</b>입니다. 정가 아래 작은 글씨는 같은 책의 <b>종이책 정가</b>입니다. 종이책과 전자책은 정가가 다릅니다 — 예) 《붉은 산수유야》 종이 18,000원 / 전자 12,000원. (2026-12-10 05:40 유페이퍼 관리자 화면 확인값)</div>
     <div class="toolbar">
       <div class="search">
         <label class="sr-only" for="q-ebook" style="position:absolute;left:-9999px">전자책 검색</label>
@@ -297,7 +300,7 @@ footer .upd{color:#6E6A63; font-weight:700}
     </div>
     <div class="list grid-ebook" id="list-ebook" role="table" aria-label="전자책 납본 현황">
       <div class="lhead" role="row">
-        <div role="columnheader">도서</div><div role="columnheader">전자 ISBN</div><div role="columnheader">정가</div>
+        <div role="columnheader">도서</div><div role="columnheader">전자 ISBN</div><div role="columnheader">전자책 정가</div>
         <div role="columnheader">유페이퍼</div><div role="columnheader">전자책 납본</div><div role="columnheader">다음 할 일</div>
       </div>
       <div id="rows-ebook"></div>
@@ -335,80 +338,80 @@ footer .upd{color:#6E6A63; font-weight:700}
 </main>
 
 <footer>
-  <div class="upd">마지막 업데이트: 2026-12-09 KST</div>
+  <div class="upd">마지막 업데이트: 2026-12-10 05:40 KST</div>
   <div>도서출판 미아북스 · 납본·출간 내부 관리 페이지 (검색엔진 비노출)</div>
-  <div>종이책 납본 상태는 12-09 등기 발송분, 전자책 접수 상태는 대한출판문화협회 화면, KDP 상태는 12-09 20:45 기준 책장 확인값입니다.</div>
+  <div>정가는 2026-12-10 05:40 부크크 작가서재·유페이퍼 관리자·KDP 책장 화면에서 1권씩 대조한 값입니다. 종이책 납본 상태는 12-09 등기 발송분, 전자책 접수 상태는 대한출판문화협회 화면, KDP 상태는 12-10 05:35 기준 책장 확인값입니다.</div>
 </footer>
 
 <script>
 const PAPER = [
-  {stage:"done", title:"붉은 산수유야", sub:"시집 · 발행 2026-11-30", isbn:"979-11-223097-0-6", price:"18,000원", store:"판매중", sid:"693002", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 18,000원 청구 · 기한 12-30"},
-  {stage:"done", title:"미루와 빨간 사과", sub:"미루 그림동화 1권 · 발행 2026-11-30", isbn:"979-11-223097-2-0", price:"18,000원", store:"판매중", sid:"692996", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 18,000원 청구 · 기한 12-30"},
-  {stage:"done", title:"아기 토끼와 놀아요", sub:"미루 그림동화 2권 · 발행 2026-11-30", isbn:"979-11-223097-4-4", price:"18,000원", store:"판매중", sid:"700640", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 18,000원 청구 · 기한 12-30"},
-  {stage:"done", title:"내 비서 피클", sub:"실용·에세이 · 발행 2026-11-30", isbn:"979-11-223282-0-2", price:"18,000원", store:"판매중", sid:"705618", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 18,000원 청구 · 기한 12-30"},
-  {stage:"done", title:"Gemini Educator 합격 바이블", sub:"실용서 · 발행 2026-11-30", isbn:"979-11-223282-2-6", price:"18,000원", store:"판매중", sid:"705590", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 18,000원 청구 · 기한 12-30"},
-  {stage:"done", title:"왜 내 출판사를 내야 하는가?", sub:"실용서 212쪽 · 발행 2026-11-30", isbn:"979-11-223282-4-0", price:"22,000원", store:"판매중", sid:"705577", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 22,000원 청구 · 기한 12-30"},
-  {stage:"done", title:"한국어 이디엄 64 ①", sub:"어학 64표현 · 발행 2026-12-08", isbn:"979-11-223282-6-4", price:"19,000원", store:"판매중", sid:"705582", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 19,000원 청구"},
-  {stage:"done", title:"한국어 이디엄 64 ②", sub:"어학 64표현 · 발행 2026-12-08", isbn:"979-11-223282-8-8", price:"19,000원", store:"판매중", sid:"705579", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 19,000원 청구"},
-  {stage:"done", title:"플리, 수익이 되다", sub:"실용서 171쪽 · 발행 2026-11-30", isbn:"979-11-223097-8-2", price:"22,000원", store:"판매중", sid:"699141", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 22,000원 청구 · 기한 12-30"},
-  {stage:"done", title:"하루 만에 내 홈페이지 만들기", sub:"실용서 116쪽 · 발행 2026-12-10", isbn:"979-11-223484-0-8", price:"19,000원", store:"판매중", sid:"707631", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 19,000원 청구"},
+  {stage:"done", title:"붉은 산수유야", sub:"시집 · 발행 2026-11-30", isbn:"979-11-223097-0-6", price:"18,000원", psub:"전자 12,000원", store:"판매중", sid:"693002", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 18,000원 청구 · 기한 12-30"},
+  {stage:"done", title:"미루와 빨간 사과", sub:"미루 그림동화 1권 · 발행 2026-11-30", isbn:"979-11-223097-2-0", price:"18,000원", psub:"전자 12,000원", store:"판매중", sid:"692996", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 18,000원 청구 · 기한 12-30"},
+  {stage:"done", title:"아기 토끼와 놀아요", sub:"미루 그림동화 2권 · 발행 2026-11-30", isbn:"979-11-223097-4-4", price:"18,000원", psub:"전자 12,000원", store:"판매중", sid:"700640", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 18,000원 청구 · 기한 12-30"},
+  {stage:"done", title:"내 비서 피클", sub:"실용·에세이 · 발행 2026-11-30", isbn:"979-11-223282-0-2", price:"18,000원", psub:"전자 12,000원", store:"판매중", sid:"705618", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 18,000원 청구 · 기한 12-30"},
+  {stage:"done", title:"Gemini Educator 합격 바이블", sub:"실용서 · 발행 2026-11-30", isbn:"979-11-223282-2-6", price:"18,000원", psub:"전자 13,000원", store:"판매중", sid:"705590", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 18,000원 청구 · 기한 12-30"},
+  {stage:"done", title:"왜 내 출판사를 내야 하는가?", sub:"실용서 212쪽 · 발행 2026-11-30", isbn:"979-11-223282-4-0", price:"22,000원", psub:"전자 15,000원", store:"판매중", sid:"705577", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 22,000원 청구 · 기한 12-30"},
+  {stage:"done", title:"한국어 이디엄 64 ①", sub:"어학 64표현 · 발행 2026-12-08", isbn:"979-11-223282-6-4", price:"19,000원", psub:"전자 12,000원", store:"판매중", sid:"705582", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 19,000원 청구"},
+  {stage:"done", title:"한국어 이디엄 64 ②", sub:"어학 64표현 · 발행 2026-12-08", isbn:"979-11-223282-8-8", price:"19,000원", psub:"전자 12,000원", store:"판매중", sid:"705579", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 19,000원 청구"},
+  {stage:"done", title:"플리, 수익이 되다", sub:"실용서 171쪽 · 발행 2026-11-30", isbn:"979-11-223097-8-2", price:"22,000원", psub:"전자 15,000원", store:"판매중", sid:"699141", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 22,000원 청구 · 기한 12-30"},
+  {stage:"done", title:"하루 만에 내 홈페이지 만들기", sub:"실용서 116쪽 · 발행 2026-12-10", isbn:"979-11-223484-0-8", price:"19,000원", psub:"전자 14,000원", store:"판매중", sid:"707631", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 19,000원 청구"},
 
-  {stage:"second", title:"AI 음악으로 달러 벌기", sub:"실용서 114쪽 · 발행 2026-11-30", isbn:"979-11-223282-2-2", price:"18,000원", store:"판매중", sid:"709872", st:"⏳ 2차 납본 대상", ss:"아직 미발송", note:"실물 2부 주문 → 납본서 작성 → 등기 (기한 12-30)"},
-  {stage:"second", title:"미루의 전래동화 ① 콩쥐팥쥐", sub:"그림동화 · 발행 2026-12-11", isbn:"979-11-223484-8-4", price:"18,000원", store:"판매중", sid:"713509", st:"⏳ 2차 납본 대상", ss:"12-11 발행 후", note:"발행 후 실물 2부 → 등기 (기한 2027-01-10)"},
-  {stage:"second", title:"한국어 이디엄 64 ③", sub:"어학 64표현 · 발행 2026-12-08", isbn:"979-11-223484-4-6", price:"19,000원", store:"판매중", sid:"713897", st:"⏳ 2차 납본 대상", ss:"아직 미발송", note:"실물 2부 주문 → 등기 (기한 2027-01-07)"},
-  {stage:"second", title:"한국어 이디엄 64 ④", sub:"어학 64표현 · 발행 2026-12-08", isbn:"979-11-223484-6-0", price:"19,000원", store:"판매중", sid:"713890", st:"⏳ 2차 납본 대상", ss:"아직 미발송", note:"실물 2부 주문 → 등기 (기한 2027-01-07)"},
+  {stage:"second", title:"AI 음악으로 달러 벌기", sub:"실용서 114쪽 · 발행 2026-11-30", isbn:"979-11-223282-2-2", price:"18,000원", psub:"전자 12,000원", store:"판매중", sid:"709872", st:"⏳ 2차 납본 대상", ss:"아직 미발송", note:"실물 2부 주문 → 납본서 작성 → 등기 (기한 12-30)"},
+  {stage:"second", title:"미루의 전래동화 ① 콩쥐팥쥐", sub:"그림동화 · 발행 2026-12-11", isbn:"979-11-223484-8-4", price:"18,000원", psub:"전자 12,000원", store:"판매중", sid:"713509", st:"⏳ 2차 납본 대상", ss:"12-11 발행 후", note:"발행 후 실물 2부 → 등기 (기한 2027-01-10)"},
+  {stage:"second", title:"한국어 이디엄 64 ③", sub:"어학 64표현 · 발행 2026-12-08", isbn:"979-11-223484-4-6", price:"19,000원", psub:"전자 12,000원", store:"판매중", sid:"713897", st:"⏳ 2차 납본 대상", ss:"아직 미발송", note:"실물 2부 주문 → 등기 (기한 2027-01-07)"},
+  {stage:"second", title:"한국어 이디엄 64 ④", sub:"어학 64표현 · 발행 2026-12-08", isbn:"979-11-223484-6-0", price:"19,000원", psub:"전자 12,000원", store:"판매중", sid:"713890", st:"⏳ 2차 납본 대상", ss:"아직 미발송", note:"실물 2부 주문 → 등기 (기한 2027-01-07)"},
 
-  {stage:"plan", title:"무자본·무재고 디지털 굿즈로 수익 내기", sub:"실용서 A5 104쪽 · 4차 ISBN", isbn:"979-11-223749-0-2", price:"18,000원", store:"심사요청중", sid:"720396", st:"⬜ 미출간", ss:"12-08 재제출", note:"승인(12-10 10:04 확인) → 최종 입점 → 실물 2부 납본"},
-  {stage:"plan", title:"K-드라마처럼 말해요, 한국 여행 회화", sub:"여행 회화 158쪽 · 발행예정 12-16", isbn:"979-11-223749-2-6", price:"19,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"부크크 등록 전", note:"ISBN 완료(12-10~11 확인) → 확정판 → 부크크 등록"},
-  {stage:"plan", title:"4060 왕초보 AI·디지털 용어 100", sub:"실용서 214쪽 · 발행예정 12-16", isbn:"979-11-223749-4-0", price:"19,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"부크크 등록 전", note:"ISBN 완료(12-10~11 확인) → 확정판 → 부크크 등록"},
-  {stage:"plan", title:"4060 스마트폰·AI 실전 따라 하기 50", sub:"실용서 124쪽 · 발행예정 12-16", isbn:"979-11-223749-6-4", price:"19,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"부크크 등록 전", note:"ISBN 완료(12-10~11 확인) → 확정판 → 부크크 등록"},
-  {stage:"plan", title:"미루와 두 개의 상자", sub:"미루 그림동화 3권 · 출간 대기", isbn:"979-11-223097-6-8", price:"18,000원", store:"출간 대기", sid:"12-17 이후", st:"⬜ 미출간", ss:"4·5화 QR 12-17 공개", note:"12-17 이후 출간 → 실물 2부 납본"},
-  {stage:"concept", title:"내일의 이별이 들려", sub:"포스타입 연재 · 10화 완결 예정", isbn:"—", price:"—", store:"연재중", sid:"포스타입 1·2화 무료", st:"✍️ 연재중", ss:"기획·집필", note:"10화 완결 후 종이책 등록 → 실물 2부 납본"}
+  {stage:"plan", title:"무자본·무재고 디지털 굿즈로 수익 내기", sub:"실용서 A5 104쪽 · 4차 ISBN", isbn:"979-11-223749-0-2", price:"18,000원", psub:"전자 12,000원 · 승인 대기", store:"승인 완료", sid:"720396", st:"🔵 입점 전", ss:"12-09 부크크 승인", note:"부크크 [승인확인]·[최종 입점] 클릭 → 서점 입점 → 실물 2부 납본"},
+  {stage:"plan", title:"K-드라마처럼 말해요, 한국 여행 회화", sub:"여행 회화 158쪽 · 발행예정 12-16", isbn:"979-11-223749-2-6", price:"19,000원", psub:"등록 예정 · 전자 12,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"부크크 등록 전", note:"ISBN 완료(12-10~11 확인) → 확정판 → 부크크 등록"},
+  {stage:"plan", title:"4060 왕초보 AI·디지털 용어 100", sub:"실용서 214쪽 · 발행예정 12-16", isbn:"979-11-223749-4-0", price:"19,000원", psub:"등록 예정 · 전자 12,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"부크크 등록 전", note:"ISBN 완료(12-10~11 확인) → 확정판 → 부크크 등록"},
+  {stage:"plan", title:"4060 스마트폰·AI 실전 따라 하기 50", sub:"실용서 124쪽 · 발행예정 12-16", isbn:"979-11-223749-6-4", price:"19,000원", psub:"등록 예정 · 전자 12,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"부크크 등록 전", note:"ISBN 완료(12-10~11 확인) → 확정판 → 부크크 등록"},
+  {stage:"plan", title:"미루와 두 개의 상자", sub:"미루 그림동화 3권 · 출간 대기", isbn:"979-11-223097-6-8", price:"18,000원", psub:"등록 예정 · 전자 12,000원", store:"출간 대기", sid:"12-17 이후", st:"⬜ 미출간", ss:"4·5화 QR 12-17 공개", note:"12-17 이후 출간 → 실물 2부 납본"},
+  {stage:"concept", title:"내일의 이별이 들려", sub:"포스타입 연재 · 10화 완결 예정", isbn:"—", price:"—", psub:"", store:"연재중", sid:"포스타입 1·2화 무료", st:"✍️ 연재중", ss:"기획·집필", note:"10화 완결 후 종이책 등록 → 실물 2부 납본"}
 ];
 
 const EBOOK = [
-  {stage:"done", title:"붉은 산수유야", sub:"시집", isbn:"979-11-223097-1-3", price:"12,000원", store:"판매중", sid:"1230200", st:"✅ 납본 신청", ss:"협회 접수완료", note:"검수 완료 · 보상금 12,000원 지급 대기"},
-  {stage:"done", title:"미루와 빨간 사과", sub:"미루 그림동화 1권", isbn:"979-11-223097-3-7", price:"12,000원", store:"판매중", sid:"1230259", st:"✅ 납본 신청", ss:"협회 접수완료", note:"검수 완료 · 보상금 12,000원 지급 대기"},
-  {stage:"done", title:"아기 토끼와 놀아요", sub:"미루 그림동화 2권", isbn:"979-11-223097-5-1", price:"12,000원", store:"판매중", sid:"1230723", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
-  {stage:"done", title:"내 비서 피클", sub:"실용·에세이", isbn:"979-11-223282-1-9", price:"12,000원", store:"판매중", sid:"1230977", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
-  {stage:"done", title:"Gemini Educator 합격 바이블", sub:"실용서", isbn:"979-11-223282-3-3", price:"13,000원", store:"판매중", sid:"1220227", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
-  {stage:"done", title:"왜 내 출판사를 내야 하는가?", sub:"실용서", isbn:"979-11-223282-5-7", price:"15,000원", store:"판매중", sid:"1230976", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
-  {stage:"done", title:"한국어 이디엄 64 ①", sub:"어학 64표현", isbn:"979-11-223282-7-1", price:"12,000원", store:"판매중", sid:"1231070", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
-  {stage:"done", title:"한국어 이디엄 64 ②", sub:"어학 64표현", isbn:"979-11-223282-9-5", price:"12,000원", store:"판매중", sid:"1231073", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
-  {stage:"done", title:"플리, 수익이 되다", sub:"실용서", isbn:"979-11-223097-9-9", price:"15,000원", store:"판매중", sid:"1230426", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
+  {stage:"done", title:"붉은 산수유야", sub:"시집", isbn:"979-11-223097-1-3", price:"12,000원", psub:"종이 18,000원", store:"판매중", sid:"1230200", st:"✅ 납본 신청", ss:"협회 접수완료", note:"검수 완료 · 보상금 12,000원 지급 대기"},
+  {stage:"done", title:"미루와 빨간 사과", sub:"미루 그림동화 1권", isbn:"979-11-223097-3-7", price:"12,000원", psub:"종이 18,000원", store:"판매중", sid:"1230259", st:"✅ 납본 신청", ss:"협회 접수완료", note:"검수 완료 · 보상금 12,000원 지급 대기"},
+  {stage:"done", title:"아기 토끼와 놀아요", sub:"미루 그림동화 2권", isbn:"979-11-223097-5-1", price:"12,000원", psub:"종이 18,000원", store:"판매중", sid:"1230723", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
+  {stage:"done", title:"내 비서 피클", sub:"실용·에세이", isbn:"979-11-223282-1-9", price:"12,000원", psub:"종이 18,000원", store:"판매중", sid:"1230977", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
+  {stage:"done", title:"Gemini Educator 합격 바이블", sub:"실용서", isbn:"979-11-223282-3-3", price:"13,000원", psub:"종이 18,000원", store:"판매중", sid:"1220227", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
+  {stage:"done", title:"왜 내 출판사를 내야 하는가?", sub:"실용서", isbn:"979-11-223282-5-7", price:"15,000원", psub:"종이 22,000원", store:"판매중", sid:"1230976", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
+  {stage:"done", title:"한국어 이디엄 64 ①", sub:"어학 64표현", isbn:"979-11-223282-7-1", price:"12,000원", psub:"종이 19,000원", store:"판매중", sid:"1231070", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
+  {stage:"done", title:"한국어 이디엄 64 ②", sub:"어학 64표현", isbn:"979-11-223282-9-5", price:"12,000원", psub:"종이 19,000원", store:"판매중", sid:"1231073", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
+  {stage:"done", title:"플리, 수익이 되다", sub:"실용서", isbn:"979-11-223097-9-9", price:"15,000원", psub:"종이 22,000원", store:"판매중", sid:"1230426", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
 
-  {stage:"need", title:"AI 음악으로 달러 벌기", sub:"실용서 · 12-08 승인·판매 개시", isbn:"979-11-223282-3-9", price:"12,000원", store:"판매중", sid:"1232601", st:"❗ 납본 필요", ss:"아직 미접수", note:"출협 납본신청(PDF 업로드) → 접수"},
-  {stage:"need", title:"하루 만에 내 홈페이지 만들기", sub:"실용서 · 11-29 판매 개시", isbn:"979-11-223484-1-5", price:"14,000원", store:"판매중", sid:"1231257", st:"❗ 납본 필요", ss:"아직 미접수", note:"출협 납본신청(PDF 업로드) → 접수"},
-  {stage:"need", title:"미루의 전래동화 ① 콩쥐팥쥐", sub:"그림동화 · 12-04 판매 개시", isbn:"979-11-223484-9-1", price:"12,000원", store:"판매중", sid:"1232976", st:"❗ 납본 필요", ss:"아직 미접수", note:"출협 납본신청(PDF 업로드) → 접수"},
-  {stage:"need", title:"한국어 이디엄 64 ③", sub:"어학 64표현 · 12-03 판매 개시", isbn:"979-11-223484-5-3", price:"12,000원", store:"판매중", sid:"1232805", st:"❗ 납본 필요", ss:"아직 미접수", note:"출협 납본신청(PDF 업로드) → 접수"},
-  {stage:"need", title:"한국어 이디엄 64 ④", sub:"어학 64표현 · 12-03 판매 개시", isbn:"979-11-223484-7-7", price:"12,000원", store:"판매중", sid:"1232807", st:"❗ 납본 필요", ss:"아직 미접수", note:"출협 납본신청(PDF 업로드) → 접수"},
+  {stage:"need", title:"AI 음악으로 달러 벌기", sub:"실용서 · 12-08 승인·판매 개시", isbn:"979-11-223282-3-9", price:"12,000원", psub:"종이 18,000원", store:"판매중", sid:"1232601", st:"❗ 납본 필요", ss:"아직 미접수", note:"출협 납본신청(PDF 업로드) → 접수"},
+  {stage:"need", title:"하루 만에 내 홈페이지 만들기", sub:"실용서 · 11-29 판매 개시", isbn:"979-11-223484-1-5", price:"14,000원", psub:"종이 19,000원", store:"판매중", sid:"1231257", st:"❗ 납본 필요", ss:"아직 미접수", note:"출협 납본신청(PDF 업로드) → 접수"},
+  {stage:"need", title:"미루의 전래동화 ① 콩쥐팥쥐", sub:"그림동화 · 12-04 판매 개시", isbn:"979-11-223484-9-1", price:"12,000원", psub:"종이 18,000원", store:"판매중", sid:"1232976", st:"❗ 납본 필요", ss:"아직 미접수", note:"출협 납본신청(PDF 업로드) → 접수"},
+  {stage:"need", title:"한국어 이디엄 64 ③", sub:"어학 64표현 · 12-03 판매 개시", isbn:"979-11-223484-5-3", price:"12,000원", psub:"종이 19,000원", store:"판매중", sid:"1232805", st:"❗ 납본 필요", ss:"아직 미접수", note:"출협 납본신청(PDF 업로드) → 접수"},
+  {stage:"need", title:"한국어 이디엄 64 ④", sub:"어학 64표현 · 12-03 판매 개시", isbn:"979-11-223484-7-7", price:"12,000원", psub:"종이 19,000원", store:"판매중", sid:"1232807", st:"❗ 납본 필요", ss:"아직 미접수", note:"출협 납본신청(PDF 업로드) → 접수"},
 
-  {stage:"plan", title:"무자본·무재고 디지털 굿즈로 수익 내기", sub:"실용서 · 4차 ISBN", isbn:"979-11-223749-1-9", price:"12,000원", store:"심사중", sid:"1233782", st:"⬜ 미출간", ss:"승인 대기", note:"유페이퍼 승인 후 → 출협 납본신청"},
-  {stage:"plan", title:"K-드라마처럼 말해요, 한국 여행 회화", sub:"여행 회화 158쪽", isbn:"979-11-223749-3-3", price:"12,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"유페이퍼 등록 전", note:"확정판 → 유페이퍼 등록 → 납본"},
-  {stage:"plan", title:"4060 왕초보 AI·디지털 용어 100", sub:"실용서 213쪽", isbn:"979-11-223749-5-7", price:"12,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"유페이퍼 등록 전", note:"확정판 → 유페이퍼 등록 → 납본"},
-  {stage:"plan", title:"4060 스마트폰·AI 실전 따라 하기 50", sub:"실용서 124쪽", isbn:"979-11-223749-7-1", price:"12,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"유페이퍼 등록 전", note:"확정판 → 유페이퍼 등록 → 납본"},
-  {stage:"plan", title:"미루와 두 개의 상자", sub:"미루 그림동화 3권", isbn:"979-11-223097-7-5", price:"12,000원", store:"출간 대기", sid:"12-17 이후", st:"⬜ 미출간", ss:"유페이퍼 등록 전", note:"12-17 이후 출간 → 납본"},
-  {stage:"concept", title:"내일의 이별이 들려", sub:"포스타입 연재 · 10화 완결 예정", isbn:"—", price:"—", store:"연재중", sid:"포스타입 1·2화 무료", st:"✍️ 연재중", ss:"기획·집필", note:"10화 완결 후 전자책 등록 → 출협 납본"}
+  {stage:"plan", title:"무자본·무재고 디지털 굿즈로 수익 내기", sub:"실용서 · 4차 ISBN", isbn:"979-11-223749-1-9", price:"12,000원", psub:"종이 18,000원 · 승인 대기", store:"심사중", sid:"1233782", st:"⬜ 미출간", ss:"승인 대기", note:"유페이퍼 승인 후 → 출협 납본신청"},
+  {stage:"plan", title:"K-드라마처럼 말해요, 한국 여행 회화", sub:"여행 회화 158쪽", isbn:"979-11-223749-3-3", price:"12,000원", psub:"등록 예정 · 종이 19,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"유페이퍼 등록 전", note:"확정판 → 유페이퍼 등록 → 납본"},
+  {stage:"plan", title:"4060 왕초보 AI·디지털 용어 100", sub:"실용서 213쪽", isbn:"979-11-223749-5-7", price:"12,000원", psub:"등록 예정 · 종이 19,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"유페이퍼 등록 전", note:"확정판 → 유페이퍼 등록 → 납본"},
+  {stage:"plan", title:"4060 스마트폰·AI 실전 따라 하기 50", sub:"실용서 124쪽", isbn:"979-11-223749-7-1", price:"12,000원", psub:"등록 예정 · 종이 19,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"유페이퍼 등록 전", note:"확정판 → 유페이퍼 등록 → 납본"},
+  {stage:"plan", title:"미루와 두 개의 상자", sub:"미루 그림동화 3권", isbn:"979-11-223097-7-5", price:"12,000원", psub:"등록 예정 · 종이 18,000원", store:"출간 대기", sid:"12-17 이후", st:"⬜ 미출간", ss:"유페이퍼 등록 전", note:"12-17 이후 출간 → 납본"},
+  {stage:"concept", title:"내일의 이별이 들려", sub:"포스타입 연재 · 10화 완결 예정", isbn:"—", price:"—", psub:"", store:"연재중", sid:"포스타입 1·2화 무료", st:"✍️ 연재중", ss:"기획·집필", note:"10화 완결 후 전자책 등록 → 출협 납본"}
 ];
 
 const KDP = [
   {stage:"live", title:"64 Korean Idioms Vol.1", fmt:"Kindle", id:"B0HGXB43C2", price:"$9.99", st:"🟢 Live", note:"시리즈 WPMKDH9KVZ0 · 1번"},
   {stage:"live", title:"64 Korean Idioms Vol.1", fmt:"Paperback", id:"B0HT9WJ4WW", price:"$14.99", st:"🟢 Live", note:"무료 KDP ISBN"},
   {stage:"live", title:"64 Korean Idioms Vol.2", fmt:"Kindle", id:"B0H2SNNSB1", price:"$9.99", st:"🟢 Live", note:"시리즈 2번"},
-  {stage:"live", title:"64 Korean Idioms Vol.2", fmt:"Paperback", id:"88VF19JGVC8", price:"$14.99", st:"🟢 Live", note:"무료 KDP ISBN"},
-  {stage:"live", title:"64 Korean Idioms Vol.3", fmt:"Kindle", id:"A37A1MZFZGLWSJ", price:"$9.99", st:"🟢 Live", note:"시리즈 3번"},
-  {stage:"live", title:"64 Korean Idioms Vol.3", fmt:"Paperback", id:"8FJ58JC34XZ", price:"$14.99", st:"🟢 Live", note:"ISBN 979-8-1480-7265-2"},
-  {stage:"live", title:"64 Korean Idioms Vol.4", fmt:"Kindle", id:"A3P8B5IN0A5XTR", price:"$9.99", st:"🟢 Live", note:"시리즈 4번"},
-  {stage:"live", title:"64 Korean Idioms Vol.4", fmt:"Paperback", id:"MM477MVPQ8X", price:"$14.99", st:"🟢 Live", note:"ISBN 979-8-1480-7459-5"},
-  {stage:"live", title:"Speak Like a K-Drama", fmt:"Kindle", id:"B0HV957CBX", price:"$9.99", st:"🟢 Live", note:"12-09 게시 · 64개 여행 장면"},
+  {stage:"live", title:"64 Korean Idioms Vol.2", fmt:"Paperback", id:"B0HTC1QP6K", price:"$14.99", st:"🟢 Live", note:"무료 KDP ISBN"},
+  {stage:"live", title:"64 Korean Idioms Vol.3", fmt:"Kindle", id:"B0H4D6L2G7", price:"$9.99", st:"🟢 Live", note:"시리즈 3번"},
+  {stage:"live", title:"64 Korean Idioms Vol.3", fmt:"Paperback", id:"B0HTJYXYN6", price:"$14.99", st:"🟢 Live", note:"ISBN 979-8-1480-7265-2"},
+  {stage:"live", title:"64 Korean Idioms Vol.4", fmt:"Kindle", id:"B0GX2Z9NF8", price:"$9.99", st:"🟢 Live", note:"시리즈 4번"},
+  {stage:"live", title:"64 Korean Idioms Vol.4", fmt:"Paperback", id:"B0HTK258TV", price:"$14.99", st:"🟢 Live", note:"ISBN 979-8-1480-7459-5"},
+  {stage:"live", title:"Speak Like a K-Drama", fmt:"Kindle", id:"B0HV957CBX", price:"$9.99", st:"🟢 Live", note:"12-08 게시 · 64개 여행 장면"},
   {stage:"live", title:"Speak Like a K-Drama", fmt:"Paperback", id:"B0HVCF24NH", price:"$16.99", st:"🟢 Live", note:"KDP ISBN 979-81-5034-996-4"},
+  {stage:"live", title:"Korean Slang 64 Vol.1", fmt:"Kindle", id:"B0HVBYMRGT", price:"$9.99", st:"🟢 Live", note:"12-09 게시 · 시리즈 korean slang 64"},
 
-  {stage:"review", title:"Korean Slang 64 Vol.1", fmt:"Kindle", id:"심사 후 부여", price:"$9.99", st:"🔵 In review", note:"12-09 제출 · 시리즈 korean slang 64"},
-  {stage:"review", title:"Korean Slang 64 Vol.1", fmt:"Paperback", id:"979-8-150-47372-0", price:"$16.99", st:"🔵 In review", note:"156쪽 · Standard color"},
+  {stage:"review", title:"Korean Slang 64 Vol.1", fmt:"Paperback", id:"979-8-150-47372-0", price:"$16.99", st:"🔵 In review", note:"156쪽 · Standard color · 12-09 제출"},
 
-  {stage:"wait", title:"Korean Slang 64 Vol.2", fmt:"Kindle", id:"—", price:"$9.99", st:"🟣 업로드 대기", note:"12-13 09:10 예약 실행 (주간 한도 리셋)"},
-  {stage:"wait", title:"Korean Slang 64 Vol.2", fmt:"Paperback", id:"—", price:"$16.99", st:"🟣 업로드 대기", note:"파일·등록정보 준비 완료"},
-  {stage:"wait", title:"Cozy Korea", fmt:"Paperback", id:"—", price:"$9.99", st:"🟣 업로드 대기", note:"88쪽 8.5×8.5in 스토리 컬러링북 · 12-13 예약"},
+  {stage:"wait", title:"Korean Slang 64 Vol.2", fmt:"Kindle", id:"—", price:"$9.99 예정", st:"🟣 업로드 대기", note:"12-13 09:10 예약 실행 (주간 한도 리셋)"},
+  {stage:"wait", title:"Korean Slang 64 Vol.2", fmt:"Paperback", id:"—", price:"$16.99 예정", st:"🟣 업로드 대기", note:"파일·등록정보 준비 완료"},
+  {stage:"wait", title:"Cozy Korea", fmt:"Paperback", id:"—", price:"$9.99 예정", st:"🟣 업로드 대기", note:"88쪽 8.5×8.5in 스토리 컬러링북 · 12-13 예약"},
 
   {stage:"making", title:"Cozy Korea Vol.2", fmt:"Paperback", id:"—", price:"$9.99 예정", st:"🛠 제작중", note:"Landmarks, Traditions & Coloring · 표지·샘플 제작 중"},
   {stage:"concept", title:"Cozy Korea Vol.3", fmt:"Paperback", id:"—", price:"$9.99 예정", st:"📝 기획중", note:"Cafe, K-Pop & City Life · 기획 확정"}
@@ -442,7 +445,7 @@ function rowHTML(tab,r,n){
       <div class="c-title" role="cell" data-label="도서"><b>${no}${esc(r.title)}</b></div>
       <div class="c-store" role="cell" data-label="판본"><b>${esc(r.fmt)}</b></div>
       <div class="c-isbn" role="cell" data-label="ASIN / ISBN">${esc(r.id)}</div>
-      <div class="c-price" role="cell" data-label="정가">${esc(r.price)}</div>
+      <div class="c-price" role="cell" data-label="정가">${esc(r.price)}${r.psub?`<span class="s">${esc(r.psub)}</span>`:""}</div>
       <div class="c-status" role="cell" data-label="상태"><span class="badge b-${r.stage}">${esc(r.st)}</span></div>
       <div class="c-note" role="cell" data-label="비고">${esc(r.note)}</div>
     </div>`;
@@ -450,7 +453,7 @@ function rowHTML(tab,r,n){
   return `<div class="row" role="row">
     <div class="c-title" role="cell"><b>${no}${esc(r.title)}</b><span class="s">${esc(r.sub)}</span></div>
     <div class="c-isbn" role="cell" data-label="ISBN">${esc(r.isbn)}</div>
-    <div class="c-price" role="cell" data-label="정가">${esc(r.price)}</div>
+    <div class="c-price" role="cell" data-label="정가">${esc(r.price)}${r.psub?`<span class="s">${esc(r.psub)}</span>`:""}</div>
     <div class="c-store" role="cell" data-label="판매처"><b>${esc(r.store)}</b><span class="s">${esc(r.sid)}</span></div>
     <div class="c-status" role="cell" data-label="납본 상태"><span class="badge b-${r.stage}">${esc(r.st)}</span><span class="s">${esc(r.ss)}</span></div>
     <div class="c-note" role="cell" data-label="다음 할 일">${esc(r.note)}</div>
