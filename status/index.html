@@ -85,7 +85,7 @@ nav.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:
 
 /* 목록 */
 .list{background:var(--white); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow)}
-.lhead,.row{display:grid; align-items:start; gap:10px; padding:11px 14px}
+.lhead,.row{display:grid; align-items:start; gap:10px 14px; padding:11px 14px}
 .lhead{
   font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--gold);
   background:#F7F1E6; border-bottom:1px solid var(--line); text-transform:uppercase;
@@ -100,7 +100,7 @@ nav.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:
 .c-title b{display:block; font-size:14px; font-weight:800; letter-spacing:-.01em; color:var(--navy); word-break:keep-all}
 .c-title .s{display:block; font-size:11.5px; color:var(--muted); margin-top:2px}
 .c-isbn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; color:#4A4D53; word-break:break-all; padding-top:2px}
-.c-price{font-size:13px; font-weight:700; color:var(--navy); text-align:right; white-space:nowrap; padding-top:1px}
+.c-price{font-size:13px; font-weight:700; color:var(--navy); text-align:left; white-space:nowrap; padding-top:1px; font-variant-numeric:tabular-nums}
 .c-store b{display:block; font-size:12.5px; font-weight:700; color:#3C4048}
 .c-store .s{display:block; font-size:11px; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; word-break:break-all; margin-top:1px}
 .c-status .s{display:block; font-size:11px; color:var(--muted); margin-top:4px}
@@ -220,7 +220,7 @@ footer .upd{color:#6E6A63; font-weight:700}
     </div>
     <div class="list grid-paper" id="list-paper" role="table" aria-label="종이책 납본 현황">
       <div class="lhead" role="row">
-        <div role="columnheader">도서</div><div role="columnheader">종이 ISBN</div><div role="columnheader" style="text-align:right">정가</div>
+        <div role="columnheader">도서</div><div role="columnheader">종이 ISBN</div><div role="columnheader">정가</div>
         <div role="columnheader">부크크</div><div role="columnheader">납본 상태</div><div role="columnheader">다음 할 일</div>
       </div>
       <div id="rows-paper"></div>
@@ -245,7 +245,7 @@ footer .upd{color:#6E6A63; font-weight:700}
     </div>
     <div class="list grid-ebook" id="list-ebook" role="table" aria-label="전자책 납본 현황">
       <div class="lhead" role="row">
-        <div role="columnheader">도서</div><div role="columnheader">전자 ISBN</div><div role="columnheader" style="text-align:right">정가</div>
+        <div role="columnheader">도서</div><div role="columnheader">전자 ISBN</div><div role="columnheader">정가</div>
         <div role="columnheader">유페이퍼</div><div role="columnheader">전자책 납본</div><div role="columnheader">다음 할 일</div>
       </div>
       <div id="rows-ebook"></div>
@@ -274,7 +274,7 @@ footer .upd{color:#6E6A63; font-weight:700}
     <div class="list grid-kdp" id="list-kdp" role="table" aria-label="아마존 KDP 현황">
       <div class="lhead" role="row">
         <div role="columnheader">도서</div><div role="columnheader">판본</div><div role="columnheader">ASIN / ISBN</div>
-        <div role="columnheader" style="text-align:right">정가</div><div role="columnheader">상태</div><div role="columnheader">비고</div>
+        <div role="columnheader">정가</div><div role="columnheader">상태</div><div role="columnheader">비고</div>
       </div>
       <div id="rows-kdp"></div>
     </div>
