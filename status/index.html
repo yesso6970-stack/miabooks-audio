@@ -97,7 +97,9 @@ nav.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:
   border:1px solid var(--line); border-radius:11px; background:#fff; color:var(--ink);
 }
 .search input:focus{outline:2px solid #D9C7A6; outline-offset:0; border-color:var(--gold)}
-.search .x{position:absolute; right:6px; top:50%; transform:translateY(-50%); border:0; background:transparent; cursor:pointer; color:var(--muted); font-size:16px; padding:6px 8px; border-radius:8px; line-height:1}
+.search input::-webkit-search-cancel-button,
+.search input::-webkit-search-decoration{-webkit-appearance:none; appearance:none; display:none}
+.search .x{position:absolute; right:6px; top:50%; transform:translateY(-50%); border:0; background:transparent; cursor:pointer; color:var(--muted); font-size:12px; font-weight:700; padding:8px 9px; border-radius:8px; line-height:1; font-family:system-ui,-apple-system,sans-serif}
 .chips{display:flex; flex-wrap:wrap; gap:6px}
 .chip{
   appearance:none; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer;
