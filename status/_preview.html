@@ -15,9 +15,9 @@ const p = new URLSearchParams(location.search);
 const w = +(p.get("w")||390), h = +(p.get("h")||900), y = +(p.get("y")||0), tab = p.get("tab")||"paper";
 if(+(p.get("single")||1)) document.body.classList.add("single");
 const f = document.getElementById("f");
-f.src = "./index.html?v=" + Date.now();
+f.src = "./index.html?v=" + Date.now() + "#" + tab;
 f.style.width = w+"px"; f.style.height = h+"px";
 document.getElementById("l").textContent = w+"px"+(y? " · y="+y : "")+" · "+tab;
-f.onload = () => { try { f.contentWindow.location.hash = tab; f.contentWindow.scrollTo(0,y); } catch(e){} };
+f.onload = () => { try { f.contentWindow.scrollTo(0,y); } catch(e){} };
 </script>
 </body></html>
