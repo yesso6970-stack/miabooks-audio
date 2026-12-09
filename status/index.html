@@ -42,7 +42,7 @@ main{max-width:1180px; margin:0 auto; padding:22px 18px 12px}
 .scard .k{font-size:11.5px; font-weight:800; letter-spacing:.06em; color:var(--gold)}
 .scard .v{font-size:24px; font-weight:800; letter-spacing:-.02em; color:var(--navy); margin-top:2px; line-height:1.2}
 .scard .v span{font-size:12px; font-weight:700; color:var(--muted); margin-left:2px}
-.scard .d{font-size:11.5px; color:var(--muted); margin-top:6px; line-height:1.5}
+.scard .d{font-size:11.5px; color:var(--muted); margin-top:6px; line-height:1.5; word-break:keep-all}
 .scard .d b{color:var(--navy); font-weight:800}
 .scard.warn .v{color:var(--crimson)}
 
@@ -162,6 +162,12 @@ footer .upd{color:#6E6A63; font-weight:700}
   header .stamp{display:none}
   .scard{padding:12px 13px}
   .scard .v{font-size:21px}
+  .scard .d{font-size:11px; line-height:1.45}
+  .install{position:relative; flex-wrap:wrap; gap:8px 10px; padding:12px 38px 12px 13px}
+  .install .tx b{font-size:12.5px; word-break:keep-all}
+  .install .tx span{font-size:11px; word-break:keep-all}
+  .install #install-btn{flex:1 1 100%; width:100%; margin-top:2px}
+  .install .hide{position:absolute; top:5px; right:5px; padding:6px 8px}
   nav.tabs{gap:4px; padding:5px; border-radius:14px}
   .tab{font-size:12.5px; padding:10px 3px}
   .tab .num{display:block; margin:0 0 1px}
