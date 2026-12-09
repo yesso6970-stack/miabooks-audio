@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>preview</title>
+<style>
+html,body{margin:0;background:#2a2f36;font:13px/1.4 sans-serif;color:#dfe4ea}
+.wrap{display:flex;gap:16px;padding:12px;align-items:flex-start}
+.pane{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.lbl{font:700 11px/1 monospace;color:#9aa4b0;padding:6px 2px}
+iframe{border:0;display:block;background:#fff}
+body.single .wrap{justify-content:center}
+</style></head>
+<body>
+<div class="wrap"><div><div class="lbl" id="l"></div><div class="pane" id="pane"><iframe id="f" src="./index.html"></iframe></div></div></div>
+<script>
+const p = new URLSearchParams(location.search);
+const w = +(p.get("w")||390), h = +(p.get("h")||900), y = +(p.get("y")||0), tab = p.get("tab")||"paper";
+if(+(p.get("single")||1)) document.body.classList.add("single");
+const f = document.getElementById("f");
+f.style.width = w+"px"; f.style.height = h+"px";
+document.getElementById("l").textContent = w+"px"+(y? " · y="+y : "")+" · "+tab;
+f.onload = () => { try { f.contentWindow.location.hash = tab; f.contentWindow.scrollTo(0,y); } catch(e){} };
+</script>
+</body></html>
