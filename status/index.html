@@ -113,6 +113,8 @@ nav.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:
 .b-review{background:#E5EEF9; color:#1B5A96}
 .b-live{background:#E6F3EA; color:#17603C}
 .b-wait{background:#F1E7F7; color:#6B3C8A}
+.b-making{background:#FDECD9; color:#8A4B00}
+.b-concept{background:#EFEFEA; color:#5E5B52}
 
 .empty{padding:34px 16px; text-align:center; font-size:13px; color:var(--muted)}
 .count{font-size:12px; color:var(--muted); margin:10px 2px 0}
@@ -310,7 +312,8 @@ const PAPER = [
   {stage:"plan", title:"K-드라마처럼 말해요, 한국 여행 회화", sub:"여행 회화 158쪽 · 발행예정 12-16", isbn:"979-11-223749-2-6", price:"19,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"부크크 등록 전", note:"ISBN 완료(12-10~11 확인) → 확정판 → 부크크 등록"},
   {stage:"plan", title:"4060 왕초보 AI·디지털 용어 100", sub:"실용서 214쪽 · 발행예정 12-16", isbn:"979-11-223749-4-0", price:"19,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"부크크 등록 전", note:"ISBN 완료(12-10~11 확인) → 확정판 → 부크크 등록"},
   {stage:"plan", title:"4060 스마트폰·AI 실전 따라 하기 50", sub:"실용서 124쪽 · 발행예정 12-16", isbn:"979-11-223749-6-4", price:"19,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"부크크 등록 전", note:"ISBN 완료(12-10~11 확인) → 확정판 → 부크크 등록"},
-  {stage:"plan", title:"미루와 두 개의 상자", sub:"미루 그림동화 3권 · 출간 대기", isbn:"979-11-223097-6-8", price:"18,000원", store:"출간 대기", sid:"12-17 이후", st:"⬜ 미출간", ss:"4·5화 QR 12-17 공개", note:"12-17 이후 출간 → 실물 2부 납본"}
+  {stage:"plan", title:"미루와 두 개의 상자", sub:"미루 그림동화 3권 · 출간 대기", isbn:"979-11-223097-6-8", price:"18,000원", store:"출간 대기", sid:"12-17 이후", st:"⬜ 미출간", ss:"4·5화 QR 12-17 공개", note:"12-17 이후 출간 → 실물 2부 납본"},
+  {stage:"concept", title:"내일의 이별이 들려", sub:"포스타입 연재 · 10화 완결 예정", isbn:"—", price:"—", store:"연재중", sid:"포스타입 1·2화 무료", st:"✍️ 연재중", ss:"기획·집필", note:"10화 완결 후 종이책 등록 → 실물 2부 납본"}
 ];
 
 const EBOOK = [
@@ -334,7 +337,8 @@ const EBOOK = [
   {stage:"plan", title:"K-드라마처럼 말해요, 한국 여행 회화", sub:"여행 회화 158쪽", isbn:"979-11-223749-3-3", price:"12,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"유페이퍼 등록 전", note:"확정판 → 유페이퍼 등록 → 납본"},
   {stage:"plan", title:"4060 왕초보 AI·디지털 용어 100", sub:"실용서 213쪽", isbn:"979-11-223749-5-7", price:"12,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"유페이퍼 등록 전", note:"확정판 → 유페이퍼 등록 → 납본"},
   {stage:"plan", title:"4060 스마트폰·AI 실전 따라 하기 50", sub:"실용서 124쪽", isbn:"979-11-223749-7-1", price:"12,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"유페이퍼 등록 전", note:"확정판 → 유페이퍼 등록 → 납본"},
-  {stage:"plan", title:"미루와 두 개의 상자", sub:"미루 그림동화 3권", isbn:"979-11-223097-7-5", price:"12,000원", store:"출간 대기", sid:"12-17 이후", st:"⬜ 미출간", ss:"유페이퍼 등록 전", note:"12-17 이후 출간 → 납본"}
+  {stage:"plan", title:"미루와 두 개의 상자", sub:"미루 그림동화 3권", isbn:"979-11-223097-7-5", price:"12,000원", store:"출간 대기", sid:"12-17 이후", st:"⬜ 미출간", ss:"유페이퍼 등록 전", note:"12-17 이후 출간 → 납본"},
+  {stage:"concept", title:"내일의 이별이 들려", sub:"포스타입 연재 · 10화 완결 예정", isbn:"—", price:"—", store:"연재중", sid:"포스타입 1·2화 무료", st:"✍️ 연재중", ss:"기획·집필", note:"10화 완결 후 전자책 등록 → 출협 납본"}
 ];
 
 const KDP = [
@@ -354,23 +358,26 @@ const KDP = [
 
   {stage:"wait", title:"Korean Slang 64 Vol.2", fmt:"Kindle", id:"—", price:"$9.99", st:"🟣 업로드 대기", note:"12-13 09:10 예약 실행 (주간 한도 리셋)"},
   {stage:"wait", title:"Korean Slang 64 Vol.2", fmt:"Paperback", id:"—", price:"$16.99", st:"🟣 업로드 대기", note:"파일·등록정보 준비 완료"},
-  {stage:"wait", title:"Cozy Korea", fmt:"Paperback", id:"—", price:"$9.99", st:"🟣 업로드 대기", note:"88쪽 8.5×8.5in 스토리 컬러링북 · 12-13 예약"}
+  {stage:"wait", title:"Cozy Korea", fmt:"Paperback", id:"—", price:"$9.99", st:"🟣 업로드 대기", note:"88쪽 8.5×8.5in 스토리 컬러링북 · 12-13 예약"},
+
+  {stage:"making", title:"Cozy Korea Vol.2", fmt:"Paperback", id:"—", price:"$9.99 예정", st:"🛠 제작중", note:"Landmarks, Traditions & Coloring · 표지·샘플 제작 중"},
+  {stage:"concept", title:"Cozy Korea Vol.3", fmt:"Paperback", id:"—", price:"$9.99 예정", st:"📝 기획중", note:"Cafe, K-Pop & City Life · 기획 확정"}
 ];
 
 const CFG = {
   paper: {
-    rows: PAPER, match: (r,f)=> f==="all" || r.stage===f,
+    rows: PAPER, match: (r,f)=> f==="all" || (f==="plan" ? (r.stage==="plan"||r.stage==="concept") : r.stage===f),
     filters: [["all","전체"],["done","납본완료"],["second","2차 납본대상"],["plan","심사·준비중"]],
     fields: r=>[r.title,r.sub,r.isbn,r.price,r.store,r.sid,r.st,r.ss,r.note].join(" ")
   },
   ebook: {
-    rows: EBOOK, match: (r,f)=> f==="all" || r.stage===f,
+    rows: EBOOK, match: (r,f)=> f==="all" || (f==="plan" ? (r.stage==="plan"||r.stage==="concept") : r.stage===f),
     filters: [["all","전체"],["done","납본완료"],["need","납본필요"],["plan","심사·준비중"]],
     fields: r=>[r.title,r.sub,r.isbn,r.price,r.store,r.sid,r.st,r.ss,r.note].join(" ")
   },
   kdp: {
-    rows: KDP, match: (r,f)=> f==="all" || r.stage===f,
-    filters: [["all","전체"],["live","Live"],["review","심사중"],["wait","업로드 대기"]],
+    rows: KDP, match: (r,f)=> f==="all" || (f==="incubating" ? (r.stage==="making"||r.stage==="concept") : r.stage===f),
+    filters: [["all","전체"],["live","Live"],["review","심사중"],["wait","업로드 대기"],["incubating","제작·기획중"]],
     fields: r=>[r.title,r.fmt,r.id,r.price,r.st,r.note].join(" ")
   }
 };
@@ -411,7 +418,7 @@ function render(tab){
     `<b>${rows.length}</b>권 표시 / 전체 ${total}권` + (st.f!=="all"||q? " · 필터 적용 중":"");
   [...document.querySelectorAll(`#chips-${tab} .chip`)].forEach(c=>{
     const f=c.dataset.f;
-    const n = f==="all" ? total : cfg.rows.filter(r=>r.stage===f).length;
+    const n = f==="all" ? total : cfg.rows.filter(r=>cfg.match(r,f)).length;
     c.querySelector(".n").textContent = n;
     c.classList.toggle("on", f===st.f);
     c.setAttribute("aria-pressed", f===st.f ? "true":"false");
@@ -430,16 +437,16 @@ function buildChips(tab){
 function summary(){
   const p = PAPER, e = EBOOK, k = KDP;
   const c = (arr,s)=>arr.filter(r=>r.stage===s).length;
-  const korean = PAPER.length;
+  const korean = new Set([...PAPER, ...EBOOK].map(r=>r.title)).size;
   const kdpTitles = new Set(KDP.map(r=>r.title)).size;
   document.getElementById("sum-total").innerHTML = (korean + kdpTitles) + "<span>종</span>";
   document.getElementById("sum-total-d").innerHTML = `국내 <b>${korean}</b> · 아마존 <b>${kdpTitles}</b>`;
   document.getElementById("sum-paper").textContent = c(p,"done") + " / " + p.length;
-  document.getElementById("sum-paper-d").innerHTML = `완료 <b>${c(p,"done")}</b> · 2차 대상 <b>${c(p,"second")}</b> · 미출간 <b>${c(p,"plan")}</b>`;
+  document.getElementById("sum-paper-d").innerHTML = `완료 <b>${c(p,"done")}</b> · 2차 대상 <b>${c(p,"second")}</b> · 미출간 <b>${c(p,"plan")+c(p,"concept")}</b>`;
   document.getElementById("sum-ebook").textContent = c(e,"done") + " / " + e.length;
-  document.getElementById("sum-ebook-d").innerHTML = `완료 <b>${c(e,"done")}</b> · 미납본 <b>${c(e,"need")}</b> · 미출간 <b>${c(e,"plan")}</b>`;
+  document.getElementById("sum-ebook-d").innerHTML = `완료 <b>${c(e,"done")}</b> · 미납본 <b>${c(e,"need")}</b> · 미출간 <b>${c(e,"plan")+c(e,"concept")}</b>`;
   document.getElementById("sum-kdp").innerHTML = k.length + "<span>상품</span>";
-  document.getElementById("sum-kdp-d").innerHTML = `Live <b>${c(k,"live")}</b> · 심사 <b>${c(k,"review")}</b> · 대기 <b>${c(k,"wait")}</b>`;
+  document.getElementById("sum-kdp-d").innerHTML = `Live <b>${c(k,"live")}</b> · 심사 <b>${c(k,"review")}</b> · 대기 <b>${c(k,"wait")}</b> · 제작·기획 <b>${c(k,"making")+c(k,"concept")}</b>`;
 }
 
 function showTab(tab){
