@@ -99,7 +99,7 @@ nav.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:
 .search input:focus{outline:2px solid #D9C7A6; outline-offset:0; border-color:var(--gold)}
 .search input::-webkit-search-cancel-button,
 .search input::-webkit-search-decoration{-webkit-appearance:none; appearance:none; display:none}
-.search .x{position:absolute; right:6px; top:50%; transform:translateY(-50%); border:0; background:transparent; cursor:pointer; color:var(--muted); font-size:12px; font-weight:700; padding:8px 9px; border-radius:8px; line-height:1; font-family:system-ui,-apple-system,sans-serif}
+.search .x{position:absolute; right:6px; top:50%; transform:translateY(-50%); border:0; background:transparent; cursor:pointer; color:#8A857B; font-size:19px; font-weight:400; padding:6px 8px; border-radius:8px; line-height:1; font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 .chips{display:flex; flex-wrap:wrap; gap:6px}
 .chip{
   appearance:none; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer;
@@ -264,7 +264,7 @@ footer .upd{color:#6E6A63; font-weight:700}
       <div class="search">
         <label class="sr-only" for="q-paper" style="position:absolute;left:-9999px">종이책 검색</label>
         <input id="q-paper" type="search" placeholder="제목 · ISBN · 부크크 번호로 검색" autocomplete="off">
-        <button class="x" type="button" data-clear="q-paper" aria-label="검색어 지우기">✕</button>
+        <button class="x" type="button" data-clear="q-paper" aria-label="검색어 지우기">×</button>
       </div>
       <div class="chips" id="chips-paper" role="group" aria-label="종이책 필터"></div>
     </div>
@@ -289,7 +289,7 @@ footer .upd{color:#6E6A63; font-weight:700}
       <div class="search">
         <label class="sr-only" for="q-ebook" style="position:absolute;left:-9999px">전자책 검색</label>
         <input id="q-ebook" type="search" placeholder="제목 · ISBN · 유페이퍼 번호로 검색" autocomplete="off">
-        <button class="x" type="button" data-clear="q-ebook" aria-label="검색어 지우기">✕</button>
+        <button class="x" type="button" data-clear="q-ebook" aria-label="검색어 지우기">×</button>
       </div>
       <div class="chips" id="chips-ebook" role="group" aria-label="전자책 필터"></div>
     </div>
@@ -317,7 +317,7 @@ footer .upd{color:#6E6A63; font-weight:700}
       <div class="search">
         <label class="sr-only" for="q-kdp" style="position:absolute;left:-9999px">KDP 검색</label>
         <input id="q-kdp" type="search" placeholder="제목 · ASIN · ISBN으로 검색" autocomplete="off">
-        <button class="x" type="button" data-clear="q-kdp" aria-label="검색어 지우기">✕</button>
+        <button class="x" type="button" data-clear="q-kdp" aria-label="검색어 지우기">×</button>
       </div>
       <div class="chips" id="chips-kdp" role="group" aria-label="KDP 필터"></div>
     </div>
