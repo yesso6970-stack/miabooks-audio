@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Cozy Korea · Vol. 2 · Audio Stories (EN + KR) | MIA BOOKS</title>
+<meta name="description" content="Cozy Korea · Vol. 2 — Landmarks, Traditions &amp; Coloring. Scan the QR code in the book and the scene opens here: the story read aloud in English and Korean, with three Korean words to learn.">
+<meta name="theme-color" content="#1E2C3A">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+:root{--navy:#1E2C3A;--crimson:#AC3B2C;--gold:#A9854E;--gold2:#C9A96F;--cream:#FBF7F0;
+--line:#E2D5C0;--ink:#23262B;--muted:#6D6A64;--blush:#F6E3DA}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--cream);color:var(--ink)}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,system-ui,sans-serif;
+line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px 70px}
+header{background:var(--navy);color:#F6EFE2}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px}
+.brand{font-size:11px;font-weight:800;letter-spacing:.22em;color:var(--gold2)}
+.brand small{display:block;font-size:9px;letter-spacing:.18em;color:#A9B2BC;font-weight:600;margin-top:2px}
+.series{font-size:10px;letter-spacing:.12em;color:#CFC6B6;text-align:right;line-height:1.45}
+.series b{display:block;color:#fff;font-size:12px;letter-spacing:.02em}
+.hero{margin-top:18px}
+.hero h1{font-size:29px;line-height:1.18;margin:0;color:var(--navy);font-weight:800;letter-spacing:-.03em}
+.hero .sub{margin-top:4px;font-size:13px;color:var(--gold);letter-spacing:.02em}
+.hero p{margin:10px 0 0;font-size:13.5px;color:#4A4D53;word-break:keep-all}
+.hint{display:flex;gap:9px;align-items:flex-start;margin-top:14px;background:#FAF3E3;border:1px solid var(--line);
+border-left:4px solid var(--crimson);border-radius:12px;padding:11px 14px;font-size:12px;color:#5A534A}
+.hint b{color:#8A4B36}
+.pick{display:flex;gap:8px;align-items:center;margin:14px 0 0}
+.pick select{flex:1;appearance:none;background:#fff;border:1px solid var(--line);border-radius:10px;
+padding:11px 12px;font-size:14px;font-weight:600;color:var(--ink);font-family:inherit}
+.jump{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0 0}
+.jump a{display:flex;align-items:center;justify-content:center;height:34px;background:#fff;border:1px solid var(--line);
+border-radius:8px;text-decoration:none;color:var(--navy);font-size:11.5px;font-weight:800;letter-spacing:.02em}
+.jump a:active{transform:scale(.97)}
+.scene{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 15px 13px;margin-top:13px;
+scroll-margin-top:12px;transition:box-shadow .25s,border-color .25s}
+.scene.flash{border-color:var(--crimson);box-shadow:0 0 0 3px var(--blush)}
+.head{display:flex;gap:11px;align-items:flex-start}
+.no{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:26px;padding:0 7px;
+background:var(--navy);color:#F4E7CC;border-radius:6px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.ttl h2{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.02em;color:#1B1F25;font-weight:800}
+.ttl .sub{font-size:11.5px;color:var(--gold);letter-spacing:.03em;margin-top:2px}
+.player{display:flex;align-items:center;gap:11px;margin-top:12px;background:#FAF6EF;border:1px solid #EFE3D2;
+border-radius:12px;padding:9px 11px}
+.play{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:var(--crimson);color:#fff;
+font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.play:active{transform:scale(.96)}
+.pmeta b{display:block;font-size:12px;font-weight:800;color:var(--navy)}
+.pmeta span{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+audio{width:100%;margin-top:8px;height:36px}
+.audio-note{margin-top:6px;font-size:11px;color:var(--crimson);display:none}
+.story{margin-top:13px}
+.story p{margin:0 0 3px;font-size:14.5px;line-height:1.62;color:#22252A;word-break:keep-all}
+.ko-block{margin-top:10px;padding-top:10px;border-top:1px dashed #E8DAC6}
+.ko-block p{font-size:14px;color:#3B3A38;line-height:1.7}
+.words{margin-top:13px;background:#FBF7F0;border:1px solid #EFE4D2;border-radius:12px;padding:11px 13px}
+.words h3{margin:0 0 6px;font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--gold)}
+.words ul{list-style:none;margin:0;padding:0}
+.words li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;padding:3px 0}
+.words b{font-size:14px;color:var(--crimson);font-weight:800}
+.words .ro{font-size:11.5px;color:var(--gold)}
+.words .en{font-size:12px;color:#4A4D53}
+.words .en::before{content:"— "}
+.tip{margin-top:11px;border-left:3px solid var(--gold);padding:2px 0 2px 11px}
+.tip b{display:block;font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#8A6A34}
+.tip p{margin:3px 0 0;font-size:12px;line-height:1.6;color:#4A463F;word-break:keep-all}
+footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:#A39A8B;
+display:flex;justify-content:space-between;gap:10px}
+@media (max-width:380px){.jump{grid-template-columns:repeat(6,1fr)}}
+</style></head><body>
+<header><div class="wrap">
+  <div class="brand">MIA BOOKS<small translate="no" class="notranslate">도서출판 미아북스</small></div>
+  <div class="series"><b>Cozy Korea · Vol. 2</b>Landmarks, Traditions &amp; Coloring · audio</div>
+</div></header>
+<div class="wrap">
+  <div class="hero">
+    <h1>Cozy Korea</h1>
+    <div class="sub">Vol. 2 · Landmarks, Traditions &amp; Coloring</div>
+    <p>Nabi the cat and Bori the bear travel the landmarks and traditions of Korea. Scan the QR code on a story page and that scene opens here — the story read aloud in English first, then in Korean, with the three key words at the end.</p>
+  </div>
+  <div class="hint">
+    <span>🎧</span>
+    <div><b>Free audio for all 40 scenes.</b> No app and no sign-in — press play, or choose a scene below.</div>
+  </div>
+  <div class="pick">
+    <select id="sel" aria-label="Choose a scene">
+      <option value="" translate="no" class="notranslate">Choose a scene · 장면 고르기</option>
+      <option value="s01" translate="no">01 · 경복궁 한복 나들이 — Gyeongbokgung in Hanbok</option><option value="s02" translate="no">02 · 광화문 광장 — Gwanghwamun Square</option><option value="s03" translate="no">03 · 북촌 한옥 골목 — Bukchon Hanok Alley</option><option value="s04" translate="no">04 · 창덕궁 후원 — Changdeokgung Secret Garden</option><option value="s05" translate="no">05 · 덕수궁 돌담길 — Deoksugung Stone Wall Road</option><option value="s06" translate="no">06 · 청계천 등불 산책 — Cheonggyecheon Lantern Walk</option><option value="s07" translate="no">07 · 남산 케이블카 — Namsan Cable Car</option><option value="s08" translate="no">08 · 남산타워 야경 — N Seoul Tower at Night</option><option value="s09" translate="no">09 · 한강 유람선 — Han River Cruise</option><option value="s10" translate="no">10 · 한강 돗자리 피크닉 — Hangang Riverside Picnic</option><option value="s11" translate="no">11 · 경주 첨성대 — Cheomseongdae Observatory</option><option value="s12" translate="no">12 · 경주 불국사 — Bulguksa Temple</option><option value="s13" translate="no">13 · 경주 동궁과 월지 — Donggung &amp; Wolji at Night</option><option value="s14" translate="no">14 · 경주 대릉원 — Daereungwon Tomb Park</option><option value="s15" translate="no">15 · 안동 하회마을 — Hahoe Folk Village</option><option value="s16" translate="no">16 · 안동 하회탈춤 — Hahoe Mask Dance</option><option value="s17" translate="no">17 · 안동 도산서원 — Dosanseowon Academy</option><option value="s18" translate="no">18 · 전주 한옥마을 — Jeonju Hanok Village</option><option value="s19" translate="no">19 · 전주 경기전 — Gyeonggijeon Shrine</option><option value="s20" translate="no">20 · 수원 화성 — Suwon Hwaseong Fortress</option><option value="s21" translate="no">21 · 부산 감천문화마을 — Gamcheon Culture Village</option><option value="s22" translate="no">22 · 부산 해운대 해변 — Haeundae Beach</option><option value="s23" translate="no">23 · 부산 광안대교 야경 — Gwangalli Bridge at Night</option><option value="s24" translate="no">24 · 제주 성산일출봉 — Seongsan Ilchulbong</option><option value="s25" translate="no">25 · 제주 유채꽃밭 — Jeju Canola Field</option><option value="s26" translate="no">26 · 제주 돌하르방 — Dol Hareubang</option><option value="s27" translate="no">27 · 제주 해녀 — Jeju Haenyeo</option><option value="s28" translate="no">28 · 제주 오름과 말 — Jeju Oreum &amp; Horses</option><option value="s29" translate="no">29 · 통영 동피랑 벽화마을 — Dongpirang Mural Village</option><option value="s30" translate="no">30 · 여수 밤바다 — Yeosu Night Sea</option><option value="s31" translate="no">31 · 정동진 해돋이 — Jeongdongjin Sunrise</option><option value="s32" translate="no">32 · 강릉 안목 커피거리 — Anmok Coffee Street</option><option value="s33" translate="no">33 · 순천만 갈대밭 — Suncheon Bay Reed Field</option><option value="s34" translate="no">34 · 담양 죽녹원 — Damyang Bamboo Forest</option><option value="s35" translate="no">35 · 보성 녹차밭 — Boseong Tea Field</option><option value="s36" translate="no">36 · 템플스테이 — Temple Stay</option><option value="s37" translate="no">37 · 태권도 도장 — Taekwondo Dojang</option><option value="s38" translate="no">38 · 도자기 빚기 — Pottery Wheel</option><option value="s39" translate="no">39 · 국악 공연 — Gugak Ensemble</option><option value="s40" translate="no">40 · 한지 등 만들기 — Hanji Lantern Making</option>
+    </select>
+  </div>
+  <div class="jump"><a href="#s01">01</a><a href="#s02">02</a><a href="#s03">03</a><a href="#s04">04</a><a href="#s05">05</a><a href="#s06">06</a><a href="#s07">07</a><a href="#s08">08</a><a href="#s09">09</a><a href="#s10">10</a><a href="#s11">11</a><a href="#s12">12</a><a href="#s13">13</a><a href="#s14">14</a><a href="#s15">15</a><a href="#s16">16</a><a href="#s17">17</a><a href="#s18">18</a><a href="#s19">19</a><a href="#s20">20</a><a href="#s21">21</a><a href="#s22">22</a><a href="#s23">23</a><a href="#s24">24</a><a href="#s25">25</a><a href="#s26">26</a><a href="#s27">27</a><a href="#s28">28</a><a href="#s29">29</a><a href="#s30">30</a><a href="#s31">31</a><a href="#s32">32</a><a href="#s33">33</a><a href="#s34">34</a><a href="#s35">35</a><a href="#s36">36</a><a href="#s37">37</a><a href="#s38">38</a><a href="#s39">39</a><a href="#s40">40</a></div>
+
+<section class="scene" id="s01" data-no="01">
+  <div class="head">
+    <span class="no">01</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">경복궁 한복 나들이</h2>
+      <div class="sub"><span translate="no" class="notranslate">Gyeongbokgung Hanbok Nadeuri</span> · Gyeongbokgung in Hanbok</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="01" aria-label="Play scene 01">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au01" preload="none" controls playsinline
+         aria-label="Scene 01 audio — English and Korean"
+         src="audio/scene_01.mp3"></audio>
+  <div class="audio-note" id="note01">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori put on hanbok for a spring morning at Gyeongbokgung.</p><p>Two roofs rose above the stone stairs, a stone lantern on each side.</p><p>Nabi lifted her camera and took one picture of the double roof.</p><p>Bori opened the map and laughed — they were already in the best spot.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 한복을 입고 경복궁에 갔어요.</p><p>돌계단 위에는 지붕이 두 겹인 멋진 궁궐이 서 있었어요.</p><p>나비는 카메라를 들어 두 겹 지붕을 찍었어요.</p><p>보리는 지도를 펴다가, 이미 가장 좋은 자리라는 걸 알고 웃었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">한복</b><span class="ro notranslate" translate="no">hanbok</span><span class="en">traditional Korean dress</span></li><li><b translate="no" class="notranslate">궁궐</b><span class="ro notranslate" translate="no">gunggwol</span><span class="en">royal palace</span></li><li><b translate="no" class="notranslate">사진</b><span class="ro notranslate" translate="no">sajin</span><span class="en">photo</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Gyeongbokgung was the first palace of the Joseon dynasty. Its main hall stands on a two-tier stone terrace, and visitors in hanbok go in without a ticket.</p></div>
+</section>
+<section class="scene" id="s02" data-no="02">
+  <div class="head">
+    <span class="no">02</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">광화문 광장</h2>
+      <div class="sub"><span translate="no" class="notranslate">Gwanghwamun Gwangjang</span> · Gwanghwamun Square</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="02" aria-label="Play scene 02">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au02" preload="none" controls playsinline
+         aria-label="Scene 02 audio — English and Korean"
+         src="audio/scene_02.mp3"></audio>
+  <div class="audio-note" id="note02">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori came out into a wide square in front of a big gate.</p><p>A king sat on a tall stone seat with a book open on his lap.</p><p>Bori copied the king and opened his map like a book.</p><p>Then the two friends walked across the square to find the way on.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 큰 문 앞 넓은 광장으로 나갔어요.</p><p>왕이 높은 돌 의자에 앉아 무릎 위에 책을 펴고 있었어요.</p><p>보리는 왕을 따라 하며 지도를 책처럼 폈어요.</p><p>두 친구는 광장을 가로질러 다음 길을 찾았어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">광장</b><span class="ro notranslate" translate="no">gwangjang</span><span class="en">open square</span></li><li><b translate="no" class="notranslate">동상</b><span class="ro notranslate" translate="no">dongsang</span><span class="en">statue</span></li><li><b translate="no" class="notranslate">왕</b><span class="ro notranslate" translate="no">wang</span><span class="en">king</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Gwanghwamun is the front gate of Gyeongbokgung Palace. In the square, a seated statue of King Sejong holds a book, and a statue of Admiral Yi Sun-sin stands across from him.</p></div>
+</section>
+<section class="scene" id="s03" data-no="03">
+  <div class="head">
+    <span class="no">03</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">북촌 한옥 골목</h2>
+      <div class="sub"><span translate="no" class="notranslate">Bukchon Hanok Golmok</span> · Bukchon Hanok Alley</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="03" aria-label="Play scene 03">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au03" preload="none" controls playsinline
+         aria-label="Scene 03 audio — English and Korean"
+         src="audio/scene_03.mp3"></audio>
+  <div class="audio-note" id="note03">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>The alley began to climb between old Korean houses.</p><p>Beyond the low walls, tiled roofs rose like small waves.</p><p>Nabi watered a flower pot under the eaves.</p><p>At the end of the alley, the whole city lay below them.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>골목이 오래된 한옥 사이로 비탈져 올라갔어요.</p><p>낮은 담 너머로 기와지붕이 작은 물결처럼 이어졌어요.</p><p>나비는 처마 밑 화분에 물을 주었어요.</p><p>골목 끝에서 도시가 한눈에 내려다보였어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">골목</b><span class="ro notranslate" translate="no">golmok</span><span class="en">narrow alley</span></li><li><b translate="no" class="notranslate">기와</b><span class="ro notranslate" translate="no">giwa</span><span class="en">roof tile</span></li><li><b translate="no" class="notranslate">처마</b><span class="ro notranslate" translate="no">cheoma</span><span class="en">roof edge</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Bukchon is a village of old Korean houses between two palaces. People still live here, so visitors walk quietly.</p></div>
+</section>
+<section class="scene" id="s04" data-no="04">
+  <div class="head">
+    <span class="no">04</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">창덕궁 후원</h2>
+      <div class="sub"><span translate="no" class="notranslate">Changdeokgung Huwon</span> · Changdeokgung Secret Garden</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="04" aria-label="Play scene 04">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au04" preload="none" controls playsinline
+         aria-label="Scene 04 audio — English and Korean"
+         src="audio/scene_04.mp3"></audio>
+  <div class="audio-note" id="note04">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They passed a small gate into the quiet garden behind the palace.</p><p>A wooden pavilion stood at the edge of a still pond.</p><p>Two fish swam slowly under the water.</p><p>Nabi and Bori sat on the stone bridge and said nothing.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>작은 문을 지나 궁 뒤의 조용한 정원에 들어갔어요.</p><p>잔잔한 연못가에 나무 정자가 서 있었어요.</p><p>물속에서 물고기 두 마리가 천천히 헤엄쳤어요.</p><p>나비와 보리는 돌다리에 앉아 말없이 바라봤어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">연못</b><span class="ro notranslate" translate="no">yeonmot</span><span class="en">pond</span></li><li><b translate="no" class="notranslate">정자</b><span class="ro notranslate" translate="no">jeongja</span><span class="en">pavilion</span></li><li><b translate="no" class="notranslate">물고기</b><span class="ro notranslate" translate="no">mulgogi</span><span class="en">fish</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>The Secret Garden of Changdeokgung was the private garden of kings. Only a few groups a day may go in, with a guide.</p></div>
+</section>
+<section class="scene" id="s05" data-no="05">
+  <div class="head">
+    <span class="no">05</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">덕수궁 돌담길</h2>
+      <div class="sub"><span translate="no" class="notranslate">Deoksugung Doldamgil</span> · Deoksugung Stone Wall Road</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="05" aria-label="Play scene 05">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au05" preload="none" controls playsinline
+         aria-label="Scene 05 audio — English and Korean"
+         src="audio/scene_05.mp3"></audio>
+  <div class="audio-note" id="note05">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>In the evening light, the long stone wall turned warm.</p><p>A small sparrow on the wall followed them step by step.</p><p>Bori held out his paw, and the sparrow tilted its head.</p><p>So the three of them walked on together.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>저녁 빛에 긴 돌담이 따뜻한 색으로 물들었어요.</p><p>담 위의 작은 참새가 한 걸음씩 따라왔어요.</p><p>보리가 손을 내밀자 참새가 고개를 갸웃했어요.</p><p>그래서 셋은 나란히 걸었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">돌담</b><span class="ro notranslate" translate="no">doldam</span><span class="en">stone wall</span></li><li><b translate="no" class="notranslate">산책</b><span class="ro notranslate" translate="no">sanchaek</span><span class="en">a walk</span></li><li><b translate="no" class="notranslate">참새</b><span class="ro notranslate" translate="no">chamse</span><span class="en">sparrow</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>The Deoksugung stone wall road is a famous walking path. An old saying says a couple who walks here will part, but today it is a loved place for a walk.</p></div>
+</section>
+<section class="scene" id="s06" data-no="06">
+  <div class="head">
+    <span class="no">06</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">청계천 등불 산책</h2>
+      <div class="sub"><span translate="no" class="notranslate">Cheonggyecheon Deungbul Sanchaek</span> · Cheonggyecheon Lantern Walk</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="06" aria-label="Play scene 06">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au06" preload="none" controls playsinline
+         aria-label="Scene 06 audio — English and Korean"
+         src="audio/scene_06.mp3"></audio>
+  <div class="audio-note" id="note06">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>After sunset, they went down to the stream in the city.</p><p>Round paper lanterns hung low over the water in a line.</p><p>Nabi and Bori crossed on the stepping stones, one by one.</p><p>Below them, the water showed their own faces.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>해가 진 뒤 두 친구는 도시 한가운데 개천으로 갔어요.</p><p>동그란 등불이 물 위에 낮게 줄지어 걸렸어요.</p><p>나비와 보리는 징검다리를 한 칸씩 건넜어요.</p><p>물에 비친 자기 얼굴을 내려다보았어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">등불</b><span class="ro notranslate" translate="no">deungbul</span><span class="en">lantern light</span></li><li><b translate="no" class="notranslate">개천</b><span class="ro notranslate" translate="no">gaecheon</span><span class="en">stream</span></li><li><b translate="no" class="notranslate">징검다리</b><span class="ro notranslate" translate="no">jinggeomdari</span><span class="en">stepping stones</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Cheonggyecheon is a stream that runs through the middle of Seoul. In winter a lantern festival puts lights on the water.</p></div>
+</section>
+<section class="scene" id="s07" data-no="07">
+  <div class="head">
+    <span class="no">07</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">남산 케이블카</h2>
+      <div class="sub"><span translate="no" class="notranslate">Namsan Keibeulkka</span> · Namsan Cable Car</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="07" aria-label="Play scene 07">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au07" preload="none" controls playsinline
+         aria-label="Scene 07 audio — English and Korean"
+         src="audio/scene_07.mp3"></audio>
+  <div class="audio-note" id="note07">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They stepped into the cable car and held the rail.</p><p>Outside the window, the houses grew small below them.</p><p>Bori&#x27;s backpack touched the glass, and he laughed.</p><p>The top of the mountain came closer and closer.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>케이블카에 올라 손잡이를 꼭 잡았어요.</p><p>창밖에서는 집들이 점점 작아졌어요.</p><p>보리 배낭이 유리에 닿아 보리가 웃었어요.</p><p>산 꼭대기가 점점 가까워졌어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">케이블카</b><span class="ro notranslate" translate="no">keibeulkka</span><span class="en">cable car</span></li><li><b translate="no" class="notranslate">남산</b><span class="ro notranslate" translate="no">namsan</span><span class="en">Namsan mountain</span></li><li><b translate="no" class="notranslate">유리창</b><span class="ro notranslate" translate="no">yurichang</span><span class="en">glass window</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>The Namsan cable car has run since 1962. It takes about three minutes to reach the middle of Namsan.</p></div>
+</section>
+<section class="scene" id="s08" data-no="08">
+  <div class="head">
+    <span class="no">08</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">남산타워 야경</h2>
+      <div class="sub"><span translate="no" class="notranslate">Namsan Tawo Yagyeong</span> · N Seoul Tower at Night</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="08" aria-label="Play scene 08">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au08" preload="none" controls playsinline
+         aria-label="Scene 08 audio — English and Korean"
+         src="audio/scene_08.mp3"></audio>
+  <div class="audio-note" id="note08">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>At the top, a tall tower stood against the night sky.</p><p>The fence in front of it was full of small locks.</p><p>Nabi hung a lock with a heart drawn on it.</p><p>Below the hill, the city lights shone like stars.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>꼭대기에는 높은 타워가 밤하늘에 서 있었어요.</p><p>타워 앞 울타리에는 작은 자물쇠가 가득했어요.</p><p>나비는 하트를 그린 자물쇠를 걸었어요.</p><p>언덕 아래 도시 불빛이 별처럼 빛났어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">야경</b><span class="ro notranslate" translate="no">yagyeong</span><span class="en">night view</span></li><li><b translate="no" class="notranslate">자물쇠</b><span class="ro notranslate" translate="no">jamulsoe</span><span class="en">padlock</span></li><li><b translate="no" class="notranslate">전망대</b><span class="ro notranslate" translate="no">jeonmangdae</span><span class="en">viewing deck</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>N Seoul Tower opened in 1980. People write a wish on a lock and leave it on the fence below the tower.</p></div>
+</section>
+<section class="scene" id="s09" data-no="09">
+  <div class="head">
+    <span class="no">09</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">한강 유람선</h2>
+      <div class="sub"><span translate="no" class="notranslate">Hangang Yuramseon</span> · Han River Cruise</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="09" aria-label="Play scene 09">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au09" preload="none" controls playsinline
+         aria-label="Scene 09 audio — English and Korean"
+         src="audio/scene_09.mp3"></audio>
+  <div class="audio-note" id="note09">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>The boat left the bank and turned into the river.</p><p>Three seagulls flew after it, low over the water.</p><p>Nabi held up a bag of snacks, and the gulls came near.</p><p>Bori pointed at the two bridges far ahead.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>배가 물가를 떠나 강 한가운데로 나갔어요.</p><p>갈매기 세 마리가 물 위를 낮게 따라왔어요.</p><p>나비가 과자 봉지를 들자 갈매기가 가까이 왔어요.</p><p>보리가 멀리 있는 다리 두 개를 가리켰어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">유람선</b><span class="ro notranslate" translate="no">yuramseon</span><span class="en">tour boat</span></li><li><b translate="no" class="notranslate">갑판</b><span class="ro notranslate" translate="no">gapdan</span><span class="en">deck</span></li><li><b translate="no" class="notranslate">갈매기</b><span class="ro notranslate" translate="no">galmaegi</span><span class="en">seagull</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Han River boats leave from Yeouido and Ttukseom. From the water you can see the bridges and the city at one look.</p></div>
+</section>
+<section class="scene" id="s10" data-no="10">
+  <div class="head">
+    <span class="no">10</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">한강 돗자리 피크닉</h2>
+      <div class="sub"><span translate="no" class="notranslate">Hangang Dotjari Piknik</span> · Hangang Riverside Picnic</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="10" aria-label="Play scene 10">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au10" preload="none" controls playsinline
+         aria-label="Scene 10 audio — English and Korean"
+         src="audio/scene_10.mp3"></audio>
+  <div class="audio-note" id="note10">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They spread a mat on the grass by the river.</p><p>The sun went down and painted the water red.</p><p>They shared the chicken and drank cold cola.</p><p>The bicycle stood beside them, waiting quietly.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>강가 잔디에 돗자리를 폈어요.</p><p>해가 지며 강물을 붉게 물들였어요.</p><p>치킨을 나눠 먹고 시원한 콜라를 마셨어요.</p><p>자전거는 옆에 서서 조용히 기다렸어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">돗자리</b><span class="ro notranslate" translate="no">dotjari</span><span class="en">picnic mat</span></li><li><b translate="no" class="notranslate">강변</b><span class="ro notranslate" translate="no">gangbyeon</span><span class="en">riverside</span></li><li><b translate="no" class="notranslate">노을</b><span class="ro notranslate" translate="no">noeul</span><span class="en">sunset glow</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>On a summer evening, Seoul people order chicken and sit by the Han River. This is called a Hangang picnic.</p></div>
+</section>
+<section class="scene" id="s11" data-no="11">
+  <div class="head">
+    <span class="no">11</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">경주 첨성대</h2>
+      <div class="sub"><span translate="no" class="notranslate">Gyeongju Cheomseongdae</span> · Cheomseongdae Observatory</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="11" aria-label="Play scene 11">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au11" preload="none" controls playsinline
+         aria-label="Scene 11 audio — English and Korean"
+         src="audio/scene_11.mp3"></audio>
+  <div class="audio-note" id="note11">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They walked through a field of small flowers.</p><p>In the middle stood a tall stone tower, narrow at the top.</p><p>Bori counted the stones with one paw.</p><p>Through the small window, they could see the sky.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>작은 꽃이 가득한 들길을 걸었어요.</p><p>가운데에 위가 좁은 돌탑이 높이 서 있었어요.</p><p>보리가 손으로 돌을 하나하나 세어 봤어요.</p><p>작은 창으로 하늘이 보였어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">첨성대</b><span class="ro notranslate" translate="no">cheomseongdae</span><span class="en">star observatory</span></li><li><b translate="no" class="notranslate">별</b><span class="ro notranslate" translate="no">byeol</span><span class="en">star</span></li><li><b translate="no" class="notranslate">돌</b><span class="ro notranslate" translate="no">dol</span><span class="en">stone</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Cheomseongdae is the oldest stone observatory in Korea, built in the Silla period. People think its small window showed the stars.</p></div>
+</section>
+<section class="scene" id="s12" data-no="12">
+  <div class="head">
+    <span class="no">12</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">경주 불국사</h2>
+      <div class="sub"><span translate="no" class="notranslate">Gyeongju Bulguksa</span> · Bulguksa Temple</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="12" aria-label="Play scene 12">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au12" preload="none" controls playsinline
+         aria-label="Scene 12 audio — English and Korean"
+         src="audio/scene_12.mp3"></audio>
+  <div class="audio-note" id="note12">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They stood at the bottom of the stone stairs.</p><p>Step by step, they climbed up to the gate.</p><p>In the courtyard, two stone towers stood face to face.</p><p>The bell rang and filled the whole yard.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>돌계단 아래에 서서 위를 올려다봤어요.</p><p>한 칸씩 올라 문 앞에 다다랐어요.</p><p>마당에는 돌탑 두 개가 마주 서 있었어요.</p><p>종소리가 마당을 가득 채웠어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">절</b><span class="ro notranslate" translate="no">jeol</span><span class="en">temple</span></li><li><b translate="no" class="notranslate">탑</b><span class="ro notranslate" translate="no">tap</span><span class="en">stone pagoda</span></li><li><b translate="no" class="notranslate">종소리</b><span class="ro notranslate" translate="no">jongsori</span><span class="en">bell sound</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Bulguksa was built in 751 during the Silla kingdom. Two stone pagodas, Seokgatap and Dabotap, face each other in the courtyard.</p></div>
+</section>
+<section class="scene" id="s13" data-no="13">
+  <div class="head">
+    <span class="no">13</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">경주 동궁과 월지</h2>
+      <div class="sub"><span translate="no" class="notranslate">Gyeongju Donggunggwa Wolji</span> · Donggung &amp; Wolji at Night</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="13" aria-label="Play scene 13">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au13" preload="none" controls playsinline
+         aria-label="Scene 13 audio — English and Korean"
+         src="audio/scene_13.mp3"></audio>
+  <div class="audio-note" id="note13">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>When the sun went down, they sat by the pond.</p><p>The lights of the pavilion fell onto the water.</p><p>A small wind shook the water into soft lines.</p><p>There were two pavilions: one above, one below.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>해가 지자 두 친구는 연못가에 앉았어요.</p><p>정자 불빛이 물 위에 내려앉았어요.</p><p>바람이 불자 물결이 잔잔하게 흔들렸어요.</p><p>정자가 위에도 하나, 물에도 하나 있었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">연못</b><span class="ro notranslate" translate="no">yeonmot</span><span class="en">pond</span></li><li><b translate="no" class="notranslate">달</b><span class="ro notranslate" translate="no">dal</span><span class="en">moon</span></li><li><b translate="no" class="notranslate">불빛</b><span class="ro notranslate" translate="no">bulbit</span><span class="en">light</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Donggung and Wolji was a royal garden of Silla. At night the pavilion is lit, and the pond copies it.</p></div>
+</section>
+<section class="scene" id="s14" data-no="14">
+  <div class="head">
+    <span class="no">14</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">경주 대릉원</h2>
+      <div class="sub"><span translate="no" class="notranslate">Gyeongju Daereungwon</span> · Daereungwon Tomb Park</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="14" aria-label="Play scene 14">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au14" preload="none" controls playsinline
+         aria-label="Scene 14 audio — English and Korean"
+         src="audio/scene_14.mp3"></audio>
+  <div class="audio-note" id="note14">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>In the morning mist, the park was very quiet.</p><p>Round green hills rolled on, one after another.</p><p>Nabi put her paw on the soft grass.</p><p>A thousand years had passed, and it was still calm.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>아침 안개 속 공원은 아주 조용했어요.</p><p>둥근 초록 언덕이 잇따라 이어졌어요.</p><p>나비가 부드러운 잔디에 손을 얹었어요.</p><p>천 년이 지나도 이곳은 고요했어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">언덕</b><span class="ro notranslate" translate="no">eondeok</span><span class="en">hill</span></li><li><b translate="no" class="notranslate">소나무</b><span class="ro notranslate" translate="no">sonamu</span><span class="en">pine tree</span></li><li><b translate="no" class="notranslate">안개</b><span class="ro notranslate" translate="no">angae</span><span class="en">mist</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Daereungwon is a park of old Silla tombs covered with grass. The Cheonmachong tomb is here, and you can go inside it.</p></div>
+</section>
+<section class="scene" id="s15" data-no="15">
+  <div class="head">
+    <span class="no">15</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">안동 하회마을</h2>
+      <div class="sub"><span translate="no" class="notranslate">Andong Hahoe Maeul</span> · Hahoe Folk Village</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="15" aria-label="Play scene 15">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au15" preload="none" controls playsinline
+         aria-label="Scene 15 audio — English and Korean"
+         src="audio/scene_15.mp3"></audio>
+  <div class="audio-note" id="note15">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They followed the river to a village by the water.</p><p>Every house had a different roof: straw or tile.</p><p>A small ferry boat waited at the bank, tied with a rope.</p><p>The river turned around the village like an arm.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>강을 따라 물가의 마을에 다다랐어요.</p><p>집마다 지붕이 달랐어요. 짚이거나 기와였어요.</p><p>나룻배 한 척이 밧줄에 매여 기다렸어요.</p><p>강이 팔처럼 마을을 감싸 돌았어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">마을</b><span class="ro notranslate" translate="no">maeul</span><span class="en">village</span></li><li><b translate="no" class="notranslate">나룻배</b><span class="ro notranslate" translate="no">narutbae</span><span class="en">ferry boat</span></li><li><b translate="no" class="notranslate">강</b><span class="ro notranslate" translate="no">gang</span><span class="en">river</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Hahoe is a village where one family has lived for 600 years. The river bends around it, and the whole village is a UNESCO site.</p></div>
+</section>
+<section class="scene" id="s16" data-no="16">
+  <div class="head">
+    <span class="no">16</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">안동 하회탈춤</h2>
+      <div class="sub"><span translate="no" class="notranslate">Andong Hahoetalmchum</span> · Hahoe Mask Dance</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="16" aria-label="Play scene 16">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au16" preload="none" controls playsinline
+         aria-label="Scene 16 audio — English and Korean"
+         src="audio/scene_16.mp3"></audio>
+  <div class="audio-note" id="note16">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Drums began in the courtyard, and everyone came.</p><p>Two dancers in big wooden masks laughed out loud.</p><p>Nabi and Bori clapped their paws to the beat.</p><p>The dance filled the yard until the sun went down.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>마당에서 북이 울리자 사람들이 모여들었어요.</p><p>큰 나무탈을 쓴 두 사람이 크게 웃었어요.</p><p>나비와 보리가 장단에 맞춰 손뼉을 쳤어요.</p><p>해가 질 때까지 탈춤이 마당을 채웠어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">탈</b><span class="ro notranslate" translate="no">tal</span><span class="en">mask</span></li><li><b translate="no" class="notranslate">탈춤</b><span class="ro notranslate" translate="no">talchum</span><span class="en">mask dance</span></li><li><b translate="no" class="notranslate">북</b><span class="ro notranslate" translate="no">buk</span><span class="en">drum</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Hahoe mask dance makes fun of rich nobles from long ago. The masks are made of wood and have big smiles.</p></div>
+</section>
+<section class="scene" id="s17" data-no="17">
+  <div class="head">
+    <span class="no">17</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">안동 도산서원</h2>
+      <div class="sub"><span translate="no" class="notranslate">Andong Dosanseowon</span> · Dosanseowon Academy</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="17" aria-label="Play scene 17">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au17" preload="none" controls playsinline
+         aria-label="Scene 17 audio — English and Korean"
+         src="audio/scene_17.mp3"></audio>
+  <div class="audio-note" id="note17">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They climbed a hill above the river to an old school.</p><p>They sat on the wooden floor and looked down at the water.</p><p>Bori took a brush and wrote one letter.</p><p>Nabi looked at the letter for a long time.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>강 위 언덕에 있는 옛 학교에 올랐어요.</p><p>나무 마루에 앉아 물을 내려다봤어요.</p><p>보리가 붓을 들어 글자를 하나 썼어요.</p><p>나비는 그 글자를 오래 들여다봤어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">붓</b><span class="ro notranslate" translate="no">but</span><span class="en">brush</span></li><li><b translate="no" class="notranslate">글씨</b><span class="ro notranslate" translate="no">geulssi</span><span class="en">writing</span></li><li><b translate="no" class="notranslate">마루</b><span class="ro notranslate" translate="no">maru</span><span class="en">wooden floor</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Dosanseowon is a school from the 1500s, where the scholar Toegye taught. People still hold ceremonies here.</p></div>
+</section>
+<section class="scene" id="s18" data-no="18">
+  <div class="head">
+    <span class="no">18</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">전주 한옥마을</h2>
+      <div class="sub"><span translate="no" class="notranslate">Jeonju Hanok Maeul</span> · Jeonju Hanok Village</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="18" aria-label="Play scene 18">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au18" preload="none" controls playsinline
+         aria-label="Scene 18 audio — English and Korean"
+         src="audio/scene_18.mp3"></audio>
+  <div class="audio-note" id="note18">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>The alley was full of old houses with tiled roofs.</p><p>A small puppy walked in front and showed the way.</p><p>The fans on a rack shone in the sunlight.</p><p>The three of them stood in the same shade.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>골목이 기와지붕 한옥으로 가득했어요.</p><p>작은 강아지가 앞장서서 길을 안내했어요.</p><p>부채꽂이의 부챗살이 햇빛에 반짝였어요.</p><p>셋은 같은 그늘 아래에 나란히 섰어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">한옥</b><span class="ro notranslate" translate="no">hanok</span><span class="en">old Korean house</span></li><li><b translate="no" class="notranslate">부채</b><span class="ro notranslate" translate="no">buchae</span><span class="en">hand fan</span></li><li><b translate="no" class="notranslate">골목</b><span class="ro notranslate" translate="no">golmok</span><span class="en">alley</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Jeonju Hanok Village has about 700 old Korean houses. Many visitors rent a hanbok and walk around in it.</p></div>
+</section>
+<section class="scene" id="s19" data-no="19">
+  <div class="head">
+    <span class="no">19</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">전주 경기전</h2>
+      <div class="sub"><span translate="no" class="notranslate">Jeonju Gyeonggijeon</span> · Gyeonggijeon Shrine</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="19" aria-label="Play scene 19">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au19" preload="none" controls playsinline
+         aria-label="Scene 19 audio — English and Korean"
+         src="audio/scene_19.mp3"></audio>
+  <div class="audio-note" id="note19">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>A long stone path led to a low hall.</p><p>One big tree spread its branches over the path.</p><p>The doors of the hall were closed.</p><p>Only their own steps made a sound.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>긴 돌길이 낮은 건물 앞까지 이어졌어요.</p><p>큰 나무 하나가 길 위로 가지를 펼쳤어요.</p><p>건물의 문은 닫혀 있었어요.</p><p>두 사람의 발소리만 조용히 남았어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">초상화</b><span class="ro notranslate" translate="no">chosanghwa</span><span class="en">portrait</span></li><li><b translate="no" class="notranslate">은행나무</b><span class="ro notranslate" translate="no">eunhaengnamu</span><span class="en">ginkgo tree</span></li><li><b translate="no" class="notranslate">사당</b><span class="ro notranslate" translate="no">sadang</span><span class="en">shrine</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Gyeonggijeon keeps a painting of King Taejo, the first king of Joseon. Jeonju is the old home of the Joseon royal family.</p></div>
+</section>
+<section class="scene" id="s20" data-no="20">
+  <div class="head">
+    <span class="no">20</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">수원 화성</h2>
+      <div class="sub"><span translate="no" class="notranslate">Suwon Hwaseong</span> · Suwon Hwaseong Fortress</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="20" aria-label="Play scene 20">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au20" preload="none" controls playsinline
+         aria-label="Scene 20 audio — English and Korean"
+         src="audio/scene_20.mp3"></audio>
+  <div class="audio-note" id="note20">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They started at the bottom of the long stone wall.</p><p>A stone stair took them up to the top.</p><p>Between the low blocks, the town lay below.</p><p>The wind ran along the wall with them.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>긴 돌담 아래에서 걸음을 시작했어요.</p><p>돌계단을 올라 담 위에 섰어요.</p><p>낮은 벽 사이로 마을이 내려다보였어요.</p><p>바람이 담을 따라 함께 달렸어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">성벽</b><span class="ro notranslate" translate="no">seongbyeok</span><span class="en">fortress wall</span></li><li><b translate="no" class="notranslate">성문</b><span class="ro notranslate" translate="no">seongmun</span><span class="en">fortress gate</span></li><li><b translate="no" class="notranslate">망루</b><span class="ro notranslate" translate="no">mangnu</span><span class="en">watchtower</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Hwaseong was finished in 1796 by King Jeongjo. You can walk all the way around the wall, about 5.7 km.</p></div>
+</section>
+<section class="scene" id="s21" data-no="21">
+  <div class="head">
+    <span class="no">21</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">부산 감천문화마을</h2>
+      <div class="sub"><span translate="no" class="notranslate">Busan Gamcheon Munhwa Maeul</span> · Gamcheon Culture Village</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="21" aria-label="Play scene 21">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au21" preload="none" controls playsinline
+         aria-label="Scene 21 audio — English and Korean"
+         src="audio/scene_21.mp3"></audio>
+  <div class="audio-note" id="note21">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They looked up the hill from the bottom of the stairs.</p><p>Small houses sat on top of each other like steps.</p><p>On one wall, a big fish was painted in blue.</p><p>At the top, the sea opened below them.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>계단 아래에서 언덕을 올려다봤어요.</p><p>작은 집들이 계단처럼 겹겹이 앉아 있었어요.</p><p>한 벽에는 큰 물고기 그림이 그려져 있었어요.</p><p>꼭대기에서 바다가 넓게 펼쳐졌어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">언덕</b><span class="ro notranslate" translate="no">eondeok</span><span class="en">hill</span></li><li><b translate="no" class="notranslate">벽화</b><span class="ro notranslate" translate="no">byeokhwa</span><span class="en">wall painting</span></li><li><b translate="no" class="notranslate">골목</b><span class="ro notranslate" translate="no">golmok</span><span class="en">alley</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Gamcheon village began when people who lost their homes in the Korean War built houses on this hill. Artists painted the walls, and it became famous.</p></div>
+</section>
+<section class="scene" id="s22" data-no="22">
+  <div class="head">
+    <span class="no">22</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">부산 해운대 해변</h2>
+      <div class="sub"><span translate="no" class="notranslate">Busan Haeundae Haebyeon</span> · Haeundae Beach</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="22" aria-label="Play scene 22">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au22" preload="none" controls playsinline
+         aria-label="Scene 22 audio — English and Korean"
+         src="audio/scene_22.mp3"></audio>
+  <div class="audio-note" id="note22">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They put their feet into the cool sand.</p><p>A wave came up and wet their ankles.</p><p>A seagull flew low over their heads.</p><p>Tall buildings stood behind the waves.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>시원한 모래에 발을 담갔어요.</p><p>파도가 밀려와 발목을 적셨어요.</p><p>갈매기 한 마리가 머리 위로 낮게 날았어요.</p><p>파도 뒤로 높은 빌딩들이 서 있었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">해변</b><span class="ro notranslate" translate="no">haebyeon</span><span class="en">beach</span></li><li><b translate="no" class="notranslate">파도</b><span class="ro notranslate" translate="no">pado</span><span class="en">wave</span></li><li><b translate="no" class="notranslate">갈매기</b><span class="ro notranslate" translate="no">galmaegi</span><span class="en">seagull</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Haeundae is the most famous beach in Busan. On summer nights, the sand is full of people.</p></div>
+</section>
+<section class="scene" id="s23" data-no="23">
+  <div class="head">
+    <span class="no">23</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">부산 광안대교 야경</h2>
+      <div class="sub"><span translate="no" class="notranslate">Busan Gwangandagyo Yagyeong</span> · Gwangalli Bridge at Night</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="23" aria-label="Play scene 23">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au23" preload="none" controls playsinline
+         aria-label="Scene 23 audio — English and Korean"
+         src="audio/scene_23.mp3"></audio>
+  <div class="audio-note" id="note23">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>At night they sat on a bench by the sea.</p><p>The bridge lights made a long line on the water.</p><p>One small boat passed under the lights.</p><p>They looked at it for a long, long time.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>밤에 바닷가 벤치에 앉았어요.</p><p>다리 불빛이 물 위에 길게 늘어섰어요.</p><p>작은 배 한 척이 불빛 아래를 지나갔어요.</p><p>둘은 한참 동안 그 빛을 바라봤어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">다리</b><span class="ro notranslate" translate="no">dari</span><span class="en">bridge</span></li><li><b translate="no" class="notranslate">야경</b><span class="ro notranslate" translate="no">yagyeong</span><span class="en">night view</span></li><li><b translate="no" class="notranslate">바다</b><span class="ro notranslate" translate="no">bada</span><span class="en">sea</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Gwangandaegyo Bridge opened in 2003. At night its lights shine on the sea, and people come to the beach to see them.</p></div>
+</section>
+<section class="scene" id="s24" data-no="24">
+  <div class="head">
+    <span class="no">24</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">제주 성산일출봉</h2>
+      <div class="sub"><span translate="no" class="notranslate">Jeju Seongsan Ilchulbong</span> · Seongsan Ilchulbong</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="24" aria-label="Play scene 24">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au24" preload="none" controls playsinline
+         aria-label="Scene 24 audio — English and Korean"
+         src="audio/scene_24.mp3"></audio>
+  <div class="audio-note" id="note24">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>At sunrise, they sat on a rock by the sea.</p><p>The sun came up slowly from the water.</p><p>The little dog wagged its tail.</p><p>All three sat in the same warm light.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>해가 뜰 때, 바닷가 바위에 앉았어요.</p><p>해가 물 위에서 천천히 올라왔어요.</p><p>작은 강아지가 꼬리를 흔들었어요.</p><p>셋은 같은 따뜻한 빛을 받았어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">일출</b><span class="ro notranslate" translate="no">ilchul</span><span class="en">sunrise</span></li><li><b translate="no" class="notranslate">화산</b><span class="ro notranslate" translate="no">hwasan</span><span class="en">volcano</span></li><li><b translate="no" class="notranslate">바다</b><span class="ro notranslate" translate="no">bada</span><span class="en">sea</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Seongsan Ilchulbong is a hill made by a volcano under the sea. It is a UNESCO natural site, and people climb it to see the sunrise.</p></div>
+</section>
+<section class="scene" id="s25" data-no="25">
+  <div class="head">
+    <span class="no">25</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">제주 유채꽃밭</h2>
+      <div class="sub"><span translate="no" class="notranslate">Jeju Yuchaekkotbat</span> · Jeju Canola Field</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="25" aria-label="Play scene 25">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au25" preload="none" controls playsinline
+         aria-label="Scene 25 audio — English and Korean"
+         src="audio/scene_25.mp3"></audio>
+  <div class="audio-note" id="note25">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>A yellow flower field opened as far as they could see.</p><p>The little dog ran between the flowers.</p><p>Nabi held one flower and only smelled it.</p><p>Behind them, Hallasan stood in the sky.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>노란 꽃밭이 눈이 닿는 데까지 펼쳐졌어요.</p><p>작은 강아지가 꽃 사이를 달렸어요.</p><p>나비는 꽃을 꺾지 않고 냄새만 맡았어요.</p><p>뒤로는 한라산이 하늘에 서 있었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">유채꽃</b><span class="ro notranslate" translate="no">yuchaekkot</span><span class="en">canola flower</span></li><li><b translate="no" class="notranslate">봄</b><span class="ro notranslate" translate="no">bom</span><span class="en">spring</span></li><li><b translate="no" class="notranslate">한라산</b><span class="ro notranslate" translate="no">hallasan</span><span class="en">Hallasan mountain</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Canola flowers open on Jeju in March and April. The yellow fields mean that spring has come.</p></div>
+</section>
+<section class="scene" id="s26" data-no="26">
+  <div class="head">
+    <span class="no">26</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">제주 돌하르방</h2>
+      <div class="sub"><span translate="no" class="notranslate">Jeju Dolhareubang</span> · Dol Hareubang</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="26" aria-label="Play scene 26">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au26" preload="none" controls playsinline
+         aria-label="Scene 26 audio — English and Korean"
+         src="audio/scene_26.mp3"></audio>
+  <div class="audio-note" id="note26">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>A stone grandfather stood by the old village gate.</p><p>His eyes were round, and his hands were big.</p><p>Bori stood on tiptoe and met his hand.</p><p>The little dog sat down at his feet.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>옛 마을 문 앞에 돌할아버지가 서 있었어요.</p><p>눈은 동그랗고 손은 아주 컸어요.</p><p>보리가 까치발을 들고 그 손을 마주 댔어요.</p><p>작은 강아지가 그 발밑에 앉았어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">돌하르방</b><span class="ro notranslate" translate="no">dolhareubang</span><span class="en">stone grandfather statue</span></li><li><b translate="no" class="notranslate">성문</b><span class="ro notranslate" translate="no">seongmun</span><span class="en">village gate</span></li><li><b translate="no" class="notranslate">수호신</b><span class="ro notranslate" translate="no">suhosin</span><span class="en">guardian spirit</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Dolhareubang are stone statues that stood at the gates of Jeju villages. People believed they kept the village safe.</p></div>
+</section>
+<section class="scene" id="s27" data-no="27">
+  <div class="head">
+    <span class="no">27</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">제주 해녀</h2>
+      <div class="sub"><span translate="no" class="notranslate">Jeju Haenyeo</span> · Jeju Haenyeo</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="27" aria-label="Play scene 27">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au27" preload="none" controls playsinline
+         aria-label="Scene 27 audio — English and Korean"
+         src="audio/scene_27.mp3"></audio>
+  <div class="audio-note" id="note27">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>In the morning, a diver stood on the rocks.</p><p>She took a big breath and walked into the sea.</p><p>A round orange buoy floated on the water.</p><p>Nabi and Bori waved from the shore.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>아침에 잠수부가 바위 위에 서 있었어요.</p><p>숨을 크게 들이쉬고 바다로 들어갔어요.</p><p>물 위에 둥근 주황색 부표가 떠 있었어요.</p><p>나비와 보리가 물가에서 손을 흔들었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">해녀</b><span class="ro notranslate" translate="no">haenyeo</span><span class="en">woman sea diver</span></li><li><b translate="no" class="notranslate">잠수</b><span class="ro notranslate" translate="no">jamsu</span><span class="en">diving</span></li><li><b translate="no" class="notranslate">부표</b><span class="ro notranslate" translate="no">bupyo</span><span class="en">float</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Jeju haenyeo are women who dive without air tanks to gather sea food. Their way of work is a UNESCO heritage.</p></div>
+</section>
+<section class="scene" id="s28" data-no="28">
+  <div class="head">
+    <span class="no">28</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">제주 오름과 말</h2>
+      <div class="sub"><span translate="no" class="notranslate">Jeju Oreumgwa Mal</span> · Jeju Oreum &amp; Horses</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="28" aria-label="Play scene 28">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au28" preload="none" controls playsinline
+         aria-label="Scene 28 audio — English and Korean"
+         src="audio/scene_28.mp3"></audio>
+  <div class="audio-note" id="note28">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>A low green hill rose behind a stone wall.</p><p>Two small horses were eating grass, heads down.</p><p>Nabi and Bori leaned over the wall.</p><p>One horse blinked its big eyes.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>낮은 초록 언덕이 돌담 뒤로 솟았어요.</p><p>작은 말 두 마리가 고개를 숙이고 풀을 먹었어요.</p><p>나비와 보리가 담 위로 몸을 기울였어요.</p><p>말 한 마리가 큰 눈을 깜빡였어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">오름</b><span class="ro notranslate" translate="no">oreum</span><span class="en">small volcanic hill</span></li><li><b translate="no" class="notranslate">조랑말</b><span class="ro notranslate" translate="no">jorangmal</span><span class="en">Jeju pony</span></li><li><b translate="no" class="notranslate">돌담</b><span class="ro notranslate" translate="no">doldam</span><span class="en">stone wall</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Jeju has about 360 oreum, small hills made by volcanoes. The Jeju pony is a small, strong horse from the island.</p></div>
+</section>
+<section class="scene" id="s29" data-no="29">
+  <div class="head">
+    <span class="no">29</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">통영 동피랑 벽화마을</h2>
+      <div class="sub"><span translate="no" class="notranslate">Tongyeong Dongpirang Byeokhwa Maeul</span> · Dongpirang Mural Village</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="29" aria-label="Play scene 29">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au29" preload="none" controls playsinline
+         aria-label="Scene 29 audio — English and Korean"
+         src="audio/scene_29.mp3"></audio>
+  <div class="audio-note" id="note29">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Every wall in the alley had a picture on it.</p><p>One wall had a fish, and another had a sun.</p><p>At the end of the stairs, the harbour opened.</p><p>Three fishing boats stood still on the water.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>골목의 벽마다 그림이 그려져 있었어요.</p><p>어떤 벽에는 물고기, 어떤 벽에는 해가 있었어요.</p><p>계단 끝에서 항구가 펼쳐졌어요.</p><p>배 세 척이 물 위에 가만히 서 있었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">벽화</b><span class="ro notranslate" translate="no">byeokhwa</span><span class="en">wall painting</span></li><li><b translate="no" class="notranslate">항구</b><span class="ro notranslate" translate="no">hanggu</span><span class="en">harbour</span></li><li><b translate="no" class="notranslate">계단</b><span class="ro notranslate" translate="no">gyedan</span><span class="en">stairs</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Dongpirang is a village on a hill above Tongyeong harbour. People painted the walls, and the view of the sea became famous.</p></div>
+</section>
+<section class="scene" id="s30" data-no="30">
+  <div class="head">
+    <span class="no">30</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">여수 밤바다</h2>
+      <div class="sub"><span translate="no" class="notranslate">Yeosu Bambda</span> · Yeosu Night Sea</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="30" aria-label="Play scene 30">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au30" preload="none" controls playsinline
+         aria-label="Scene 30 audio — English and Korean"
+         src="audio/scene_30.mp3"></audio>
+  <div class="audio-note" id="note30">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They stood in front of the night sea.</p><p>Bridge lights shook along the water.</p><p>Only the sound of small waves was heard.</p><p>They sat side by side on the bench.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>밤바다 앞에 나란히 섰어요.</p><p>다리 불빛이 물을 따라 흔들렸어요.</p><p>작은 파도 소리만 들렸어요.</p><p>벤치에 나란히 앉아 오래 바라봤어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">밤바다</b><span class="ro notranslate" translate="no">bambada</span><span class="en">night sea</span></li><li><b translate="no" class="notranslate">산책로</b><span class="ro notranslate" translate="no">sanchaekno</span><span class="en">walking path</span></li><li><b translate="no" class="notranslate">파도</b><span class="ro notranslate" translate="no">pado</span><span class="en">wave</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>The Yeosu night sea is famous for its song. Dolsan Bridge is lit at night, and the lights fall on the water.</p></div>
+</section>
+<section class="scene" id="s31" data-no="31">
+  <div class="head">
+    <span class="no">31</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">정동진 해돋이</h2>
+      <div class="sub"><span translate="no" class="notranslate">Jeongdongjin Haeddoeji</span> · Jeongdongjin Sunrise</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="31" aria-label="Play scene 31">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au31" preload="none" controls playsinline
+         aria-label="Scene 31 audio — English and Korean"
+         src="audio/scene_31.mp3"></audio>
+  <div class="audio-note" id="note31">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>At dawn they stood at a tiny station by the sea.</p><p>The sun came up at the end of the rails.</p><p>Nabi and Bori put their paws together.</p><p>They wished for the same thing.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>새벽에 바닷가 작은 기차역에 섰어요.</p><p>기찻길 끝에서 해가 올라왔어요.</p><p>나비와 보리는 두 손을 모았어요.</p><p>둘은 같은 소원을 빌었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">해돋이</b><span class="ro notranslate" translate="no">haeddoeji</span><span class="en">sunrise</span></li><li><b translate="no" class="notranslate">기차역</b><span class="ro notranslate" translate="no">gichayeok</span><span class="en">train station</span></li><li><b translate="no" class="notranslate">철로</b><span class="ro notranslate" translate="no">cheollo</span><span class="en">railway track</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Jeongdongjin station is the closest station to the sea in Korea. On January 1, many people come here to see the first sunrise.</p></div>
+</section>
+<section class="scene" id="s32" data-no="32">
+  <div class="head">
+    <span class="no">32</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">강릉 안목 커피거리</h2>
+      <div class="sub"><span translate="no" class="notranslate">Gangneung Anmok Keopi Geori</span> · Anmok Coffee Street</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="32" aria-label="Play scene 32">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au32" preload="none" controls playsinline
+         aria-label="Scene 32 audio — English and Korean"
+         src="audio/scene_32.mp3"></audio>
+  <div class="audio-note" id="note32">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They sat on a bench at the coffee street by the sea.</p><p>Both held the warm cup with two paws.</p><p>A seagull landed on the back of the bench.</p><p>They took a sip with the sound of the waves.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>바닷가 커피 거리의 벤치에 앉았어요.</p><p>두 손으로 따뜻한 잔을 감쌌어요.</p><p>갈매기가 벤치 등에 내려앉았어요.</p><p>파도 소리와 함께 한 모금 마셨어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">커피</b><span class="ro notranslate" translate="no">keopi</span><span class="en">coffee</span></li><li><b translate="no" class="notranslate">바다</b><span class="ro notranslate" translate="no">bada</span><span class="en">sea</span></li><li><b translate="no" class="notranslate">벤치</b><span class="ro notranslate" translate="no">benchi</span><span class="en">bench</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Anmok beach is where the Korean coffee street began. People come to drink coffee while they look at the sea.</p></div>
+</section>
+<section class="scene" id="s33" data-no="33">
+  <div class="head">
+    <span class="no">33</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">순천만 갈대밭</h2>
+      <div class="sub"><span translate="no" class="notranslate">Suncheonman Galdae Bat</span> · Suncheon Bay Reed Field</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="33" aria-label="Play scene 33">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au33" preload="none" controls playsinline
+         aria-label="Scene 33 audio — English and Korean"
+         src="audio/scene_33.mp3"></audio>
+  <div class="audio-note" id="note33">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They walked along a wooden path above the mud.</p><p>The reeds were taller than their heads.</p><p>The wind bent all the reeds at once.</p><p>Two birds flew low over the mudflat.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>갯벌 위 나무길을 따라 걸었어요.</p><p>갈대가 머리보다 훨씬 높았어요.</p><p>바람이 불자 갈대가 한꺼번에 숙여졌어요.</p><p>갯벌 위로 새 두 마리가 낮게 날았어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">갈대</b><span class="ro notranslate" translate="no">galdae</span><span class="en">reed</span></li><li><b translate="no" class="notranslate">갯벌</b><span class="ro notranslate" translate="no">gaetbeol</span><span class="en">mudflat</span></li><li><b translate="no" class="notranslate">습지</b><span class="ro notranslate" translate="no">seupji</span><span class="en">wetland</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Suncheon Bay is a wide wetland where the reed field meets the mudflat. Many winter birds come here.</p></div>
+</section>
+<section class="scene" id="s34" data-no="34">
+  <div class="head">
+    <span class="no">34</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">담양 죽녹원</h2>
+      <div class="sub"><span translate="no" class="notranslate">Damyang Juknokwon</span> · Damyang Bamboo Forest</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="34" aria-label="Play scene 34">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au34" preload="none" controls playsinline
+         aria-label="Scene 34 audio — English and Korean"
+         src="audio/scene_34.mp3"></audio>
+  <div class="audio-note" id="note34">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They stepped into a forest of tall bamboo.</p><p>The sky above them looked green.</p><p>Bori ran his paw along a bamboo stalk.</p><p>At their feet, the wind made a soft sound.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>키 큰 대나무 숲에 들어섰어요.</p><p>머리 위 하늘이 초록으로 보였어요.</p><p>보리가 대나무 줄기를 손으로 쓸어 봤어요.</p><p>발밑에서 바람이 부드러운 소리를 냈어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">대나무</b><span class="ro notranslate" translate="no">daenamu</span><span class="en">bamboo</span></li><li><b translate="no" class="notranslate">숲</b><span class="ro notranslate" translate="no">sup</span><span class="en">forest</span></li><li><b translate="no" class="notranslate">그늘</b><span class="ro notranslate" translate="no">geuneul</span><span class="en">shade</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Juknokwon is a bamboo garden in Damyang. Even in summer, the path under the bamboo is cool.</p></div>
+</section>
+<section class="scene" id="s35" data-no="35">
+  <div class="head">
+    <span class="no">35</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">보성 녹차밭</h2>
+      <div class="sub"><span translate="no" class="notranslate">Boseong Nokchabat</span> · Boseong Tea Field</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="35" aria-label="Play scene 35">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au35" preload="none" controls playsinline
+         aria-label="Scene 35 audio — English and Korean"
+         src="audio/scene_35.mp3"></audio>
+  <div class="audio-note" id="note35">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>At the tea field, green rows went up the hill.</p><p>The rows curved like waves on the ground.</p><p>Nabi picked one leaf and smelled it.</p><p>Their baskets were still light.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>차밭 입구에서 초록 줄이 언덕으로 올라갔어요.</p><p>줄이 땅 위에서 물결처럼 굽이쳤어요.</p><p>나비가 잎을 하나 따서 냄새를 맡았어요.</p><p>등에 멘 바구니는 아직 가벼웠어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">녹차</b><span class="ro notranslate" translate="no">nokcha</span><span class="en">green tea</span></li><li><b translate="no" class="notranslate">차밭</b><span class="ro notranslate" translate="no">chabat</span><span class="en">tea field</span></li><li><b translate="no" class="notranslate">잎</b><span class="ro notranslate" translate="no">ip</span><span class="en">leaf</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Boseong is the green tea capital of Korea. The curved tea rows are a famous photo spot.</p></div>
+</section>
+<section class="scene" id="s36" data-no="36">
+  <div class="head">
+    <span class="no">36</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">템플스테이</h2>
+      <div class="sub"><span translate="no" class="notranslate">Tempeul Seutei</span> · Temple Stay</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="36" aria-label="Play scene 36">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au36" preload="none" controls playsinline
+         aria-label="Scene 36 audio — English and Korean"
+         src="audio/scene_36.mp3"></audio>
+  <div class="audio-note" id="note36">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>At dawn, the temple bell rang.</p><p>Paper lanterns hung in a row under the roof.</p><p>A small temple cat came up to the wooden floor.</p><p>The three of them sat still and listened.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>새벽에 절의 종이 울렸어요.</p><p>처마 밑에 종이 등이 줄지어 걸렸어요.</p><p>작은 절 고양이가 마루로 올라왔어요.</p><p>셋은 조용히 앉아 소리를 들었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">절</b><span class="ro notranslate" translate="no">jeol</span><span class="en">temple</span></li><li><b translate="no" class="notranslate">새벽</b><span class="ro notranslate" translate="no">saebyeok</span><span class="en">dawn</span></li><li><b translate="no" class="notranslate">연등</b><span class="ro notranslate" translate="no">yeondeung</span><span class="en">lantern</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>A temple stay is one night at a Korean temple. You join the early morning prayer and eat simple temple food.</p></div>
+</section>
+<section class="scene" id="s37" data-no="37">
+  <div class="head">
+    <span class="no">37</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">태권도 도장</h2>
+      <div class="sub"><span translate="no" class="notranslate">Taegwondo Dojang</span> · Taekwondo Dojang</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="37" aria-label="Play scene 37">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au37" preload="none" controls playsinline
+         aria-label="Scene 37 audio — English and Korean"
+         src="audio/scene_37.mp3"></audio>
+  <div class="audio-note" id="note37">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They walked into the dojang in white suits.</p><p>They tied their belts and faced each other.</p><p>Bori kicked the round pad with his foot.</p><p>Nabi held the pad with both paws.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>흰 옷을 입고 도장에 들어섰어요.</p><p>띠를 매고 서로 마주 섰어요.</p><p>보리가 발을 들어 둥근 미트를 찼어요.</p><p>나비가 두 손으로 미트를 꼭 잡았어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">태권도</b><span class="ro notranslate" translate="no">taegwondo</span><span class="en">Korean martial art</span></li><li><b translate="no" class="notranslate">발차기</b><span class="ro notranslate" translate="no">balchagi</span><span class="en">kick</span></li><li><b translate="no" class="notranslate">띠</b><span class="ro notranslate" translate="no">tti</span><span class="en">belt</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Taekwondo is a Korean martial art and an Olympic sport. Students bow to each other and wear a white suit with a belt.</p></div>
+</section>
+<section class="scene" id="s38" data-no="38">
+  <div class="head">
+    <span class="no">38</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">도자기 빚기</h2>
+      <div class="sub"><span translate="no" class="notranslate">Dojagi Bitgi</span> · Pottery Wheel</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="38" aria-label="Play scene 38">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au38" preload="none" controls playsinline
+         aria-label="Scene 38 audio — English and Korean"
+         src="audio/scene_38.mp3"></audio>
+  <div class="audio-note" id="note38">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They put a lump of clay on the wheel.</p><p>The wheel turned slowly under their hands.</p><p>They built the wall of the bowl with wet paws.</p><p>One bowl stood up on the wheel.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>흙 한 덩어리를 물레 위에 올렸어요.</p><p>물레가 손 밑에서 천천히 돌았어요.</p><p>젖은 손으로 그릇 벽을 세웠어요.</p><p>물레 위에 그릇 하나가 서 있었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">도자기</b><span class="ro notranslate" translate="no">dojagi</span><span class="en">pottery</span></li><li><b translate="no" class="notranslate">물레</b><span class="ro notranslate" translate="no">mulre</span><span class="en">potter&#x27;s wheel</span></li><li><b translate="no" class="notranslate">흙</b><span class="ro notranslate" translate="no">heuk</span><span class="en">clay</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>In Korea, potters make bowls and jars by hand. The wheel turns the clay so that both hands can shape it.</p></div>
+</section>
+<section class="scene" id="s39" data-no="39">
+  <div class="head">
+    <span class="no">39</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">국악 공연</h2>
+      <div class="sub"><span translate="no" class="notranslate">Gugak Gongyeon</span> · Gugak Ensemble</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="39" aria-label="Play scene 39">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au39" preload="none" controls playsinline
+         aria-label="Scene 39 audio — English and Korean"
+         src="audio/scene_39.mp3"></audio>
+  <div class="audio-note" id="note39">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They sat in the front row of a small stage.</p><p>The zither strings sounded one by one.</p><p>The drum went faster and faster.</p><p>Nabi and Bori clapped their paws.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>작은 무대 앞줄에 앉았어요.</p><p>긴 줄 악기에서 소리가 하나씩 났어요.</p><p>장구 소리가 점점 빠르게 이어졌어요.</p><p>나비와 보리가 손뼉을 쳤어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">국악</b><span class="ro notranslate" translate="no">gugak</span><span class="en">Korean traditional music</span></li><li><b translate="no" class="notranslate">가야금</b><span class="ro notranslate" translate="no">gayageum</span><span class="en">Korean zither</span></li><li><b translate="no" class="notranslate">장구</b><span class="ro notranslate" translate="no">janggu</span><span class="en">hourglass drum</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Gugak is Korean traditional music. A gayageum, a janggu drum and a bamboo flute often play together.</p></div>
+</section>
+<section class="scene" id="s40" data-no="40">
+  <div class="head">
+    <span class="no">40</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">한지 등 만들기</h2>
+      <div class="sub"><span translate="no" class="notranslate">Hanji Deung Mandeulgi</span> · Hanji Lantern Making</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="40" aria-label="Play scene 40">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au40" preload="none" controls playsinline
+         aria-label="Scene 40 audio — English and Korean"
+         src="audio/scene_40.mp3"></audio>
+  <div class="audio-note" id="note40">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They held a thin bamboo frame in their paws.</p><p>They pasted soft paper on it with glue.</p><p>A small light went inside.</p><p>The lanterns began to shine softly.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>가느다란 대나무 틀을 손으로 잡았어요.</p><p>풀을 바르고 부드러운 종이를 붙였어요.</p><p>안에 작은 불을 넣었어요.</p><p>등 두 개가 은은하게 빛났어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">한지</b><span class="ro notranslate" translate="no">hanji</span><span class="en">Korean paper</span></li><li><b translate="no" class="notranslate">등</b><span class="ro notranslate" translate="no">deung</span><span class="en">lantern</span></li><li><b translate="no" class="notranslate">풀</b><span class="ro notranslate" translate="no">pul</span><span class="en">paste</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Hanji is Korean paper made from the mulberry tree. Glued in layers, it makes lanterns, fans and doors.</p></div>
+</section>
+  <footer><span>SeoJin Yu</span><span>MIA BOOKS · <i translate="no" class="notranslate">미아북스</i></span></footer>
+</div>
+<script>
+const scenes = Array.from(document.querySelectorAll('.scene'));
+const sel = document.getElementById('sel');
+
+function highlight(el, push) {
+  if (!el) return;
+  scenes.forEach(s => s.classList.remove('flash'));
+  el.classList.add('flash');
+  el.scrollIntoView({behavior: 'smooth', block: 'start'});
+  sel.value = el.id;
+  const no = el.dataset.no;
+  document.title = 'Scene ' + no + ' \u00b7 Cozy Korea · Vol. 2 audio | MIA BOOKS';
+  if (push) history.replaceState(null, '', '#' + no);
+}
+
+function fromHash(push) {
+  const h = (location.hash || '').replace('#', '').replace(/^s/, '');
+  if (!h) return;
+  const n = String(parseInt(h, 10)).padStart(2, '0');
+  highlight(document.getElementById('s' + n), push);
+}
+
+window.addEventListener('hashchange', () => fromHash(false));
+sel.addEventListener('change', e => { if (e.target.value) highlight(document.getElementById(e.target.value), true); });
+
+document.querySelectorAll('.play').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const no = btn.dataset.no;
+    const au = document.getElementById('au' + no);
+    document.querySelectorAll('audio').forEach(a => { if (a !== au) { a.pause(); } });
+    document.querySelectorAll('.play').forEach(b => { if (b !== btn) b.textContent = '\u25b6'; });
+    if (au.paused) {
+      const p = au.play();
+      if (p && p.catch) p.catch(() => {});
+      btn.textContent = '\u275a\u275a';
+    } else {
+      au.pause();
+      btn.textContent = '\u25b6';
+    }
+  });
+  const au = document.getElementById('au' + btn.dataset.no);
+  au.addEventListener('play', () => { btn.textContent = '\u275a\u275a'; });
+  au.addEventListener('pause', () => { btn.textContent = '\u25b6'; });
+  au.addEventListener('ended', () => { btn.textContent = '\u25b6'; });
+  au.addEventListener('error', () => {
+    const n = document.getElementById('note' + btn.dataset.no);
+    if (n) n.style.display = 'block';
+  });
+});
+
+fromHash(false);
+window.addEventListener('load', () => fromHash(false));
+</script>
+</body></html>

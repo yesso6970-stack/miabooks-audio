@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Cozy Korea · Vol. 3 · Audio Stories (EN + KR) | MIA BOOKS</title>
+<meta name="description" content="Cozy Korea · Vol. 3 — Cafe, K-Pop &amp; City Life. Scan the QR code in the book and the scene opens here: the story read aloud in English and Korean, with three Korean words to learn.">
+<meta name="theme-color" content="#1E2C3A">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<style>
+:root{--navy:#1E2C3A;--crimson:#AC3B2C;--gold:#A9854E;--gold2:#C9A96F;--cream:#FBF7F0;
+--line:#E2D5C0;--ink:#23262B;--muted:#6D6A64;--blush:#F6E3DA}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--cream);color:var(--ink)}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,system-ui,sans-serif;
+line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px 70px}
+header{background:var(--navy);color:#F6EFE2}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px}
+.brand{font-size:11px;font-weight:800;letter-spacing:.22em;color:var(--gold2)}
+.brand small{display:block;font-size:9px;letter-spacing:.18em;color:#A9B2BC;font-weight:600;margin-top:2px}
+.series{font-size:10px;letter-spacing:.12em;color:#CFC6B6;text-align:right;line-height:1.45}
+.series b{display:block;color:#fff;font-size:12px;letter-spacing:.02em}
+.hero{margin-top:18px}
+.hero h1{font-size:29px;line-height:1.18;margin:0;color:var(--navy);font-weight:800;letter-spacing:-.03em}
+.hero .sub{margin-top:4px;font-size:13px;color:var(--gold);letter-spacing:.02em}
+.hero p{margin:10px 0 0;font-size:13.5px;color:#4A4D53;word-break:keep-all}
+.hint{display:flex;gap:9px;align-items:flex-start;margin-top:14px;background:#FAF3E3;border:1px solid var(--line);
+border-left:4px solid var(--crimson);border-radius:12px;padding:11px 14px;font-size:12px;color:#5A534A}
+.hint b{color:#8A4B36}
+.pick{display:flex;gap:8px;align-items:center;margin:14px 0 0}
+.pick select{flex:1;appearance:none;background:#fff;border:1px solid var(--line);border-radius:10px;
+padding:11px 12px;font-size:14px;font-weight:600;color:var(--ink);font-family:inherit}
+.jump{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0 0}
+.jump a{display:flex;align-items:center;justify-content:center;height:34px;background:#fff;border:1px solid var(--line);
+border-radius:8px;text-decoration:none;color:var(--navy);font-size:11.5px;font-weight:800;letter-spacing:.02em}
+.jump a:active{transform:scale(.97)}
+.scene{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 15px 13px;margin-top:13px;
+scroll-margin-top:12px;transition:box-shadow .25s,border-color .25s}
+.scene.flash{border-color:var(--crimson);box-shadow:0 0 0 3px var(--blush)}
+.head{display:flex;gap:11px;align-items:flex-start}
+.no{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:26px;padding:0 7px;
+background:var(--navy);color:#F4E7CC;border-radius:6px;font-size:12px;font-weight:800;letter-spacing:.08em}
+.ttl h2{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.02em;color:#1B1F25;font-weight:800}
+.ttl .sub{font-size:11.5px;color:var(--gold);letter-spacing:.03em;margin-top:2px}
+.player{display:flex;align-items:center;gap:11px;margin-top:12px;background:#FAF6EF;border:1px solid #EFE3D2;
+border-radius:12px;padding:9px 11px}
+.play{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:var(--crimson);color:#fff;
+font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.play:active{transform:scale(.96)}
+.pmeta b{display:block;font-size:12px;font-weight:800;color:var(--navy)}
+.pmeta span{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+audio{width:100%;margin-top:8px;height:36px}
+.audio-note{margin-top:6px;font-size:11px;color:var(--crimson);display:none}
+.story{margin-top:13px}
+.story p{margin:0 0 3px;font-size:14.5px;line-height:1.62;color:#22252A;word-break:keep-all}
+.ko-block{margin-top:10px;padding-top:10px;border-top:1px dashed #E8DAC6}
+.ko-block p{font-size:14px;color:#3B3A38;line-height:1.7}
+.words{margin-top:13px;background:#FBF7F0;border:1px solid #EFE4D2;border-radius:12px;padding:11px 13px}
+.words h3{margin:0 0 6px;font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--gold)}
+.words ul{list-style:none;margin:0;padding:0}
+.words li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;padding:3px 0}
+.words b{font-size:14px;color:var(--crimson);font-weight:800}
+.words .ro{font-size:11.5px;color:var(--gold)}
+.words .en{font-size:12px;color:#4A4D53}
+.words .en::before{content:"— "}
+.tip{margin-top:11px;border-left:3px solid var(--gold);padding:2px 0 2px 11px}
+.tip b{display:block;font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#8A6A34}
+.tip p{margin:3px 0 0;font-size:12px;line-height:1.6;color:#4A463F;word-break:keep-all}
+footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:#A39A8B;
+display:flex;justify-content:space-between;gap:10px}
+@media (max-width:380px){.jump{grid-template-columns:repeat(6,1fr)}}
+</style></head><body>
+<header><div class="wrap">
+  <div class="brand">MIA BOOKS<small translate="no" class="notranslate">도서출판 미아북스</small></div>
+  <div class="series"><b>Cozy Korea · Vol. 3</b>Cafe, K-Pop &amp; City Life · audio</div>
+</div></header>
+<div class="wrap">
+  <div class="hero">
+    <h1>Cozy Korea</h1>
+    <div class="sub">Vol. 3 · Cafe, K-Pop &amp; City Life</div>
+    <p>Nabi and Bori spend a year in the city — cafe streets, night markets, jjimjilbang and a lantern walk home. Scan the QR code on a story page and that scene opens here: the story in English first, then in Korean, with the three key words at the end.</p>
+  </div>
+  <div class="hint">
+    <span>🎧</span>
+    <div><b>Free audio for all 40 scenes.</b> No app and no sign-in — press play, or choose a scene below.</div>
+  </div>
+  <div class="pick">
+    <select id="sel" aria-label="Choose a scene">
+      <option value="" translate="no" class="notranslate">Choose a scene · 장면 고르기</option>
+      <option value="s01" translate="no">01 · 성수동 카페거리 — Seongsu-dong Cafe Street</option><option value="s02" translate="no">02 · 루프탑 카페 — Rooftop Cafe</option><option value="s03" translate="no">03 · 북카페 — Book Cafe</option><option value="s04" translate="no">04 · 디저트 진열장 — Dessert Case Cafe</option><option value="s05" translate="no">05 · 아이스 아메리카노 — Iced Americano Takeout</option><option value="s06" translate="no">06 · 고양이 카페 — Cat Cafe</option><option value="s07" translate="no">07 · 식물 카페 — Plant Cafe</option><option value="s08" translate="no">08 · 크로플 카페 — Croffle Cafe</option><option value="s09" translate="no">09 · 카페에서 노트북 — Laptop at the Cafe</option><option value="s10" translate="no">10 · 카페 알바 첫날 — First Day at the Cafe</option><option value="s11" translate="no">11 · K-팝 굿즈샵 — K-Pop Goods Shop</option><option value="s12" translate="no">12 · 앨범 언박싱 — Album Unboxing</option><option value="s13" translate="no">13 · 포토카드 바인더 — Photocard Binder</option><option value="s14" translate="no">14 · 팬사인회 — Fan Sign Event</option><option value="s15" translate="no">15 · 콘서트 응원봉 — Lightstick Concert</option><option value="s16" translate="no">16 · 코인노래방 — Coin Karaoke Room</option><option value="s17" translate="no">17 · 댄스 연습실 — Dance Practice Room</option><option value="s18" translate="no">18 · 홍대 버스킹 — Hongdae Busking</option><option value="s19" translate="no">19 · 응원봉 꾸미기 — Decorating a Lightstick</option><option value="s20" translate="no">20 · 뮤직비디오 같이 보기 — Watching the Music Video</option><option value="s21" translate="no">21 · 서울 지하철 — Seoul Subway</option><option value="s22" translate="no">22 · 코인세탁방 — Coin Laundry</option><option value="s23" translate="no">23 · 네컷사진 — Four-Cut Photo Booth</option><option value="s24" translate="no">24 · 한강 편의점 라면 — Ramen at the Han River</option><option value="s25" translate="no">25 · 편의점 야식 — Late-Night Convenience Store</option><option value="s26" translate="no">26 · 서울숲 자전거 산책 — A Walk with a Bike in Seoul Forest</option><option value="s27" translate="no">27 · 동네 도서관 — Neighborhood Library</option><option value="s28" translate="no">28 · 무인 아이스크림 가게 — Unmanned Ice Cream Shop</option><option value="s29" translate="no">29 · 택시 잡기 — Hailing a Taxi</option><option value="s30" translate="no">30 · PC방 — PC Bang</option><option value="s31" translate="no">31 · 야시장 푸드트럭 — Night Market Food Truck</option><option value="s32" translate="no">32 · 주말 벼룩시장 — Weekend Flea Market</option><option value="s33" translate="no">33 · 영화관 팝콘 — Movie Night Popcorn</option><option value="s34" translate="no">34 · 야구장 응원 — Baseball Stadium Cheering</option><option value="s35" translate="no">35 · 만화카페 — Comic Cafe</option><option value="s36" translate="no">36 · 볼링장 — Bowling Alley</option><option value="s37" translate="no">37 · 방탈출 카페 — Escape Room</option><option value="s38" translate="no">38 · 한강 야경 산책 — Han River Night Walk</option><option value="s39" translate="no">39 · 도심 스케이트장 — City Ice Rink</option><option value="s40" translate="no">40 · 막차 버스 — Last Bus Home</option>
+    </select>
+  </div>
+  <div class="jump"><a href="#s01">01</a><a href="#s02">02</a><a href="#s03">03</a><a href="#s04">04</a><a href="#s05">05</a><a href="#s06">06</a><a href="#s07">07</a><a href="#s08">08</a><a href="#s09">09</a><a href="#s10">10</a><a href="#s11">11</a><a href="#s12">12</a><a href="#s13">13</a><a href="#s14">14</a><a href="#s15">15</a><a href="#s16">16</a><a href="#s17">17</a><a href="#s18">18</a><a href="#s19">19</a><a href="#s20">20</a><a href="#s21">21</a><a href="#s22">22</a><a href="#s23">23</a><a href="#s24">24</a><a href="#s25">25</a><a href="#s26">26</a><a href="#s27">27</a><a href="#s28">28</a><a href="#s29">29</a><a href="#s30">30</a><a href="#s31">31</a><a href="#s32">32</a><a href="#s33">33</a><a href="#s34">34</a><a href="#s35">35</a><a href="#s36">36</a><a href="#s37">37</a><a href="#s38">38</a><a href="#s39">39</a><a href="#s40">40</a></div>
+
+<section class="scene" id="s01" data-no="01">
+  <div class="head">
+    <span class="no">01</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">성수동 카페거리</h2>
+      <div class="sub"><span translate="no" class="notranslate">Seongsudong Kapegeori</span> · Seongsu-dong Cafe Street</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="01" aria-label="Play scene 01">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au01" preload="none" controls playsinline
+         aria-label="Scene 01 audio — English and Korean"
+         src="audio/scene_01.mp3"></audio>
+  <div class="audio-note" id="note01">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori walked along the cafe street in Seongsu-dong.</p><p>It was a small brick cafe with a tall arched window and a striped awning.</p><p>Two iced lattes stood side by side on the round table below the window.</p><p>The two friends held their cups and smiled at each other.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 성수동 카페거리를 걸었어요.</p><p>커다란 아치형 창문과 줄무늬 천막이 있는 작은 벽돌 카페였어요.</p><p>아치형 창문 아래 둥근 탁자에 아이스 라테 두 잔이 놓여 있었어요.</p><p>두 친구는 컵을 들고 마주 보고 환하게 웃었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">카페</b><span class="ro notranslate" translate="no">kape</span><span class="en">cafe</span></li><li><b translate="no" class="notranslate">창문</b><span class="ro notranslate" translate="no">changmun</span><span class="en">window</span></li><li><b translate="no" class="notranslate">컵</b><span class="ro notranslate" translate="no">keop</span><span class="en">cup</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Seongsu-dong was a shoe factory district, and its old brick buildings are now cafes and shops. Young people come here on weekends to walk, take photos and drink coffee.</p></div>
+</section>
+<section class="scene" id="s02" data-no="02">
+  <div class="head">
+    <span class="no">02</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">루프탑 카페</h2>
+      <div class="sub"><span translate="no" class="notranslate">Ruptap Kape</span> · Rooftop Cafe</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="02" aria-label="Play scene 02">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au02" preload="none" controls playsinline
+         aria-label="Scene 02 audio — English and Korean"
+         src="audio/scene_02.mp3"></audio>
+  <div class="audio-note" id="note02">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori climbed the narrow stairs up to the rooftop.</p><p>Under the parasol, Nabi sat down on one of the two chairs.</p><p>Bori leaned both paws on the railing and looked down at the low roofs.</p><p>The wind was soft, so they stayed until both glasses were empty.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 좁은 계단을 올라 옥상에 도착했어요.</p><p>파라솔 그늘 아래에서 나비는 접이식 의자에 앉았어요.</p><p>보리는 난간에 두 팔을 걸치고 낮은 지붕들을 내려다보았어요.</p><p>바람이 좋아서 두 잔을 다 비울 때까지 그대로 있었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">옥상</b><span class="ro notranslate" translate="no">oksang</span><span class="en">rooftop</span></li><li><b translate="no" class="notranslate">의자</b><span class="ro notranslate" translate="no">uija</span><span class="en">chair</span></li><li><b translate="no" class="notranslate">하늘</b><span class="ro notranslate" translate="no">haneul</span><span class="en">sky</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Seoul has many rooftop cafes on top of old low buildings. People like to look down at the rooftops and up at the open sky.</p></div>
+</section>
+<section class="scene" id="s03" data-no="03">
+  <div class="head">
+    <span class="no">03</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">북카페</h2>
+      <div class="sub"><span translate="no" class="notranslate">Bukkape</span> · Book Cafe</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="03" aria-label="Play scene 03">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au03" preload="none" controls playsinline
+         aria-label="Scene 03 audio — English and Korean"
+         src="audio/scene_03.mp3"></audio>
+  <div class="audio-note" id="note03">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori walked into a book cafe.</p><p>Bookcases covered the whole wall, up to the ceiling.</p><p>Nabi sat on the low step with an open book.</p><p>Bori reached up and took one book from the top shelf.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 북카페에 들어갔어요.</p><p>책장이 벽을 가득 채우고 천장까지 닿았어요.</p><p>나비는 낮은 계단에 앉아 책을 폈어요.</p><p>보리는 팔을 뻗어 맨 위 칸에서 책을 하나 꺼냈어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">책</b><span class="ro notranslate" translate="no">chaek</span><span class="en">book</span></li><li><b translate="no" class="notranslate">책장</b><span class="ro notranslate" translate="no">chaekjang</span><span class="en">bookshelf</span></li><li><b translate="no" class="notranslate">자리</b><span class="ro notranslate" translate="no">jari</span><span class="en">seat</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>In a book cafe you order a drink and read for as long as you like. Students love the wide tables and the quiet corners.</p></div>
+</section>
+<section class="scene" id="s04" data-no="04">
+  <div class="head">
+    <span class="no">04</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">디저트 진열장</h2>
+      <div class="sub"><span translate="no" class="notranslate">Dijeoteu Jin-yeoljang</span> · Dessert Case Cafe</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="04" aria-label="Play scene 04">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au04" preload="none" controls playsinline
+         aria-label="Scene 04 audio — English and Korean"
+         src="audio/scene_04.mp3"></audio>
+  <div class="audio-note" id="note04">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori stood side by side at the glass case.</p><p>Cake, macarons and a warm croffle were inside.</p><p>Bori pointed at one cake with his paw, and Nabi put a paw to her chin.</p><p>Both of them looked at the same cake and smiled.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 유리 진열장 앞에 나란히 섰어요.</p><p>안에는 케이크와 마카롱, 따뜻한 크로플이 있었어요.</p><p>보리가 케이크 하나를 가리키자 나비는 턱에 손을 대고 보았어요.</p><p>둘 다 같은 케이크만 한참 바라보며 웃었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">케이크</b><span class="ro notranslate" translate="no">keikeu</span><span class="en">cake</span></li><li><b translate="no" class="notranslate">진열장</b><span class="ro notranslate" translate="no">jin-yeoljang</span><span class="en">display case</span></li><li><b translate="no" class="notranslate">접시</b><span class="ro notranslate" translate="no">jeopsi</span><span class="en">plate</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Korean cafes sell many kinds of dessert by the slice, so people stand at the glass case for a long time to choose.</p></div>
+</section>
+<section class="scene" id="s05" data-no="05">
+  <div class="head">
+    <span class="no">05</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">아이스 아메리카노</h2>
+      <div class="sub"><span translate="no" class="notranslate">Aiseu Amerikano</span> · Iced Americano Takeout</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="05" aria-label="Play scene 05">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au05" preload="none" controls playsinline
+         aria-label="Scene 05 audio — English and Korean"
+         src="audio/scene_05.mp3"></audio>
+  <div class="audio-note" id="note05">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori ordered two iced americanos at the counter.</p><p>Ice moved and clicked inside the clear cups.</p><p>Nabi put both cups in one paper holder.</p><p>They walked out and each took one cup.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 카운터에서 아이스 아메리카노 두 잔을 주문했어요.</p><p>투명한 컵 안에서 얼음이 달그락 소리를 냈어요.</p><p>나비가 두 잔을 종이 홀더에 나란히 꽂았어요.</p><p>둘은 문을 나서며 한 잔씩 나눠 들었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">커피</b><span class="ro notranslate" translate="no">keopi</span><span class="en">coffee</span></li><li><b translate="no" class="notranslate">얼음</b><span class="ro notranslate" translate="no">eoreum</span><span class="en">ice</span></li><li><b translate="no" class="notranslate">컵</b><span class="ro notranslate" translate="no">keop</span><span class="en">cup</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Iced americano is the most popular coffee in Korea. People call it &#x27;ah-ah&#x27; for short and drink it even in winter.</p></div>
+</section>
+<section class="scene" id="s06" data-no="06">
+  <div class="head">
+    <span class="no">06</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">고양이 카페</h2>
+      <div class="sub"><span translate="no" class="notranslate">Goyangi Kape</span> · Cat Cafe</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="06" aria-label="Play scene 06">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au06" preload="none" controls playsinline
+         aria-label="Scene 06 audio — English and Korean"
+         src="audio/scene_06.mp3"></audio>
+  <div class="audio-note" id="note06">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori washed their paws and went into the cat cafe.</p><p>Cats were sleeping on the shelves and on the cushions.</p><p>One cat came up and fell asleep on Bori&#x27;s lap.</p><p>The two friends held their breath and sat very still.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 손을 씻고 고양이 카페에 들어갔어요.</p><p>고양이들이 선반과 방석 위에서 자고 있었어요.</p><p>한 마리가 다가와 보리 무릎에 올라와 잠들었어요.</p><p>두 친구는 숨을 죽이고 가만히 앉아 있었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">고양이</b><span class="ro notranslate" translate="no">goyangi</span><span class="en">cat</span></li><li><b translate="no" class="notranslate">간식</b><span class="ro notranslate" translate="no">gansik</span><span class="en">snack</span></li><li><b translate="no" class="notranslate">손</b><span class="ro notranslate" translate="no">son</span><span class="en">hand</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>At a cat cafe you wash your hands first, and you never wake a sleeping cat. Only the cafe&#x27;s own treats may be given.</p></div>
+</section>
+<section class="scene" id="s07" data-no="07">
+  <div class="head">
+    <span class="no">07</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">식물 카페</h2>
+      <div class="sub"><span translate="no" class="notranslate">Singmul Kape</span> · Plant Cafe</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="07" aria-label="Play scene 07">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au07" preload="none" controls playsinline
+         aria-label="Scene 07 audio — English and Korean"
+         src="audio/scene_07.mp3"></audio>
+  <div class="audio-note" id="note07">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Sunlight came down through the glass roof.</p><p>Long green vines hung from the ceiling.</p><p>Nabi poured water on the leaves with a small can.</p><p>Bori picked a flower pot and carried it in his arms.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>유리지붕 아래로 햇빛이 쏟아졌어요.</p><p>천장에서는 긴 덩굴이 늘어져 있었어요.</p><p>나비는 작은 물뿌리개로 잎에 물을 주었어요.</p><p>보리는 마음에 드는 화분을 골라 두 팔로 안았어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">식물</b><span class="ro notranslate" translate="no">singmul</span><span class="en">plant</span></li><li><b translate="no" class="notranslate">화분</b><span class="ro notranslate" translate="no">hwabun</span><span class="en">flower pot</span></li><li><b translate="no" class="notranslate">물</b><span class="ro notranslate" translate="no">mul</span><span class="en">water</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Seongsu-dong has many big cafes inside old factories. Plant cafes there also sell the pots you fall in love with.</p></div>
+</section>
+<section class="scene" id="s08" data-no="08">
+  <div class="head">
+    <span class="no">08</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">크로플 카페</h2>
+      <div class="sub"><span translate="no" class="notranslate">Kuropeul Kape</span> · Croffle Cafe</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="08" aria-label="Play scene 08">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au08" preload="none" controls playsinline
+         aria-label="Scene 08 audio — English and Korean"
+         src="audio/scene_08.mp3"></audio>
+  <div class="audio-note" id="note08">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>A warm croffle came out on a wooden tray.</p><p>The ice cream on top was slowly melting.</p><p>Bori held out a spoonful to Nabi.</p><p>The two friends shared it bite by bite.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>따뜻한 크로플이 나무 쟁반에 담겨 나왔어요.</p><p>위에 올린 아이스크림이 천천히 녹았어요.</p><p>보리가 한 숟가락을 떠서 나비에게 내밀었어요.</p><p>두 친구는 한 입씩 나눠 먹었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">크로플</b><span class="ro notranslate" translate="no">keuropeul</span><span class="en">croffle</span></li><li><b translate="no" class="notranslate">아이스크림</b><span class="ro notranslate" translate="no">aiseukeurim</span><span class="en">ice cream</span></li><li><b translate="no" class="notranslate">포크</b><span class="ro notranslate" translate="no">pokeu</span><span class="en">fork</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Croffle is croissant dough baked in a waffle iron, and it became very popular in Korean cafes. It is eaten warm with cold ice cream.</p></div>
+</section>
+<section class="scene" id="s09" data-no="09">
+  <div class="head">
+    <span class="no">09</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">카페에서 노트북</h2>
+      <div class="sub"><span translate="no" class="notranslate">Kape-eseo Noteubuk</span> · Laptop at the Cafe</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="09" aria-label="Play scene 09">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au09" preload="none" controls playsinline
+         aria-label="Scene 09 audio — English and Korean"
+         src="audio/scene_09.mp3"></audio>
+  <div class="audio-note" id="note09">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi opened her laptop at the window counter.</p><p>Her work went long, and the cup slowly went empty.</p><p>Bori put one earbud into Nabi&#x27;s ear.</p><p>Nabi kept working, listening to the same song as Bori.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비는 창가 자리에서 노트북을 펼쳤어요.</p><p>일이 길어져서 컵이 조금씩 비었어요.</p><p>보리가 이어폰 한쪽을 나비 귀에 넣어 주었어요.</p><p>나비는 일을 하면서도 보리와 같은 노래를 들었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">노트북</b><span class="ro notranslate" translate="no">noteubuk</span><span class="en">laptop</span></li><li><b translate="no" class="notranslate">자리</b><span class="ro notranslate" translate="no">jari</span><span class="en">seat</span></li><li><b translate="no" class="notranslate">충전기</b><span class="ro notranslate" translate="no">chungjeongi</span><span class="en">charger</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Studying at a cafe is called &#x27;ka-gong&#x27; in Korea. Cafes with plugs and wide tables are always full.</p></div>
+</section>
+<section class="scene" id="s10" data-no="10">
+  <div class="head">
+    <span class="no">10</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">카페 알바 첫날</h2>
+      <div class="sub"><span translate="no" class="notranslate">Kape Alba Cheonnal</span> · First Day at the Cafe</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="10" aria-label="Play scene 10">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au10" preload="none" controls playsinline
+         aria-label="Scene 10 audio — English and Korean"
+         src="audio/scene_10.mp3"></audio>
+  <div class="audio-note" id="note10">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi tied her apron for her first day at the cafe.</p><p>She read the order slip and lifted one cup at a time.</p><p>Bori stood at the coffee machine in his cap and apron.</p><p>They gave the first cup to the first customer with both paws.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비는 앞치마를 두르고 첫 출근을 했어요.</p><p>주문서를 보고 컵을 하나씩 두 손으로 들었어요.</p><p>보리는 모자와 앞치마를 두르고 커피 머신 앞에 섰어요.</p><p>첫 손님에게 두 손으로 컵을 건넸어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">앞치마</b><span class="ro notranslate" translate="no">apchima</span><span class="en">apron</span></li><li><b translate="no" class="notranslate">주문</b><span class="ro notranslate" translate="no">jumun</span><span class="en">order</span></li><li><b translate="no" class="notranslate">커피</b><span class="ro notranslate" translate="no">keopi</span><span class="en">coffee</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Part-time work is called &#x27;alba&#x27; in Korea. A cafe alba has a lot to learn, so the first day is full of small worries.</p></div>
+</section>
+<section class="scene" id="s11" data-no="11">
+  <div class="head">
+    <span class="no">11</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">K-팝 굿즈샵</h2>
+      <div class="sub"><span translate="no" class="notranslate">K-pop Gutjeusyap</span> · K-Pop Goods Shop</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="11" aria-label="Play scene 11">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au11" preload="none" controls playsinline
+         aria-label="Scene 11 audio — English and Korean"
+         src="audio/scene_11.mp3"></audio>
+  <div class="audio-note" id="note11">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori opened the door of the K-pop shop.</p><p>Albums stood in rows and photo cards filled the wall.</p><p>Nabi pulled out one album and held it up.</p><p>Bori put a small keyring into the basket.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 K-팝 가게의 문을 열고 들어갔어요.</p><p>앨범이 줄지어 서 있고 벽에는 사진 카드가 가득했어요.</p><p>나비가 앨범 하나를 꺼내 들었어요.</p><p>보리는 작은 키링을 바구니에 담았어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">앨범</b><span class="ro notranslate" translate="no">aelbeom</span><span class="en">album</span></li><li><b translate="no" class="notranslate">사진</b><span class="ro notranslate" translate="no">sajin</span><span class="en">photo</span></li><li><b translate="no" class="notranslate">가게</b><span class="ro notranslate" translate="no">gage</span><span class="en">shop</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>A K-pop album comes with a random photo card inside. Many people buy one and hope for a certain card.</p></div>
+</section>
+<section class="scene" id="s12" data-no="12">
+  <div class="head">
+    <span class="no">12</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">앨범 언박싱</h2>
+      <div class="sub"><span translate="no" class="notranslate">Aelbeom Eonbaksing</span> · Album Unboxing</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="12" aria-label="Play scene 12">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au12" preload="none" controls playsinline
+         aria-label="Scene 12 audio — English and Korean"
+         src="audio/scene_12.mp3"></audio>
+  <div class="audio-note" id="note12">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori sat on the floor and opened the box.</p><p>Inside were a photo book, a CD and two cards.</p><p>Nabi held one card up to the light.</p><p>Bori turned the pages of the photo book slowly.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 바닥에 앉아 상자를 열었어요.</p><p>안에는 사진 책과 CD, 카드 두 장이 들어 있었어요.</p><p>나비는 카드 한 장을 빛에 비춰 보았어요.</p><p>보리는 사진 책을 한 장씩 넘겼어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">상자</b><span class="ro notranslate" translate="no">sangja</span><span class="en">box</span></li><li><b translate="no" class="notranslate">사진</b><span class="ro notranslate" translate="no">sajin</span><span class="en">photo</span></li><li><b translate="no" class="notranslate">스티커</b><span class="ro notranslate" translate="no">seutikeo</span><span class="en">sticker</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>A K-pop album is a box with a photo book, cards and stickers inside. Many fans film the moment they open it.</p></div>
+</section>
+<section class="scene" id="s13" data-no="13">
+  <div class="head">
+    <span class="no">13</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">포토카드 바인더</h2>
+      <div class="sub"><span translate="no" class="notranslate">Potokadeu Baindeo</span> · Photocard Binder</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="13" aria-label="Play scene 13">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au13" preload="none" controls playsinline
+         aria-label="Scene 13 audio — English and Korean"
+         src="audio/scene_13.mp3"></audio>
+  <div class="audio-note" id="note13">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi opened the binder wide on the desk.</p><p>Each pocket held one card, and a few pockets were still empty.</p><p>Nabi slid a new card into an empty pocket.</p><p>Bori held up two photocards, one in each paw, and smiled.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비는 책상 위에서 바인더를 활짝 펼쳤어요.</p><p>칸마다 카드가 한 장씩 있고, 빈칸이 몇 개 있었어요.</p><p>나비는 새 카드를 빈칸에 밀어 넣었어요.</p><p>보리는 포토카드 두 장을 양손에 들고 웃었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">바인더</b><span class="ro notranslate" translate="no">baindeo</span><span class="en">binder</span></li><li><b translate="no" class="notranslate">카드</b><span class="ro notranslate" translate="no">kadeu</span><span class="en">card</span></li><li><b translate="no" class="notranslate">교환</b><span class="ro notranslate" translate="no">gyohwan</span><span class="en">trade</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Collectors call photo cards &#x27;po-ka&#x27; and keep them one by one in a binder. Cards they already have are traded with friends.</p></div>
+</section>
+<section class="scene" id="s14" data-no="14">
+  <div class="head">
+    <span class="no">14</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">팬사인회</h2>
+      <div class="sub"><span translate="no" class="notranslate">Paensainhoe</span> · Fan Sign Event</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="14" aria-label="Play scene 14">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au14" preload="none" controls playsinline
+         aria-label="Scene 14 audio — English and Korean"
+         src="audio/scene_14.mp3"></audio>
+  <div class="audio-note" id="note14">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori stood in line and waited for their turn.</p><p>Nabi sat down on the chair in front of the long table.</p><p>She pushed the open album forward with both paws.</p><p>The singer signed it, and the two friends bowed and left.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 줄을 서서 자기 차례를 기다렸어요.</p><p>나비는 긴 탁자 앞 의자에 앉았어요.</p><p>두 손으로 펼친 앨범을 앞으로 밀었어요.</p><p>가수가 사인을 해 주었고, 두 친구는 고개 숙여 인사한 뒤 나왔어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">사인</b><span class="ro notranslate" translate="no">sain</span><span class="en">signature</span></li><li><b translate="no" class="notranslate">앨범</b><span class="ro notranslate" translate="no">aelbeom</span><span class="en">album</span></li><li><b translate="no" class="notranslate">선물</b><span class="ro notranslate" translate="no">seonmul</span><span class="en">gift</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>You enter a fan sign event by buying the album and winning the draw. Talking time is short, so fans plan what to say.</p></div>
+</section>
+<section class="scene" id="s15" data-no="15">
+  <div class="head">
+    <span class="no">15</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">콘서트 응원봉</h2>
+      <div class="sub"><span translate="no" class="notranslate">Konseoteu Eung-wonbong</span> · Lightstick Concert</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="15" aria-label="Play scene 15">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au15" preload="none" controls playsinline
+         aria-label="Scene 15 audio — English and Korean"
+         src="audio/scene_15.mp3"></audio>
+  <div class="audio-note" id="note15">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori sat down and waited for the lights to go off.</p><p>The music began, and their lightsticks turned on.</p><p>The whole hall shone in one colour.</p><p>The two friends sang along with all their heart.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 자리에 앉아 불이 꺼지기를 기다렸어요.</p><p>음악이 시작되자 응원봉에 불이 들어왔어요.</p><p>공연장 전체가 한 가지 색으로 빛났어요.</p><p>두 친구도 크게 따라 불렀어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">응원봉</b><span class="ro notranslate" translate="no">eung-wonbong</span><span class="en">lightstick</span></li><li><b translate="no" class="notranslate">콘서트</b><span class="ro notranslate" translate="no">konseoteu</span><span class="en">concert</span></li><li><b translate="no" class="notranslate">노래</b><span class="ro notranslate" translate="no">norae</span><span class="en">song</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>At a K-pop concert the lightsticks light up together in the same colour. Each singer has a different shape and colour.</p></div>
+</section>
+<section class="scene" id="s16" data-no="16">
+  <div class="head">
+    <span class="no">16</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">코인노래방</h2>
+      <div class="sub"><span translate="no" class="notranslate">Koin Norae-bang</span> · Coin Karaoke Room</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="16" aria-label="Play scene 16">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au16" preload="none" controls playsinline
+         aria-label="Scene 16 audio — English and Korean"
+         src="audio/scene_16.mp3"></audio>
+  <div class="audio-note" id="note16">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They went down the stairs into a very small room.</p><p>A coin went in, and the screen turned on.</p><p>Nabi held the microphone and sang.</p><p>Bori shook the tambourine and sang along.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>계단을 내려가 아주 작은 방에 들어갔어요.</p><p>동전을 넣자 화면에 불이 들어왔어요.</p><p>나비가 마이크를 잡고 노래를 불렀어요.</p><p>보리는 탬버린을 흔들며 따라 불렀어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">노래</b><span class="ro notranslate" translate="no">norae</span><span class="en">song</span></li><li><b translate="no" class="notranslate">마이크</b><span class="ro notranslate" translate="no">maikeu</span><span class="en">microphone</span></li><li><b translate="no" class="notranslate">동전</b><span class="ro notranslate" translate="no">dongjeon</span><span class="en">coin</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>A coin karaoke room takes a few coins for one song. The room is small, so two or three friends fit well.</p></div>
+</section>
+<section class="scene" id="s17" data-no="17">
+  <div class="head">
+    <span class="no">17</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">댄스 연습실</h2>
+      <div class="sub"><span translate="no" class="notranslate">Daenseu Yeonseupsil</span> · Dance Practice Room</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="17" aria-label="Play scene 17">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au17" preload="none" controls playsinline
+         aria-label="Scene 17 audio — English and Korean"
+         src="audio/scene_17.mp3"></audio>
+  <div class="audio-note" id="note17">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori stood side by side in front of the big mirror.</p><p>They played the music and lifted one arm.</p><p>Bori copied Nabi&#x27;s move, arm and leg together.</p><p>They lost the beat and laughed at the same time.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 큰 거울 앞에 나란히 섰어요.</p><p>음악을 틀고 한쪽 팔을 들었어요.</p><p>보리가 나비의 동작을 팔과 다리까지 따라 했어요.</p><p>박자를 놓쳐서 둘이 같이 웃었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">거울</b><span class="ro notranslate" translate="no">geoul</span><span class="en">mirror</span></li><li><b translate="no" class="notranslate">춤</b><span class="ro notranslate" translate="no">chum</span><span class="en">dance</span></li><li><b translate="no" class="notranslate">연습</b><span class="ro notranslate" translate="no">yeonseup</span><span class="en">practice</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Korea has many practice rooms you rent by the hour. Fans also learn K-pop dances there, move by move.</p></div>
+</section>
+<section class="scene" id="s18" data-no="18">
+  <div class="head">
+    <span class="no">18</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">홍대 버스킹</h2>
+      <div class="sub"><span translate="no" class="notranslate">Hongdae Beoseuking</span> · Hongdae Busking</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="18" aria-label="Play scene 18">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au18" preload="none" controls playsinline
+         aria-label="Scene 18 audio — English and Korean"
+         src="audio/scene_18.mp3"></audio>
+  <div class="audio-note" id="note18">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi set the guitar case open on the street corner.</p><p>She played the guitar and Bori sang into the mic.</p><p>Friends passing by stopped and sat down one by one.</p><p>A small dog sat in front and wagged its tail.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비는 길 모퉁이에 기타 케이스를 펴 놓았어요.</p><p>나비는 기타를 치고 보리는 마이크에 대고 노래했어요.</p><p>지나던 친구들이 하나둘 멈춰 앉았어요.</p><p>작은 강아지도 앞에 앉아 꼬리를 흔들었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">기타</b><span class="ro notranslate" translate="no">gita</span><span class="en">guitar</span></li><li><b translate="no" class="notranslate">거리</b><span class="ro notranslate" translate="no">geori</span><span class="en">street</span></li><li><b translate="no" class="notranslate">노래</b><span class="ro notranslate" translate="no">norae</span><span class="en">song</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>In Hongdae anyone can sing or play on the street. People drop coins into the open guitar case to say thank you.</p></div>
+</section>
+<section class="scene" id="s19" data-no="19">
+  <div class="head">
+    <span class="no">19</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">응원봉 꾸미기</h2>
+      <div class="sub"><span translate="no" class="notranslate">Eung-wonbong Kkumigi</span> · Decorating a Lightstick</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="19" aria-label="Play scene 19">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au19" preload="none" controls playsinline
+         aria-label="Scene 19 audio — English and Korean"
+         src="audio/scene_19.mp3"></audio>
+  <div class="audio-note" id="note19">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi put the lightstick in the middle of the desk.</p><p>Out came stickers, beads, ribbon and glue.</p><p>Nabi wound a ribbon around the handle.</p><p>Bori pressed the last sticker on and held it up.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비는 응원봉을 책상 가운데에 두었어요.</p><p>스티커와 구슬, 리본과 풀을 꺼내 놓았어요.</p><p>나비는 손잡이에 리본을 빙글빙글 감았어요.</p><p>보리가 마지막 스티커를 붙이고 번쩍 들어 올렸어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">구슬</b><span class="ro notranslate" translate="no">guseul</span><span class="en">bead</span></li><li><b translate="no" class="notranslate">스티커</b><span class="ro notranslate" translate="no">seutikeo</span><span class="en">sticker</span></li><li><b translate="no" class="notranslate">손</b><span class="ro notranslate" translate="no">son</span><span class="en">hand</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Fans decorate their own lightsticks with stickers and beads. At the concert each one looks a little different.</p></div>
+</section>
+<section class="scene" id="s20" data-no="20">
+  <div class="head">
+    <span class="no">20</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">뮤직비디오 같이 보기</h2>
+      <div class="sub"><span translate="no" class="notranslate">Myujikbidio Gachi Bogi</span> · Watching the Music Video</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="20" aria-label="Play scene 20">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au20" preload="none" controls playsinline
+         aria-label="Scene 20 audio — English and Korean"
+         src="audio/scene_20.mp3"></audio>
+  <div class="audio-note" id="note20">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>The night a new song came out, they sat on one cushion.</p><p>The laptop showed a stage, and they pulled up the blanket.</p><p>They shared the popcorn and watched the screen.</p><p>When it ended, the two friends clapped together.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>새 노래가 나온 날 밤, 둘은 한 방석에 나란히 앉았어요.</p><p>노트북 화면에 무대가 나오고, 둘은 담요를 끌어올렸어요.</p><p>팝콘을 나눠 먹으며 화면을 보았어요.</p><p>끝나자 두 친구는 같이 손뼉을 쳤어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">영상</b><span class="ro notranslate" translate="no">yeongsang</span><span class="en">video</span></li><li><b translate="no" class="notranslate">팝콘</b><span class="ro notranslate" translate="no">papkon</span><span class="en">popcorn</span></li><li><b translate="no" class="notranslate">밤</b><span class="ro notranslate" translate="no">bam</span><span class="en">night</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>When a K-pop singer brings out a new song, it is called a &#x27;comeback&#x27;. Many fans watch the video together at the same time.</p></div>
+</section>
+<section class="scene" id="s21" data-no="21">
+  <div class="head">
+    <span class="no">21</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">서울 지하철</h2>
+      <div class="sub"><span translate="no" class="notranslate">Seoul Jihacheol</span> · Seoul Subway</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="21" aria-label="Play scene 21">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au21" preload="none" controls playsinline
+         aria-label="Scene 21 audio — English and Korean"
+         src="audio/scene_21.mp3"></audio>
+  <div class="audio-note" id="note21">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori went down into the subway station.</p><p>A train came in and its doors opened wide.</p><p>Nabi stood just inside the open door, and Bori pointed at the line map.</p><p>Small coloured dots were lined up on the map.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 지하철역에 내려갔어요.</p><p>기차가 들어와서 문이 활짝 열렸어요.</p><p>나비는 열린 문 안에 서고, 보리는 승강장 노선도를 가리켰어요.</p><p>지도에는 작은 색 점들이 줄지어 있었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">지하철</b><span class="ro notranslate" translate="no">jihacheol</span><span class="en">subway</span></li><li><b translate="no" class="notranslate">문</b><span class="ro notranslate" translate="no">mun</span><span class="en">door</span></li><li><b translate="no" class="notranslate">손잡이</b><span class="ro notranslate" translate="no">sonjabi</span><span class="en">hand strap</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Each Seoul subway line has its own colour, and every station name is written in Korean and English. A tap of the card pays the fare.</p></div>
+</section>
+<section class="scene" id="s22" data-no="22">
+  <div class="head">
+    <span class="no">22</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">코인세탁방</h2>
+      <div class="sub"><span translate="no" class="notranslate">Koin Setakbang</span> · Coin Laundry</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="22" aria-label="Play scene 22">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au22" preload="none" controls playsinline
+         aria-label="Scene 22 audio — English and Korean"
+         src="audio/scene_22.mp3"></audio>
+  <div class="audio-note" id="note22">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori carried a big blanket in a basket.</p><p>Nabi opened the washing machine door wide.</p><p>Bori stood beside her with the basket of laundry in both paws.</p><p>They were just about to put the laundry in.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 큰 이불을 바구니에 담아 왔어요.</p><p>나비가 세탁기 문을 활짝 열었어요.</p><p>보리는 빨래가 가득한 바구니를 두 팔로 들고 섰어요.</p><p>둘은 이제 빨래를 넣으려던 참이었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">세탁기</b><span class="ro notranslate" translate="no">setakgi</span><span class="en">washing machine</span></li><li><b translate="no" class="notranslate">빨래</b><span class="ro notranslate" translate="no">ppallae</span><span class="en">laundry</span></li><li><b translate="no" class="notranslate">동전</b><span class="ro notranslate" translate="no">dongjeon</span><span class="en">coin</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>A coin laundry is a shop where you wash your own clothes with coins. People come here with big blankets that do not fit at home.</p></div>
+</section>
+<section class="scene" id="s23" data-no="23">
+  <div class="head">
+    <span class="no">23</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">네컷사진</h2>
+      <div class="sub"><span translate="no" class="notranslate">Nekeot Sajin</span> · Four-Cut Photo Booth</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="23" aria-label="Play scene 23">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au23" preload="none" controls playsinline
+         aria-label="Scene 23 audio — English and Korean"
+         src="audio/scene_23.mp3"></audio>
+  <div class="audio-note" id="note23">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori opened the curtain and sat on the stool.</p><p>Their faces came up big on the screen.</p><p>They put their cheeks together and made a V sign.</p><p>One long strip of four pictures came out at their feet.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 커튼을 열고 둥근 의자에 앉았어요.</p><p>화면에 두 얼굴이 크게 나왔어요.</p><p>볼을 맞대고 손으로 브이를 만들었어요.</p><p>발밑으로 네 컷이 붙은 긴 사진이 나왔어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">사진</b><span class="ro notranslate" translate="no">sajin</span><span class="en">photo</span></li><li><b translate="no" class="notranslate">커튼</b><span class="ro notranslate" translate="no">keoteun</span><span class="en">curtain</span></li><li><b translate="no" class="notranslate">포즈</b><span class="ro notranslate" translate="no">pojeu</span><span class="en">pose</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>&#x27;Four-cut photos&#x27; come out as one long strip of four pictures. Friends take them together and keep one each.</p></div>
+</section>
+<section class="scene" id="s24" data-no="24">
+  <div class="head">
+    <span class="no">24</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">한강 편의점 라면</h2>
+      <div class="sub"><span translate="no" class="notranslate">Hangang Pyeonuijeom Ramyeon</span> · Ramen at the Han River</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="24" aria-label="Play scene 24">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au24" preload="none" controls playsinline
+         aria-label="Scene 24 audio — English and Korean"
+         src="audio/scene_24.mp3"></audio>
+  <div class="audio-note" id="note24">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori bought two cup noodles at the river shop.</p><p>They filled them with hot water and closed the lids.</p><p>They counted three minutes and looked at the river.</p><p>Then they sat side by side and ate the hot noodles.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 강가 가게에서 컵라면 두 개를 샀어요.</p><p>뜨거운 물을 받아 뚜껑을 덮었어요.</p><p>삼 분을 세며 강을 바라보았어요.</p><p>그다음 나란히 앉아 따뜻한 라면을 먹었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">라면</b><span class="ro notranslate" translate="no">ramyeon</span><span class="en">instant noodles</span></li><li><b translate="no" class="notranslate">물</b><span class="ro notranslate" translate="no">mul</span><span class="en">water</span></li><li><b translate="no" class="notranslate">젓가락</b><span class="ro notranslate" translate="no">jeotgarak</span><span class="en">chopsticks</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>There are small shops in the Han River parks where you can buy noodles and get hot water. Noodles eaten in the river wind taste special.</p></div>
+</section>
+<section class="scene" id="s25" data-no="25">
+  <div class="head">
+    <span class="no">25</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">편의점 야식</h2>
+      <div class="sub"><span translate="no" class="notranslate">Pyeonuijeom Yasuk</span> · Late-Night Convenience Store</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="25" aria-label="Play scene 25">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au25" preload="none" controls playsinline
+         aria-label="Scene 25 audio — English and Korean"
+         src="audio/scene_25.mp3"></audio>
+  <div class="audio-note" id="note25">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>At eleven at night the shop window was still bright.</p><p>They chose two triangle rice rolls and two milk bottles.</p><p>They sat down at the window counter.</p><p>In the quiet shop they ate slowly, side by side.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>밤 열한 시에도 가게 창문은 환하게 밝았어요.</p><p>삼각김밥 두 개와 우유 두 병을 골랐어요.</p><p>창가 자리에 나란히 앉았어요.</p><p>조용한 가게에서 둘은 천천히 먹었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">편의점</b><span class="ro notranslate" translate="no">pyeonuijeom</span><span class="en">convenience store</span></li><li><b translate="no" class="notranslate">김밥</b><span class="ro notranslate" translate="no">gimbap</span><span class="en">rice roll</span></li><li><b translate="no" class="notranslate">우유</b><span class="ro notranslate" translate="no">uyu</span><span class="en">milk</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Korean shops open all night, so warm food, triangle rice rolls and banana milk are easy to find late. Many people eat at the window seat.</p></div>
+</section>
+<section class="scene" id="s26" data-no="26">
+  <div class="head">
+    <span class="no">26</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">서울숲 자전거 산책</h2>
+      <div class="sub"><span translate="no" class="notranslate">Seoulsup Jajeongeo Sanchaek</span> · A Walk with a Bike in Seoul Forest</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="26" aria-label="Play scene 26">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au26" preload="none" controls playsinline
+         aria-label="Scene 26 audio — English and Korean"
+         src="audio/scene_26.mp3"></audio>
+  <div class="audio-note" id="note26">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori rented a bicycle at the park gate.</p><p>The path ran on and on between tall trees.</p><p>A squirrel on a tree trunk looked down at them.</p><p>They walked the bike slowly and felt the wind.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 공원 입구에서 자전거를 빌렸어요.</p><p>큰 나무 사이로 길이 길게 이어졌어요.</p><p>나무줄기에 앉은 다람쥐가 내려다보았어요.</p><p>둘은 자전거를 끌고 천천히 걸었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">자전거</b><span class="ro notranslate" translate="no">jajeongeo</span><span class="en">bicycle</span></li><li><b translate="no" class="notranslate">나무</b><span class="ro notranslate" translate="no">namu</span><span class="en">tree</span></li><li><b translate="no" class="notranslate">길</b><span class="ro notranslate" translate="no">gil</span><span class="en">road</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Seoul Forest is a big park made on land that was once a horse racing track and a golf course. Short-rental public bikes stand all over Seoul.</p></div>
+</section>
+<section class="scene" id="s27" data-no="27">
+  <div class="head">
+    <span class="no">27</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">동네 도서관</h2>
+      <div class="sub"><span translate="no" class="notranslate">Dongne Doseogwan</span> · Neighborhood Library</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="27" aria-label="Play scene 27">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au27" preload="none" controls playsinline
+         aria-label="Scene 27 audio — English and Korean"
+         src="audio/scene_27.mp3"></audio>
+  <div class="audio-note" id="note27">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori came into the reading room quietly.</p><p>The long table had a small lamp at every place.</p><p>Nabi opened a book, and Bori took one from the cart.</p><p>For one hour nobody said a word.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 조용히 책 읽는 방에 들어갔어요.</p><p>긴 탁자에는 자리마다 작은 등이 있었어요.</p><p>나비는 책을 펴고 보리는 수레에서 책을 하나 꺼냈어요.</p><p>한 시간 동안 아무도 말하지 않았어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">책</b><span class="ro notranslate" translate="no">chaek</span><span class="en">book</span></li><li><b translate="no" class="notranslate">도서관</b><span class="ro notranslate" translate="no">doseogwan</span><span class="en">library</span></li><li><b translate="no" class="notranslate">의자</b><span class="ro notranslate" translate="no">uija</span><span class="en">chair</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>A neighborhood library lets you read and borrow books for free. In exam weeks every seat is taken from the morning.</p></div>
+</section>
+<section class="scene" id="s28" data-no="28">
+  <div class="head">
+    <span class="no">28</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">무인 아이스크림 가게</h2>
+      <div class="sub"><span translate="no" class="notranslate">Mu-in Aiseukeurim Gage</span> · Unmanned Ice Cream Shop</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="28" aria-label="Play scene 28">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au28" preload="none" controls playsinline
+         aria-label="Scene 28 audio — English and Korean"
+         src="audio/scene_28.mp3"></audio>
+  <div class="audio-note" id="note28">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They found a small shop with its door open.</p><p>The freezer was full of ice cream bars.</p><p>Nabi looked inside and chose one.</p><p>Bori dropped a coin into the box, and they went out.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>문이 열린 작은 가게를 발견했어요.</p><p>냉동고 안에는 아이스크림이 가득했어요.</p><p>나비는 안을 들여다보고 하나를 골랐어요.</p><p>보리는 동전을 통에 넣고 둘은 나왔어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">아이스크림</b><span class="ro notranslate" translate="no">aiseukeurim</span><span class="en">ice cream</span></li><li><b translate="no" class="notranslate">동전</b><span class="ro notranslate" translate="no">dongjeon</span><span class="en">coin</span></li><li><b translate="no" class="notranslate">가게</b><span class="ro notranslate" translate="no">gage</span><span class="en">shop</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>An unmanned ice cream shop has no clerk. You take a bar from the freezer and put the money in the coin box yourself.</p></div>
+</section>
+<section class="scene" id="s29" data-no="29">
+  <div class="head">
+    <span class="no">29</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">택시 잡기</h2>
+      <div class="sub"><span translate="no" class="notranslate">Taeksi Jabgi</span> · Hailing a Taxi</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="29" aria-label="Play scene 29">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au29" preload="none" controls playsinline
+         aria-label="Scene 29 audio — English and Korean"
+         src="audio/scene_29.mp3"></audio>
+  <div class="audio-note" id="note29">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>It was late, and the last bus had already gone.</p><p>Nabi stood at the kerb and raised one paw.</p><p>A taxi came over with its light on.</p><p>They opened the door and rode home side by side.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>밤이 늦어서 마지막 버스가 이미 떠났어요.</p><p>나비는 길가에 서서 손을 높이 들었어요.</p><p>택시 한 대가 불을 켜고 다가왔어요.</p><p>문을 열고 나란히 앉아 집으로 갔어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">택시</b><span class="ro notranslate" translate="no">taeksi</span><span class="en">taxi</span></li><li><b translate="no" class="notranslate">손</b><span class="ro notranslate" translate="no">son</span><span class="en">hand</span></li><li><b translate="no" class="notranslate">밤</b><span class="ro notranslate" translate="no">bam</span><span class="en">night</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>In Korea you hold up your hand on the street to stop a taxi. These days many people call one with a phone app instead.</p></div>
+</section>
+<section class="scene" id="s30" data-no="30">
+  <div class="head">
+    <span class="no">30</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">PC방</h2>
+      <div class="sub"><span translate="no" class="notranslate">PC Bang</span> · PC Bang</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="30" aria-label="Play scene 30">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au30" preload="none" controls playsinline
+         aria-label="Scene 30 audio — English and Korean"
+         src="audio/scene_30.mp3"></audio>
+  <div class="audio-note" id="note30">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori paid for their time and sat down.</p><p>Nabi turned on the computer and the screen went bright.</p><p>When Nabi started a game, Bori leaned in and watched the screen.</p><p>Noodles and two drinks stood on the little table beside them.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 이용료를 내고 자리에 앉았어요.</p><p>나비가 컴퓨터를 켜자 화면이 환하게 밝아졌어요.</p><p>나비가 게임을 켜자 보리도 화면을 들여다봤어요.</p><p>옆 탁자에는 라면과 음료 두 잔이 놓여 있었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">컴퓨터</b><span class="ro notranslate" translate="no">keompyuteo</span><span class="en">computer</span></li><li><b translate="no" class="notranslate">게임</b><span class="ro notranslate" translate="no">geim</span><span class="en">game</span></li><li><b translate="no" class="notranslate">의자</b><span class="ro notranslate" translate="no">uija</span><span class="en">chair</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>A PC bang rents out computers by the hour. You can order noodles or a drink to your seat and play late into the night.</p></div>
+</section>
+<section class="scene" id="s31" data-no="31">
+  <div class="head">
+    <span class="no">31</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">야시장 푸드트럭</h2>
+      <div class="sub"><span translate="no" class="notranslate">Yasijang Pudeuteureok</span> · Night Market Food Truck</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="31" aria-label="Play scene 31">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au31" preload="none" controls playsinline
+         aria-label="Scene 31 audio — English and Korean"
+         src="audio/scene_31.mp3"></audio>
+  <div class="audio-note" id="note31">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>When the sun went down, lights came on in the market.</p><p>Two food trucks opened their windows and steam rose.</p><p>Nabi held a paper cup with both paws.</p><p>Bori picked up a hot bite with his spoon.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>해가 지자 시장에 불이 켜졌어요.</p><p>푸드트럭 두 대가 창을 열자 김이 올라왔어요.</p><p>나비는 종이컵을 두 손으로 감싸 들었어요.</p><p>보리는 숟가락으로 따뜻한 음식을 하나 떠먹었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">트럭</b><span class="ro notranslate" translate="no">teureok</span><span class="en">truck</span></li><li><b translate="no" class="notranslate">불빛</b><span class="ro notranslate" translate="no">bulbit</span><span class="en">light</span></li><li><b translate="no" class="notranslate">컵</b><span class="ro notranslate" translate="no">keop</span><span class="en">cup</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Food trucks gather in Seoul night markets under strings of bulbs. Much of the food comes in paper cups, so it is easy to eat standing.</p></div>
+</section>
+<section class="scene" id="s32" data-no="32">
+  <div class="head">
+    <span class="no">32</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">주말 벼룩시장</h2>
+      <div class="sub"><span translate="no" class="notranslate">Jumal Byeolruksijang</span> · Weekend Flea Market</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="32" aria-label="Play scene 32">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au32" preload="none" controls playsinline
+         aria-label="Scene 32 audio — English and Korean"
+         src="audio/scene_32.mp3"></audio>
+  <div class="audio-note" id="note32">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>On the weekend, blankets were spread along the park path.</p><p>Old books, dolls and small pots sat in neat rows.</p><p>Nabi opened one book and looked inside.</p><p>Bori held a doll and handed over a coin.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>주말이 되자 공원 길에 돗자리가 늘어섰어요.</p><p>낡은 책과 인형, 작은 화분이 가지런히 놓여 있었어요.</p><p>나비는 책 한 권을 펴서 들춰 보았어요.</p><p>보리는 인형을 안고 동전을 건넸어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">시장</b><span class="ro notranslate" translate="no">sijang</span><span class="en">market</span></li><li><b translate="no" class="notranslate">책</b><span class="ro notranslate" translate="no">chaek</span><span class="en">book</span></li><li><b translate="no" class="notranslate">인형</b><span class="ro notranslate" translate="no">inhyeong</span><span class="en">doll</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Flea markets open in Seoul parks every weekend. People bring things they no longer use, so the prices are low.</p></div>
+</section>
+<section class="scene" id="s33" data-no="33">
+  <div class="head">
+    <span class="no">33</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">영화관 팝콘</h2>
+      <div class="sub"><span translate="no" class="notranslate">Yeonghwagwan Popkon</span> · Movie Night Popcorn</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="33" aria-label="Play scene 33">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au33" preload="none" controls playsinline
+         aria-label="Scene 33 audio — English and Korean"
+         src="audio/scene_33.mp3"></audio>
+  <div class="audio-note" id="note33">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They showed their tickets and sat down in the dark.</p><p>One big popcorn tub stood between the two seats.</p><p>The screen went bright and the film began.</p><p>Their paws met inside the same tub.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>표를 보여 주고 어두운 자리에 앉았어요.</p><p>두 좌석 사이에 큰 팝콘 통을 놓았어요.</p><p>화면이 환해지고 영화가 시작되었어요.</p><p>같은 통에 손을 넣다가 두 손이 마주쳤어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">영화</b><span class="ro notranslate" translate="no">yeonghwa</span><span class="en">movie</span></li><li><b translate="no" class="notranslate">팝콘</b><span class="ro notranslate" translate="no">papkon</span><span class="en">popcorn</span></li><li><b translate="no" class="notranslate">좌석</b><span class="ro notranslate" translate="no">jwaseok</span><span class="en">seat</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Korean cinemas let you choose your seat when you book. Popcorn and drink sets are made for two people.</p></div>
+</section>
+<section class="scene" id="s34" data-no="34">
+  <div class="head">
+    <span class="no">34</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">야구장 응원</h2>
+      <div class="sub"><span translate="no" class="notranslate">Yagujang Eung-won</span> · Baseball Stadium Cheering</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="34" aria-label="Play scene 34">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au34" preload="none" controls playsinline
+         aria-label="Scene 34 audio — English and Korean"
+         src="audio/scene_34.mp3"></audio>
+  <div class="audio-note" id="note34">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori put on caps and sat in the stands.</p><p>The game began and everyone stood up.</p><p>They shook their cheering sticks and called the name.</p><p>When a run came in, they jumped up together.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 야구 모자를 쓰고 관중석에 앉았어요.</p><p>경기가 시작되자 사람들이 모두 일어났어요.</p><p>응원 막대를 흔들며 이름을 크게 불렀어요.</p><p>점수가 나자 둘은 자리에서 같이 뛰었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">야구</b><span class="ro notranslate" translate="no">yagu</span><span class="en">baseball</span></li><li><b translate="no" class="notranslate">모자</b><span class="ro notranslate" translate="no">moja</span><span class="en">cap</span></li><li><b translate="no" class="notranslate">응원</b><span class="ro notranslate" translate="no">eung-won</span><span class="en">cheering</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>In a Korean ball park everyone sings and shakes sticks to the cheer leader&#x27;s beat. Fried chicken and a drink are part of the fun.</p></div>
+</section>
+<section class="scene" id="s35" data-no="35">
+  <div class="head">
+    <span class="no">35</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">만화카페</h2>
+      <div class="sub"><span translate="no" class="notranslate">Manhwa Kape</span> · Comic Cafe</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="35" aria-label="Play scene 35">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au35" preload="none" controls playsinline
+         aria-label="Scene 35 audio — English and Korean"
+         src="audio/scene_35.mp3"></audio>
+  <div class="audio-note" id="note35">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>They rented a small booth with low walls.</p><p>Nabi lay on her front with one comic open.</p><p>Bori pulled the blanket over his knees and read.</p><p>When one book ended, they reached for the next.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 낮은 칸막이 방을 하나 빌렸어요.</p><p>나비는 엎드려 만화책을 펼쳐 보았어요.</p><p>보리는 담요를 무릎까지 덮고 책장을 넘겼어요.</p><p>한 권을 다 읽자 다음 책으로 손을 뻗었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">만화</b><span class="ro notranslate" translate="no">manhwa</span><span class="en">comic</span></li><li><b translate="no" class="notranslate">방</b><span class="ro notranslate" translate="no">bang</span><span class="en">room</span></li><li><b translate="no" class="notranslate">담요</b><span class="ro notranslate" translate="no">damyo</span><span class="en">blanket</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>A comic cafe rents you a small room where you can lie down and read. Drinks and snacks come to the room, so weekends pass slowly.</p></div>
+</section>
+<section class="scene" id="s36" data-no="36">
+  <div class="head">
+    <span class="no">36</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">볼링장</h2>
+      <div class="sub"><span translate="no" class="notranslate">Bolringjang</span> · Bowling Alley</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="36" aria-label="Play scene 36">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au36" preload="none" controls playsinline
+         aria-label="Scene 36 audio — English and Korean"
+         src="audio/scene_36.mp3"></audio>
+  <div class="audio-note" id="note36">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Nabi and Bori put on rented shoes.</p><p>Nabi held a heavy ball with both paws.</p><p>Bori swung his arm back and stepped forward.</p><p>The ball rolled down and the pins fell over.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>나비와 보리는 빌린 신발로 갈아 신었어요.</p><p>나비는 무거운 공을 두 손으로 들었어요.</p><p>보리는 팔을 뒤로 뻗고 앞으로 걸어 나갔어요.</p><p>공이 굴러 가자 핀이 우르르 넘어졌어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">볼링</b><span class="ro notranslate" translate="no">bolring</span><span class="en">bowling</span></li><li><b translate="no" class="notranslate">공</b><span class="ro notranslate" translate="no">gong</span><span class="en">ball</span></li><li><b translate="no" class="notranslate">신발</b><span class="ro notranslate" translate="no">sinbal</span><span class="en">shoes</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Bowling alleys are often in the basement of city buildings. You rent shoes and pick a ball that fits your fingers.</p></div>
+</section>
+<section class="scene" id="s37" data-no="37">
+  <div class="head">
+    <span class="no">37</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">방탈출 카페</h2>
+      <div class="sub"><span translate="no" class="notranslate">Bangtalchul Kape</span> · Escape Room</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="37" aria-label="Play scene 37">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au37" preload="none" controls playsinline
+         aria-label="Scene 37 audio — English and Korean"
+         src="audio/scene_37.mp3"></audio>
+  <div class="audio-note" id="note37">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>The door closed and the two of them were alone.</p><p>They looked at the picture and the drawer one by one.</p><p>A small key was lying on the floor.</p><p>They opened the door and came out before the time ran out.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>문이 닫히고 방 안에는 둘만 남았어요.</p><p>액자와 서랍을 하나씩 살펴보았어요.</p><p>바닥에는 작은 열쇠가 떨어져 있었어요.</p><p>시간이 다 되기 전에 문을 열고 나왔어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">열쇠</b><span class="ro notranslate" translate="no">yeolsoe</span><span class="en">key</span></li><li><b translate="no" class="notranslate">문</b><span class="ro notranslate" translate="no">mun</span><span class="en">door</span></li><li><b translate="no" class="notranslate">시간</b><span class="ro notranslate" translate="no">sigan</span><span class="en">time</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>An escape room is a game where a team finds clues and opens the door before the time is up. Two or four people make one team.</p></div>
+</section>
+<section class="scene" id="s38" data-no="38">
+  <div class="head">
+    <span class="no">38</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">한강 야경 산책</h2>
+      <div class="sub"><span translate="no" class="notranslate">Hangang Yagyeong Sanchaek</span> · Han River Night Walk</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="38" aria-label="Play scene 38">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au38" preload="none" controls playsinline
+         aria-label="Scene 38 audio — English and Korean"
+         src="audio/scene_38.mp3"></audio>
+  <div class="audio-note" id="note38">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>When night came, the lights along the river went on.</p><p>Bridge lights lay long on the water.</p><p>The two friends walked slowly side by side.</p><p>A bicycle passed, and they sat on a bench to rest.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>밤이 되자 강변에 불이 켜졌어요.</p><p>다리 불빛이 물 위에 길게 비쳤어요.</p><p>두 친구는 나란히 천천히 걸었어요.</p><p>자전거가 지나가고, 둘은 벤치에 앉아 쉬었어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">다리</b><span class="ro notranslate" translate="no">dari</span><span class="en">bridge</span></li><li><b translate="no" class="notranslate">불빛</b><span class="ro notranslate" translate="no">bulbit</span><span class="en">light</span></li><li><b translate="no" class="notranslate">강</b><span class="ro notranslate" translate="no">gang</span><span class="en">river</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>People and bicycles pass along the Han River path even at night. The place where bridge lights fall on the water is famous for photos.</p></div>
+</section>
+<section class="scene" id="s39" data-no="39">
+  <div class="head">
+    <span class="no">39</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">도심 스케이트장</h2>
+      <div class="sub"><span translate="no" class="notranslate">Dosim Seukeiteujang</span> · City Ice Rink</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="39" aria-label="Play scene 39">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au39" preload="none" controls playsinline
+         aria-label="Scene 39 audio — English and Korean"
+         src="audio/scene_39.mp3"></audio>
+  <div class="audio-note" id="note39">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>An outdoor ice rink opened in the middle of the city.</p><p>They rented skates and tied them on.</p><p>Nabi glided out first, one foot after the other.</p><p>Bori took her paw, and the two turned round together.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>도시 한가운데에 야외 스케이트장이 문을 열었어요.</p><p>스케이트를 빌려 신고 끈을 묶었어요.</p><p>나비가 먼저 한 발씩 미끄러져 나갔어요.</p><p>보리가 손을 잡자 둘이 같이 돌았어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">얼음</b><span class="ro notranslate" translate="no">eoreum</span><span class="en">ice</span></li><li><b translate="no" class="notranslate">스케이트</b><span class="ro notranslate" translate="no">seukeiteu</span><span class="en">skates</span></li><li><b translate="no" class="notranslate">겨울</b><span class="ro notranslate" translate="no">gyeoul</span><span class="en">winter</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>Every winter an outdoor ice rink opens in the middle of Seoul. You can rent skates there, so bring only your gloves.</p></div>
+</section>
+<section class="scene" id="s40" data-no="40">
+  <div class="head">
+    <span class="no">40</span>
+    <div class="ttl">
+      <h2 translate="no" class="notranslate">막차 버스</h2>
+      <div class="sub"><span translate="no" class="notranslate">Makcha Beoseu</span> · Last Bus Home</div>
+    </div>
+  </div>
+  <div class="player">
+    <button class="play" data-no="40" aria-label="Play scene 40">▶</button>
+    <div class="pmeta"><b>Audio story</b><span>English, then Korean</span></div>
+  </div>
+  <audio class="au" id="au40" preload="none" controls playsinline
+         aria-label="Scene 40 audio — English and Korean"
+         src="audio/scene_40.mp3"></audio>
+  <div class="audio-note" id="note40">This scene's audio is still uploading — please check back in a little while.</div>
+  <div class="story">
+    <div class="en-block"><p>Near midnight they stood at the bus stop.</p><p>The last bus came and opened its door.</p><p>They sat side by side by the window.</p><p>Bori fell asleep, and Nabi watched the city go by.</p></div>
+    <div class="ko-block notranslate" translate="no"><p>자정이 가까운 시간, 둘은 버스 정류장에 섰어요.</p><p>막차가 와서 문이 열렸어요.</p><p>창가 자리에 나란히 앉았어요.</p><p>보리는 잠이 들고, 나비는 창밖을 보았어요.</p></div>
+  </div>
+  <div class="words">
+    <h3><span translate="no" class="notranslate">Key words · 핵심 단어</span></h3>
+    <ul><li><b translate="no" class="notranslate">버스</b><span class="ro notranslate" translate="no">beoseu</span><span class="en">bus</span></li><li><b translate="no" class="notranslate">창문</b><span class="ro notranslate" translate="no">changmun</span><span class="en">window</span></li><li><b translate="no" class="notranslate">집</b><span class="ro notranslate" translate="no">jip</span><span class="en">home</span></li></ul>
+  </div>
+  <div class="tip"><b>K-Culture</b><p>The last bus of the day is called &#x27;makcha&#x27;. Seoul also has night buses, so the way home does not stop.</p></div>
+</section>
+  <footer><span>SeoJin Yu</span><span>MIA BOOKS · <i translate="no" class="notranslate">미아북스</i></span></footer>
+</div>
+<script>
+const scenes = Array.from(document.querySelectorAll('.scene'));
+const sel = document.getElementById('sel');
+
+function highlight(el, push) {
+  if (!el) return;
+  scenes.forEach(s => s.classList.remove('flash'));
+  el.classList.add('flash');
+  el.scrollIntoView({behavior: 'smooth', block: 'start'});
+  sel.value = el.id;
+  const no = el.dataset.no;
+  document.title = 'Scene ' + no + ' \u00b7 Cozy Korea · Vol. 3 audio | MIA BOOKS';
+  if (push) history.replaceState(null, '', '#' + no);
+}
+
+function fromHash(push) {
+  const h = (location.hash || '').replace('#', '').replace(/^s/, '');
+  if (!h) return;
+  const n = String(parseInt(h, 10)).padStart(2, '0');
+  highlight(document.getElementById('s' + n), push);
+}
+
+window.addEventListener('hashchange', () => fromHash(false));
+sel.addEventListener('change', e => { if (e.target.value) highlight(document.getElementById(e.target.value), true); });
+
+document.querySelectorAll('.play').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const no = btn.dataset.no;
+    const au = document.getElementById('au' + no);
+    document.querySelectorAll('audio').forEach(a => { if (a !== au) { a.pause(); } });
+    document.querySelectorAll('.play').forEach(b => { if (b !== btn) b.textContent = '\u25b6'; });
+    if (au.paused) {
+      const p = au.play();
+      if (p && p.catch) p.catch(() => {});
+      btn.textContent = '\u275a\u275a';
+    } else {
+      au.pause();
+      btn.textContent = '\u25b6';
+    }
+  });
+  const au = document.getElementById('au' + btn.dataset.no);
+  au.addEventListener('play', () => { btn.textContent = '\u275a\u275a'; });
+  au.addEventListener('pause', () => { btn.textContent = '\u25b6'; });
+  au.addEventListener('ended', () => { btn.textContent = '\u25b6'; });
+  au.addEventListener('error', () => {
+    const n = document.getElementById('note' + btn.dataset.no);
+    if (n) n.style.display = 'block';
+  });
+});
+
+fromHash(false);
+window.addEventListener('load', () => fromHash(false));
+</script>
+</body></html>
