@@ -263,7 +263,7 @@ footer .upd{color:#6E6A63; font-weight:700}
       <p class="desc">부크크 POD 종이책은 국립중앙도서관 납본 대상입니다. 온라인 <b>납본신청</b> 후 책 2부를 <b>대한출판문화협회</b>로 등기 발송합니다(발행일로부터 30일 이내).</p>
       <p class="links">바로가기 · <a href="https://bookk.co.kr" target="_blank" rel="noopener">부크크 서재</a> · <a href="https://seoji.nl.go.kr" target="_blank" rel="noopener">국립중앙도서관 ISBN·납본</a></p>
     </div>
-    <div class="notice">표시된 정가는 <b>부크크에 등록된 종이책 판매가</b>입니다. 정가 아래 작은 글씨는 같은 책의 <b>전자책 정가</b>입니다. (2026-12-10 05:40 부크크 작가서재·오픈서재 화면 확인값)</div>
+    <div class="notice">표시된 정가는 <b>부크크에 등록된 종이책 판매가</b>입니다. 정가 아래 작은 글씨는 같은 책의 <b>전자책 정가</b>입니다. (2026-12-10 05:40 부크크 작가서재·오픈서재 화면 확인값) 《나비와 보리》 3권은 아직 부크크 등록 전이라 <b>12-10 ISBN 신청 정가(18,000원)</b>를 표시했습니다.</div>
     <div class="toolbar">
       <div class="search">
         <label class="sr-only" for="q-paper" style="position:absolute;left:-9999px">종이책 검색</label>
@@ -338,9 +338,9 @@ footer .upd{color:#6E6A63; font-weight:700}
 </main>
 
 <footer>
-  <div class="upd">마지막 업데이트: 2026-12-10 19:20 KST</div>
+  <div class="upd">마지막 업데이트: 2026-12-10 20:45 KST</div>
   <div>도서출판 미아북스 · 납본·출간 내부 관리 페이지 (검색엔진 비노출)</div>
-  <div>정가는 2026-12-10 05:40 부크크 작가서재·유페이퍼 관리자·KDP 책장 화면에서 1권씩 대조한 값입니다. 종이책 납본 상태는 12-09 등기 발송분, <b>전자책은 2026-12-10 09:02 대한출판문화협회 납본현황 실조회(총 14건 · 접수완료 2 · 접수대기 12)</b>, KDP 상태는 12-10 19:20 기준 책장 확인값입니다(《Korean Slang 64》 1권 종이책 B0HVHYR2VG Live 반영).</div>
+  <div>정가는 2026-12-10 05:40 부크크 작가서재·유페이퍼 관리자·KDP 책장 화면에서 1권씩 대조한 값이고, 《나비와 보리》 3권의 18,000원은 12-10 ISBN 신청 정가입니다. 종이책 납본 상태는 12-09 등기 발송분, <b>전자책은 2026-12-10 09:02 대한출판문화협회 납본현황 실조회(총 14건 · 접수완료 2 · 접수대기 12)</b>, KDP 상태는 12-10 책장 확인값입니다(《Korean Slang 64》 1권 종이책 B0HVHYR2VG Live 반영, 《Cozy Korea》 Vol.2·Vol.3은 내지 88쪽·오디오 40편·QR 웹까지 완성되어 업로드 대기).</div>
 </footer>
 
 <script>
@@ -362,6 +362,11 @@ const PAPER = [
   {stage:"second", title:"한국어 이디엄 64 ④", sub:"어학 64표현 · 발행 2026-12-08", isbn:"979-11-223484-6-0", price:"19,000원", psub:"전자 12,000원", store:"판매중", sid:"713890", st:"⏳ 2차 납본 대상", ss:"아직 미발송", note:"실물 2부 주문 → 등기 (기한 2027-01-07)"},
 
   {stage:"second", title:"무자본·무재고 디지털 굿즈로 수익 내기", sub:"실용서 A5 102쪽 · 발행 2026-12-20", isbn:"979-11-223749-0-2", price:"18,000원", psub:"전자 12,000원 · 유페이퍼 승인 대기", store:"판매중", sid:"720396", st:"⏳ 2차 납본 대상", ss:"12-10 입점 완료", note:"12-10 부크크 서점 판매 개시(교보·예스24·알라딘·북센·영풍 유통 확인중) → 실물 2부 납본 (기한 2027-01-19)"},
+
+  {stage:"wait", title:"안녕, 나비와 보리!", sub:"나비와 보리 ① · A4 88쪽 그림동화", isbn:"979-11-223749-8-8", price:"18,000원", psub:"ISBN 신청 정가", store:"출간 대기", sid:"발행예정 12-17", st:"🟣 등록 대기", ss:"부크크 등록 전", note:"88쪽 A4 · ISBN 979-11-223749-8-8 신청(12-10 접수)"},
+  {stage:"wait", title:"나비와 보리의 우리나라 여행", sub:"나비와 보리 ② · A4 88쪽 그림동화", isbn:"979-11-223749-9-5", price:"18,000원", psub:"ISBN 신청 정가", store:"출간 대기", sid:"발행예정 12-17", st:"🟣 등록 대기", ss:"부크크 등록 전", note:"88쪽 A4 · ISBN 979-11-223749-9-5 신청(12-10 접수)"},
+  {stage:"wait", title:"나비와 보리의 도시 하루", sub:"나비와 보리 ③ · A4 88쪽 그림동화", isbn:"신청 중", price:"18,000원", psub:"신청 정가", store:"출간 대기", sid:"발행예정 12-17", st:"🟣 등록 대기", ss:"5차 번호 배정 후 등록", note:"88쪽 A4 · 5차 발행자번호(134726) 신청 중"},
+
   {stage:"plan", title:"K-드라마처럼 말해요, 한국 여행 회화", sub:"여행 회화 158쪽 · 발행예정 12-16", isbn:"979-11-223749-2-6", price:"19,000원", psub:"등록 예정 · 전자 12,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"부크크 등록 전", note:"ISBN 완료(12-10~11 확인) → 확정판 → 부크크 등록"},
   {stage:"plan", title:"4060 왕초보 AI·디지털 용어 100", sub:"실용서 214쪽 · 발행예정 12-16", isbn:"979-11-223749-4-0", price:"19,000원", psub:"등록 예정 · 전자 12,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"부크크 등록 전", note:"ISBN 완료(12-10~11 확인) → 확정판 → 부크크 등록"},
   {stage:"plan", title:"4060 스마트폰·AI 실전 따라 하기 50", sub:"실용서 124쪽 · 발행예정 12-16", isbn:"979-11-223749-6-4", price:"19,000원", psub:"등록 예정 · 전자 12,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"부크크 등록 전", note:"ISBN 완료(12-10~11 확인) → 확정판 → 부크크 등록"},
@@ -413,14 +418,14 @@ const KDP = [
   {stage:"wait", title:"Korean Slang 64 Vol.2", fmt:"Paperback", id:"—", price:"$16.99 예정", st:"🟣 업로드 대기", note:"파일·등록정보 준비 완료"},
   {stage:"wait", title:"Cozy Korea", fmt:"Paperback", id:"—", price:"$9.99 예정", st:"🟣 업로드 대기", note:"88쪽 8.5×8.5in 스토리 컬러링북 · 12-13 예약"},
 
-  {stage:"making", title:"Cozy Korea Vol.2", fmt:"Paperback", id:"—", price:"$9.99 예정", st:"🛠 제작중", note:"Landmarks, Traditions & Coloring · 표지·샘플 제작 중"},
-  {stage:"concept", title:"Cozy Korea Vol.3", fmt:"Paperback", id:"—", price:"$9.99 예정", st:"📝 기획중", note:"Cafe, K-Pop & City Life · 기획 확정"}
+  {stage:"wait", title:"Cozy Korea Vol.2", fmt:"Paperback", id:"—", price:"$9.99 예정", st:"🟣 업로드 대기", note:"Landmarks & Traditions · 88쪽·오디오 40편·QR 웹 완성 · 12-13 일괄 업로드 예약"},
+  {stage:"wait", title:"Cozy Korea Vol.3", fmt:"Paperback", id:"—", price:"$9.99 예정", st:"🟣 업로드 대기", note:"Cafe, K-Pop & City Life · 88쪽·오디오 40편·QR 웹 완성 · 차주 업로드 대기"}
 ];
 
 const CFG = {
   paper: {
-    rows: PAPER, match: (r,f)=> f==="all" || (f==="plan" ? (r.stage==="plan"||r.stage==="concept") : r.stage===f),
-    filters: [["all","전체"],["done","납본완료"],["second","2차 납본대상"],["plan","심사·준비중"]],
+    rows: PAPER, match: (r,f)=> f==="all" || (f==="plan" ? (r.stage==="plan"||r.stage==="concept"||r.stage==="wait") : r.stage===f),
+    filters: [["all","전체"],["done","납본완료"],["second","2차 납본대상"],["plan","심사·등록 대기"]],
     fields: r=>[r.title,r.sub,r.isbn,r.price,r.store,r.sid,r.st,r.ss,r.note].join(" ")
   },
   ebook: {
@@ -496,7 +501,7 @@ function summary(){
   document.getElementById("sum-total").innerHTML = (korean + kdpTitles) + "<span>종</span>";
   document.getElementById("sum-total-d").innerHTML = `국내 <b>${korean}</b> · 아마존 <b>${kdpTitles}</b>`;
   document.getElementById("sum-paper").textContent = c(p,"done") + " / " + p.length;
-  document.getElementById("sum-paper-d").innerHTML = `완료 <b>${c(p,"done")}</b> · 2차 대상 <b>${c(p,"second")}</b> · 미출간 <b>${c(p,"plan")+c(p,"concept")}</b>`;
+  document.getElementById("sum-paper-d").innerHTML = `완료 <b>${c(p,"done")}</b> · 2차 대상 <b>${c(p,"second")}</b> · 등록 대기 <b>${c(p,"wait")}</b> · 미출간 <b>${c(p,"plan")+c(p,"concept")}</b>`;
   document.getElementById("sum-ebook").textContent = c(e,"done") + " / " + e.length;
   document.getElementById("sum-ebook-d").innerHTML = `완료 <b>${c(e,"done")}</b> · 미납본 <b>${c(e,"need")}</b> · 미출간 <b>${c(e,"plan")+c(e,"concept")}</b>`;
   document.getElementById("sum-kdp").innerHTML = k.length + "<span>상품</span>";
