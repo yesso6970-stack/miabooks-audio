@@ -593,7 +593,7 @@ const STORES = {
     "미루의 전래동화 ① 콩쥐팥쥐":{y:"https://www.yes24.com/product/goods/203743912"},
     "한국어 이디엄 64 ③":{y:"https://www.yes24.com/product/goods/203744721"},
     "한국어 이디엄 64 ④":{y:"https://www.yes24.com/product/goods/203744650"},
-    "무자본·무재고 디지털 굿즈로 수익 내기":{state:"서점 유통 대기"},
+    "무자본·무재고 디지털 굿즈로 수익 내기":{state:"유통 대기"},
     "안녕, 나비와 보리!":{state:"심사중"},
     "나비와 보리의 우리나라 여행":{state:"심사중"}
   },
@@ -619,11 +619,11 @@ const STORES = {
 function storeHTML(tab, r){
   const m = STORES[tab] && STORES[tab][r.title];
   if(!m) return "";
-  if(m.state) return `<div class="sls"><span class="lb">3대 서점</span><span class="slk pend">${esc(m.state)}</span></div>`;
+  if(m.state) return `<div class="sls"><span class="lb">서점</span><span class="slk pend">${esc(m.state)}</span></div>`;
   const chips = ["k","y","a"].map(s => m[s]
     ? `<a class="slk on ${s}" href="${m[s]}" target="_blank" rel="noopener noreferrer" title="${STORE_LABEL[s]} 판매중 — 새 창에서 열기">${STORE_LABEL[s]}</a>`
     : `<span class="slk off" title="${STORE_LABEL[s]} 미등록">${STORE_LABEL[s]}</span>`);
-  return `<div class="sls"><span class="lb">3대 서점</span>${chips.join("")}</div>`;
+  return `<div class="sls"><span class="lb">서점</span>${chips.join("")}</div>`;
 }
 
 function rowHTML(tab,r,n){
