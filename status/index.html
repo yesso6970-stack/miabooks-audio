@@ -6,6 +6,22 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>미아북스 납본·출간 관리</title>
 <meta name="theme-color" content="#1E2C3A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="도서출판 미아북스">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="미아북스 납본·출간 관리 | 종이책·전자책·KDP">
+<meta property="og:description" content="미아북스가 펴낸 종이책·전자책·아마존 KDP와 포스타입·굿즈 앱까지 한눈에 보는 출간 관리 보드. 교보문고·예스24·알라딘 판매 현황과 납본 진행을 함께 확인합니다.">
+<meta property="og:url" content="https://yesso6970-stack.github.io/miabooks-audio/status/">
+<meta property="og:image" content="https://yesso6970-stack.github.io/miabooks-audio/status/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="미아북스 납본·출간 관리 — 종이책·전자책·아마존 KDP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="미아북스 납본·출간 관리 | 종이책·전자책·KDP">
+<meta name="twitter:description" content="종이책·전자책·아마존 KDP·굿즈까지, 미아북스 출간 현황 보드.">
+<meta name="twitter:image" content="https://yesso6970-stack.github.io/miabooks-audio/status/og-image.png">
+<meta name="description" content="미아북스 출간 도서의 납본·판매 현황 관리 페이지(내부용·검색 비노출).">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -157,6 +173,20 @@ nav.tabs{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; background:
 footer{max-width:1180px; margin:0 auto; padding:18px 18px 34px; font-size:11.5px; color:#9C9488; line-height:1.8}
 footer .upd{color:#6E6A63; font-weight:700}
 
+/* 외부 서점(교보·예스24·알라딘) 공개 배지 */
+.sls{display:flex; flex-wrap:wrap; gap:4px; align-items:center; margin-top:5px}
+.sls .lb{font-size:10px; font-weight:800; letter-spacing:.06em; color:var(--gold); margin-right:1px}
+.slk{display:inline-flex; align-items:center; justify-content:center; min-width:44px; font-size:10.5px; font-weight:800; line-height:1.5; padding:2px 6px; border-radius:6px; border:1px solid transparent; white-space:nowrap; text-decoration:none; letter-spacing:-.01em}
+a.slk{cursor:pointer}
+a.slk:hover{filter:brightness(.96); text-decoration:underline}
+.slk.k{background:#EAF1FB; color:#1B4E8C; border-color:#C3D6EF}
+.slk.y{background:#FDECEC; color:#A61B22; border-color:#F2C3C5}
+.slk.a{background:#EDF1FC; color:#26479B; border-color:#C6D2F1}
+.slk.off{background:#F2F0EB; color:#9A948A; border-color:#E5E0D6; font-weight:700}
+.slk.pend{background:#F1E7F7; color:#6B3C8A; border-color:#DDC9EC}
+.legend{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:-4px 0 12px; font-size:11.5px; color:var(--muted)}
+.legend .slk{font-size:10.5px}
+
 @media (max-width:960px){
   .summary{grid-template-columns:repeat(2,1fr)}
   .grid-paper .lhead,.grid-paper .row,
@@ -276,7 +306,8 @@ footer .upd{color:#6E6A63; font-weight:700}
       <p class="desc">부크크 POD 종이책은 국립중앙도서관 납본 대상입니다. 온라인 <b>납본신청</b> 후 책 2부를 <b>대한출판문화협회</b>로 등기 발송합니다(발행일로부터 30일 이내).</p>
       <p class="links">바로가기 · <a href="https://bookk.co.kr" target="_blank" rel="noopener">부크크 서재</a> · <a href="https://seoji.nl.go.kr" target="_blank" rel="noopener">국립중앙도서관 ISBN·납본</a></p>
     </div>
-    <div class="notice">표시된 정가는 <b>부크크에 등록된 종이책 판매가</b>입니다. 정가 아래 작은 글씨는 같은 책의 <b>전자책 정가</b>입니다. (2026-12-10 05:40 부크크 작가서재·오픈서재 화면 확인값 · 《나비와 보리》 1·2권 18,000원은 2026-12-11 11:41 심사요청 제출 화면 확인값) 《나비와 보리》 1·2권은 12-11 부크크 <b>심사요청</b> 상태이고, 3권은 아직 등록 전이라 <b>ISBN 신청 정가(18,000원)</b>를 표시했습니다.</div>
+    <div class="notice">표시된 정가는 <b>부크크에 등록된 종이책 판매가</b>입니다. 정가 아래 작은 글씨는 같은 책의 <b>전자책 정가</b>입니다. (2026-12-10 05:40 부크크 작가서재·오픈서재 화면 확인값 · 《나비와 보리》 1·2권 18,000원은 2026-12-11 11:41 심사요청 제출 화면 확인값) 《나비와 보리》 1·2권은 12-11 부크크 <b>심사요청</b> 상태이고, 3권은 아직 등록 전이라 <b>ISBN 신청 정가(18,000원)</b>를 표시했습니다.<br><br><b>3대 서점 공개 현황(2026-12-11 12:40 실제 검색 확인)</b> — 종이책 15종 중 <b>예스24 14종</b> 판매중, <b>알라딘 5종</b> 판매중, <b>교보문고는 종이책(POD) 0종</b>(전자책만 취급). 《무자본…》은 부크크에서만 판매중이고 3대 서점 유통 반영 전입니다.</div>
+    <div class="legend" aria-label="서점 배지 안내"><span class="lb" style="font-weight:800;color:#A9854E">서점 배지</span><span class="slk k">교보</span><span class="slk y">예스24</span><span class="slk a">알라딘</span> = 판매중(누르면 그 서점 페이지) · <span class="slk off">교보</span> = 미등록 · <span class="slk pend">유통 대기</span> = 심사·반영 전</div>
     <div class="toolbar">
       <div class="search">
         <label class="sr-only" for="q-paper" style="position:absolute;left:-9999px">종이책 검색</label>
@@ -302,7 +333,8 @@ footer .upd{color:#6E6A63; font-weight:700}
       <p class="desc">유페이퍼 전자책은 <b>대한출판문화협회 전자책 납본</b>으로 접수합니다(PDF 업로드). 보상금은 검수 후 보통 2달 이내 입금되고, 지급 전 면세 전자계산서를 발행합니다.</p>
       <p class="links">바로가기 · <a href="https://napbon.kpa21.or.kr" target="_blank" rel="noopener">전자책 납본(출협)</a> · <a href="https://upaper.kr" target="_blank" rel="noopener">유페이퍼</a></p>
     </div>
-    <div class="notice">표시된 정가는 <b>유페이퍼에 등록된 전자책 판매가</b>입니다. 정가 아래 작은 글씨는 같은 책의 <b>종이책 정가</b>입니다. 종이책과 전자책은 정가가 다릅니다 — 예) 《붉은 산수유야》 종이 18,000원 / 전자 12,000원. (2026-12-10 05:40 유페이퍼 관리자 화면 확인값 · 《무자본…》 12,000원은 2026-12-11 승인·판매 화면 확인값) 《나비와 보리》 1·2권은 색칠북이라 <b>전자책은 진행하지 않고</b>, 종이책 + 포스타입·크티 인쇄용 PDF 방향으로 갑니다.</div>
+    <div class="notice">표시된 정가는 <b>유페이퍼에 등록된 전자책 판매가</b>입니다. 정가 아래 작은 글씨는 같은 책의 <b>종이책 정가</b>입니다. 종이책과 전자책은 정가가 다릅니다 — 예) 《붉은 산수유야》 종이 18,000원 / 전자 12,000원. (2026-12-10 05:40 유페이퍼 관리자 화면 확인값 · 《무자본…》 12,000원은 2026-12-11 승인·판매 화면 확인값) 《나비와 보리》 1·2권은 색칠북이라 <b>전자책은 진행하지 않고</b>, 종이책 + 포스타입·크티 인쇄용 PDF 방향으로 갑니다.<br><br><b>3대 서점 공개 현황(2026-12-11 12:40 실제 검색 확인)</b> — 전자책 15종 중 <b>교보 13종</b> · <b>예스24 11종</b> · <b>알라딘 10종</b> 판매중. 《콩쥐팥쥐》·《무자본…》은 유페이퍼에서만 판매중이라 서점 배급 반영을 기다리는 중이고, 이디엄 ③·④는 <b>교보에만</b> 먼저 들어갔습니다.</div>
+    <div class="legend" aria-label="서점 배지 안내"><span class="lb" style="font-weight:800;color:#A9854E">서점 배지</span><span class="slk k">교보</span><span class="slk y">예스24</span><span class="slk a">알라딘</span> = 판매중(누르면 그 서점 페이지) · <span class="slk off">교보</span> = 미등록 · <span class="slk pend">유통 대기</span> = 심사·반영 전</div>
     <div class="toolbar">
       <div class="search">
         <label class="sr-only" for="q-ebook" style="position:absolute;left:-9999px">전자책 검색</label>
@@ -377,7 +409,8 @@ footer .upd{color:#6E6A63; font-weight:700}
 </main>
 
 <footer>
-  <div class="upd">마지막 업데이트: 2026-12-11 12:30 KST</div>
+  <div class="upd">마지막 업데이트: 2026-12-11 12:48 KST</div>
+  <div>3대 서점(교보·예스24·알라딘) 배지는 2026-12-11 12:40 ISBN·저자(유서진)로 직접 검색해 상품페이지와 구매버튼까지 확인한 값입니다. 회색 배지는 그 서점에 아직 등록되지 않았다는 뜻입니다.</div>
   <div>도서출판 미아북스 · 납본·출간 내부 관리 페이지 (검색엔진 비노출)</div>
   <div>정가는 2026-12-10 05:40 부크크 작가서재·유페이퍼 관리자·KDP 책장 화면에서 1권씩 대조한 값이고, 《나비와 보리》 1·2권은 12-11 부크크 심사요청(A4 86쪽 · 18,000원), 3권의 18,000원은 ISBN 신청 정가입니다. 2026-12-11 변동: 《나비와 보리》 1·2권 ISBN 완료(979-11-223749-8-8 / -9-5 · 부가기호 77810 · 발행일 12-17) 후 부크크 등록·심사요청(727595 / 727607) 제출, 《무자본·무재고 디지털 굿즈로 수익 내기》 유페이퍼 전자책(12,000원 · 1233782) 승인·판매 개시, 《내일의 이별이 들려》 포스타입 3화 공개 + 4~30화(12-11~2027-01-06 매일 20:00 · 회차 500P) 예약 완료. 종이책 납본 상태는 12-09 등기 발송분, <b>전자책은 2026-12-10 09:02 대한출판문화협회 납본현황 실조회(총 14건 · 접수완료 2 · 접수대기 12)</b>에 《무자본…》 1건이 더해져 미납본 1건이 남아 있습니다(아직 출협 미신청). KDP 상태는 12-10 책장 확인값입니다(《Korean Slang 64》 1권 종이책 B0HVHYR2VG Live 반영). 《Cozy Korea》 1~3권은 12-10 내지 88쪽·펼침표지 17.4482×8.75in·책등 0.1982in·책등 글자 여유 0.0625in·본문 QR 40/40을 실측 확인했고, KDP 주간 생성 한도(포맷별 주 2권 · 12-13 09:00 KST 초기화)로 3권을 한 주에 올릴 수 없어 12-13 이후 2권 + 다음 주 1권으로 나눠 올립니다.</div>
   <div>4. 포스타입·굿즈·앱 탭은 2026-12-11 12:25 포스타입 채널(@miabooks) 공개 글 22편, 크티 콘텐츠상점 상품 42건, 검로드 스토어 상품 목록, 미아 AI 랩 앱 11개 주소 응답을 직접 대조한 값입니다. 가격은 포스타입 P(포인트) · 크티 원화 · 검로드 달러로 판매처마다 다릅니다.</div>
@@ -542,6 +575,57 @@ const state = { paper:{f:"all",q:""}, ebook:{f:"all",q:""}, kdp:{f:"all",q:""}, 
 
 const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+/* 교보(k) · 예스24(y) · 알라딘(a) 실제 판매 페이지 — 2026-12-11 12:40 전수 확인값 */
+const STORE_LABEL = {k:"교보", y:"예스24", a:"알라딘"};
+const STORES = {
+  paper: {
+    "붉은 산수유야":{y:"https://www.yes24.com/product/goods/202468825", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408422844"},
+    "미루와 빨간 사과":{y:"https://www.yes24.com/product/goods/202468675", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408425853"},
+    "아기 토끼와 놀아요":{y:"https://www.yes24.com/product/goods/203130354"},
+    "내 비서 피클":{y:"https://www.yes24.com/product/goods/203744937"},
+    "Gemini Educator 합격 바이블":{y:"https://www.yes24.com/product/goods/203744428"},
+    "왜 내 출판사를 내야 하는가?":{y:"https://www.yes24.com/product/goods/203130340", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409043921"},
+    "한국어 이디엄 64 ①":{y:"https://www.yes24.com/product/goods/203130358", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409014419"},
+    "한국어 이디엄 64 ②":{y:"https://www.yes24.com/product/goods/203130348", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409013994"},
+    "플리, 수익이 되다":{y:"https://www.yes24.com/product/goods/203130433"},
+    "하루 만에 내 홈페이지 만들기":{y:"https://www.yes24.com/product/goods/203744813"},
+    "AI 음악으로 달러 벌기":{y:"https://www.yes24.com/product/goods/203744580"},
+    "미루의 전래동화 ① 콩쥐팥쥐":{y:"https://www.yes24.com/product/goods/203743912"},
+    "한국어 이디엄 64 ③":{y:"https://www.yes24.com/product/goods/203744721"},
+    "한국어 이디엄 64 ④":{y:"https://www.yes24.com/product/goods/203744650"},
+    "무자본·무재고 디지털 굿즈로 수익 내기":{state:"서점 유통 대기"},
+    "안녕, 나비와 보리!":{state:"심사중"},
+    "나비와 보리의 우리나라 여행":{state:"심사중"}
+  },
+  ebook: {
+    "붉은 산수유야":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013940701", y:"https://www.yes24.com/product/goods/203052427", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408249679"},
+    "미루와 빨간 사과":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013940702", y:"https://www.yes24.com/product/goods/203140804", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408249317"},
+    "아기 토끼와 놀아요":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013940711", y:"https://www.yes24.com/product/goods/203260625", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409029378"},
+    "내 비서 피클":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013936851", y:"https://www.yes24.com/product/goods/203772136", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409131173"},
+    "Gemini Educator 합격 바이블":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013884770", y:"https://www.yes24.com/product/goods/202797533", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408048031"},
+    "왜 내 출판사를 내야 하는가?":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013936850", y:"https://www.yes24.com/product/goods/203772124", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409131146"},
+    "한국어 이디엄 64 ①":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013936876", y:"https://www.yes24.com/product/goods/203763093", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409131918"},
+    "한국어 이디엄 64 ②":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013936888", y:"https://www.yes24.com/product/goods/203763407", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409131900"},
+    "플리, 수익이 되다":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013940706", y:"https://www.yes24.com/product/goods/203198212", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408599517"},
+    "하루 만에 내 홈페이지 만들기":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013940813", y:"https://www.yes24.com/product/goods/203931191", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409224572"},
+    "AI 음악으로 달러 벌기":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013945881", y:"https://www.yes24.com/product/goods/204009971"},
+    "미루의 전래동화 ① 콩쥐팥쥐":{state:"서점 유통 대기"},
+    "한국어 이디엄 64 ③":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013955202"},
+    "한국어 이디엄 64 ④":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013955196"},
+    "무자본·무재고 디지털 굿즈로 수익 내기":{state:"유통 반영 대기"}
+  }
+};
+
+function storeHTML(tab, r){
+  const m = STORES[tab] && STORES[tab][r.title];
+  if(!m) return "";
+  if(m.state) return `<div class="sls"><span class="lb">3대 서점</span><span class="slk pend">${esc(m.state)}</span></div>`;
+  const chips = ["k","y","a"].map(s => m[s]
+    ? `<a class="slk on ${s}" href="${m[s]}" target="_blank" rel="noopener noreferrer" title="${STORE_LABEL[s]} 판매중 — 새 창에서 열기">${STORE_LABEL[s]}</a>`
+    : `<span class="slk off" title="${STORE_LABEL[s]} 미등록">${STORE_LABEL[s]}</span>`);
+  return `<div class="sls"><span class="lb">3대 서점</span>${chips.join("")}</div>`;
+}
+
 function rowHTML(tab,r,n){
   const no = `<span class="no">${n}.</span>`;
   if(tab==="kdp"){
@@ -568,7 +652,7 @@ function rowHTML(tab,r,n){
     </div>`;
   }
   return `<div class="row" role="row">
-    <div class="c-title" role="cell"><b>${no}${esc(r.title)}</b><span class="s">${esc(r.sub)}</span></div>
+    <div class="c-title" role="cell"><b>${no}${esc(r.title)}</b><span class="s">${esc(r.sub)}</span>${storeHTML(tab,r)}</div>
     <div class="c-isbn" role="cell" data-label="ISBN">${esc(r.isbn)}</div>
     <div class="c-price" role="cell" data-label="정가">${esc(r.price)}${r.psub?`<span class="s">${esc(r.psub)}</span>`:""}</div>
     <div class="c-store" role="cell" data-label="판매처"><b>${esc(r.store)}</b><span class="s">${esc(r.sid)}</span></div>
