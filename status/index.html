@@ -37,7 +37,7 @@ header .stamp{font-size:10.5px; color:#A9B2BC; letter-spacing:.04em; text-align:
 main{max-width:1180px; margin:0 auto; padding:22px 18px 12px}
 
 /* 요약 카드 */
-.summary{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px}
+.summary{display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:20px}
 .scard{background:var(--white); border:1px solid var(--line); border-radius:16px; padding:14px 16px; box-shadow:var(--shadow)}
 .scard .k{font-size:11.5px; font-weight:800; letter-spacing:.06em; color:var(--gold)}
 .scard .v{font-size:24px; font-weight:800; letter-spacing:-.02em; color:var(--navy); margin-top:2px; line-height:1.2}
@@ -64,7 +64,7 @@ main{max-width:1180px; margin:0 auto; padding:22px 18px 12px}
 .install-tip b{color:var(--navy)}
 
 /* 탭 */
-nav.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:#F1EADD; border:1px solid var(--line); border-radius:16px; padding:6px; margin-bottom:16px}
+nav.tabs{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; background:#F1EADD; border:1px solid var(--line); border-radius:16px; padding:6px; margin-bottom:16px}
 .tab{
   appearance:none; border:0; background:transparent; color:var(--navy); cursor:pointer;
   font:inherit; font-size:14px; font-weight:800; letter-spacing:-.01em;
@@ -123,6 +123,11 @@ nav.tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:
 .grid-paper .lhead,.grid-paper .row{grid-template-columns:minmax(0,2.0fr) minmax(0,1.0fr) 104px minmax(0,.85fr) minmax(0,1.05fr) minmax(0,1.45fr)}
 .grid-ebook .lhead,.grid-ebook .row{grid-template-columns:minmax(0,2.0fr) minmax(0,1.0fr) 104px minmax(0,.85fr) minmax(0,1.05fr) minmax(0,1.45fr)}
 .grid-kdp .lhead,.grid-kdp .row{grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr) minmax(0,1.1fr) 68px minmax(0,.8fr) minmax(0,1.5fr)}
+.grid-postype .lhead,.grid-postype .row{grid-template-columns:minmax(0,1.95fr) minmax(0,1.1fr) minmax(0,.95fr) 84px 96px minmax(0,1.45fr)}
+.grid-postype .c-price{white-space:normal}
+.grid-postype .c-isbn a{color:var(--crimson); font-weight:700; text-decoration:none; border-bottom:1px solid #E7C9C2; word-break:break-all}
+.grid-postype .c-isbn a:hover{border-bottom-color:var(--crimson)}
+.grid-postype .c-isbn .u{display:block; font-size:10.5px; color:var(--muted); margin-top:2px}
 
 .c-title b{display:block; font-size:14px; font-weight:800; letter-spacing:-.01em; color:var(--navy); word-break:keep-all}
 .c-title .no{display:inline-block; min-width:1.55em; margin-right:.3em; color:#8B6B35; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:0}
@@ -157,6 +162,7 @@ footer .upd{color:#6E6A63; font-weight:700}
   .grid-paper .lhead,.grid-paper .row,
   .grid-ebook .lhead,.grid-ebook .row,
   .grid-kdp .lhead,.grid-kdp .row{grid-template-columns:minmax(0,1.8fr) minmax(0,1.0fr) 104px minmax(0,.9fr) minmax(0,1.05fr) minmax(0,1.35fr)}
+  .grid-postype .lhead,.grid-postype .row{grid-template-columns:minmax(0,1.75fr) minmax(0,1.05fr) minmax(0,.95fr) 76px 88px minmax(0,1.3fr)}
   .lhead,.row{padding:10px 12px; gap:8px}
 }
 @media (max-width:760px){
@@ -165,6 +171,7 @@ footer .upd{color:#6E6A63; font-weight:700}
   header h1{font-size:15px}
   header .stamp{display:none}
   .scard{padding:12px 13px}
+  .summary .scard:last-child{grid-column:1 / -1}
   .scard .v{font-size:21px}
   .scard .d{font-size:11px; line-height:1.45}
   .install{position:relative; flex-wrap:wrap; gap:8px 10px; padding:12px 38px 12px 13px}
@@ -172,7 +179,7 @@ footer .upd{color:#6E6A63; font-weight:700}
   .install .tx span{font-size:11px; word-break:keep-all}
   .install #install-btn{flex:1 1 100%; width:100%; margin-top:2px}
   .install .hide{position:absolute; top:5px; right:5px; padding:6px 8px}
-  nav.tabs{gap:4px; padding:5px; border-radius:14px}
+  nav.tabs{grid-template-columns:repeat(2,1fr); gap:4px; padding:5px; border-radius:14px}
   .tab{font-size:12.5px; padding:10px 3px}
   .tab .num{display:block; margin:0 0 1px}
   .phead h2{font-size:17px}
@@ -207,7 +214,7 @@ footer .upd{color:#6E6A63; font-weight:700}
   <div class="inner">
     <div class="brand">MIA BOOKS<small>도서출판 미아북스</small></div>
     <h1>납본 · 출간 관리</h1>
-    <div class="stamp">내부 관리용 · 검색 비노출<br>종이책 ｜ 전자책 ｜ 아마존 KDP</div>
+    <div class="stamp">내부 관리용 · 검색 비노출<br>종이책 ｜ 전자책 ｜ 아마존 KDP ｜ 포스타입·굿즈·앱</div>
   </div>
 </header>
 
@@ -233,6 +240,11 @@ footer .upd{color:#6E6A63; font-weight:700}
       <div class="v" id="sum-kdp">–<span>상품</span></div>
       <div class="d" id="sum-kdp-d">–</div>
     </div>
+    <div class="scard">
+      <div class="k">포스타입·굿즈·앱</div>
+      <div class="v" id="sum-mix">–<span>항목</span></div>
+      <div class="d" id="sum-mix-d">–</div>
+    </div>
   </section>
 
   <section class="install" id="install" hidden>
@@ -254,6 +266,7 @@ footer .upd{color:#6E6A63; font-weight:700}
     <button class="tab" role="tab" id="tab-paper" data-tab="paper" aria-controls="panel-paper" aria-selected="true"><span class="num">1.</span>📕 종이책</button>
     <button class="tab" role="tab" id="tab-ebook" data-tab="ebook" aria-controls="panel-ebook" aria-selected="false"><span class="num">2.</span>📱 전자책</button>
     <button class="tab" role="tab" id="tab-kdp" data-tab="kdp" aria-controls="panel-kdp" aria-selected="false"><span class="num">3.</span>🌍 아마존 KDP</button>
+    <button class="tab" role="tab" id="tab-postype" data-tab="postype" aria-controls="panel-postype" aria-selected="false"><span class="num">4.</span>✨ 포스타입·굿즈·앱</button>
   </nav>
 
   <!-- 1. 종이책 -->
@@ -335,12 +348,39 @@ footer .upd{color:#6E6A63; font-weight:700}
     </div>
     <p class="count" id="count-kdp"></p>
   </section>
+
+  <!-- 4. 포스타입·굿즈·앱 -->
+  <section class="panel" id="panel-postype" role="tabpanel" aria-labelledby="tab-postype">
+    <div class="phead">
+      <h2>4. ✨ 포스타입·굿즈·앱</h2>
+      <p class="desc">포스타입 웹툰·디지털 굿즈, 크티(원화)·검로드(달러) 굿즈 <b>각 32종</b>, 미아 AI 랩 앱 이용권까지 한 표에 모았습니다. 결제하면 그 자리에서 파일이나 이용권 코드를 받는 디지털 상품이고, <b>번호·주소를 누르면 실제 판매 페이지</b>가 새 창으로 열립니다.</p>
+      <p class="links">바로가기 · <a href="https://www.postype.com/@miabooks" target="_blank" rel="noopener">포스타입 @miabooks</a> · <a href="https://ctee.kr/place/miabooks/store" target="_blank" rel="noopener">크티 콘텐츠상점</a> · <a href="https://yesso.gumroad.com" target="_blank" rel="noopener">검로드 스토어</a> · <a href="https://miaailab.kr" target="_blank" rel="noopener">미아 AI 랩</a></p>
+    </div>
+    <div class="notice">2026-12-11 12:25 직접 확인한 값입니다 — <b>포스타입 22편</b>(공개 글 기준, 4~30화 예약분은 발행 전이라 빠짐) · <b>크티 42상품</b>(굿즈 32 + 이용권 10, 독자 전용 4종 포함) · <b>검로드 32상품</b> · <b>미아 AI 랩 앱 9항목</b>. 크티 마켓 노출은 12-09 새 기준(누적 판매 1,500원·구매자 2명)으로 <b>순차 신청을 멈춘 상태</b>이고 노출 완료 7종만 유지됩니다(검수 중 5건은 보류). 포스타입 12월 굿즈 3종은 12-11 <b>2027년판으로 재발행</b>을 마쳤습니다.</div>
+    <div class="toolbar">
+      <div class="search">
+        <label class="sr-only" for="q-postype" style="position:absolute;left:-9999px">포스타입·굿즈·앱 검색</label>
+        <input id="q-postype" type="search" placeholder="상품명 · 포스타입/크티 번호 · 가격으로 검색" autocomplete="off">
+        <button class="x" type="button" data-clear="q-postype" aria-label="검색어 지우기">×</button>
+      </div>
+      <div class="chips" id="chips-postype" role="group" aria-label="판매처 필터"></div>
+    </div>
+    <div class="list grid-postype" id="list-postype" role="table" aria-label="포스타입·굿즈·앱 현황">
+      <div class="lhead" role="row">
+        <div role="columnheader">상품</div><div role="columnheader">링크 · 번호</div><div role="columnheader">가격</div>
+        <div role="columnheader">판매처</div><div role="columnheader">상태</div><div role="columnheader">비고 · 다음 할 일</div>
+      </div>
+      <div id="rows-postype"></div>
+    </div>
+    <p class="count" id="count-postype"></p>
+  </section>
 </main>
 
 <footer>
-  <div class="upd">마지막 업데이트: 2026-12-11 12:18 KST</div>
+  <div class="upd">마지막 업데이트: 2026-12-11 12:30 KST</div>
   <div>도서출판 미아북스 · 납본·출간 내부 관리 페이지 (검색엔진 비노출)</div>
   <div>정가는 2026-12-10 05:40 부크크 작가서재·유페이퍼 관리자·KDP 책장 화면에서 1권씩 대조한 값이고, 《나비와 보리》 1·2권은 12-11 부크크 심사요청(A4 86쪽 · 18,000원), 3권의 18,000원은 ISBN 신청 정가입니다. 2026-12-11 변동: 《나비와 보리》 1·2권 ISBN 완료(979-11-223749-8-8 / -9-5 · 부가기호 77810 · 발행일 12-17) 후 부크크 등록·심사요청(727595 / 727607) 제출, 《무자본·무재고 디지털 굿즈로 수익 내기》 유페이퍼 전자책(12,000원 · 1233782) 승인·판매 개시, 《내일의 이별이 들려》 포스타입 3화 공개 + 4~30화(12-11~2027-01-06 매일 20:00 · 회차 500P) 예약 완료. 종이책 납본 상태는 12-09 등기 발송분, <b>전자책은 2026-12-10 09:02 대한출판문화협회 납본현황 실조회(총 14건 · 접수완료 2 · 접수대기 12)</b>에 《무자본…》 1건이 더해져 미납본 1건이 남아 있습니다(아직 출협 미신청). KDP 상태는 12-10 책장 확인값입니다(《Korean Slang 64》 1권 종이책 B0HVHYR2VG Live 반영). 《Cozy Korea》 1~3권은 12-10 내지 88쪽·펼침표지 17.4482×8.75in·책등 0.1982in·책등 글자 여유 0.0625in·본문 QR 40/40을 실측 확인했고, KDP 주간 생성 한도(포맷별 주 2권 · 12-13 09:00 KST 초기화)로 3권을 한 주에 올릴 수 없어 12-13 이후 2권 + 다음 주 1권으로 나눠 올립니다.</div>
+  <div>4. 포스타입·굿즈·앱 탭은 2026-12-11 12:25 포스타입 채널(@miabooks) 공개 글 22편, 크티 콘텐츠상점 상품 42건, 검로드 스토어 상품 목록, 미아 AI 랩 앱 11개 주소 응답을 직접 대조한 값입니다. 가격은 포스타입 P(포인트) · 크티 원화 · 검로드 달러로 판매처마다 다릅니다.</div>
 </footer>
 
 <script>
@@ -424,6 +464,57 @@ const KDP = [
   {stage:"wait", title:"Cozy Korea Vol.3", fmt:"Paperback", id:"—", price:"$9.99 예정", st:"🟣 업로드 대기", note:"Cafe, K-Pop & City Life · 88쪽·QR 40/40 확인 · 12-20 이후(주 2권 한도)"}
 ];
 
+/* 4. 포스타입 · 크티 · 검로드 · 미아 AI 랩 앱 (2026-12-11 12:2x 확인값) */
+const MIX = [
+  /* ── 포스타입 @miabooks ── */
+  {ch:"post", title:"내일의 이별이 들려", sub:"포스타입 웹툰 · 30화 완결 예정", url:"https://www.postype.com/@miabooks/post/23827781", id:"post/23827781", price:"회당 500P", psub:"1·2화 무료", store:"포스타입", stage:"making", st:"✍️ 연재중", ss:"3화 공개 · 4~30화 예약", note:"4~30화 매일 20:00 예약(12-11~2027-01-06) → 30화 완결 후 종이책 등록 → 실물 2부 납본"},
+  {ch:"post", title:"황실의 계약서를 고치는 여자", sub:"포스타입 새 웹툰 · 기획·작화", url:"https://www.postype.com/@miabooks", id:"채널 등록 전", price:"—", psub:"", store:"포스타입", stage:"making", st:"✍️ 제작중", ss:"연재 준비", note:"연재 시작 후 단행본 출간 시 실물 2부 납본"},
+  {ch:"post", title:"🎄 크리스마스·연말 엽서 & 카톡 카드 6종", sub:"A6 엽서 6종 + 카톡 카드 1080 PNG 6장", url:"https://www.postype.com/@miabooks/post/23837768", id:"post/23837768", price:"1,500P", psub:"첨부 4개", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-11 2027 재발행", note:"카드 04 앞면 Happy New Year 2027 반영 · 미리보기·대표 이미지 교체 · 발행 09:57 유지"},
+  {ch:"post", title:"📅 2027 새해 먼슬리 플래너 & 다짐 시트", sub:"A4 14쪽 · 12개월 달력·1월 먼슬리·습관 트래커", url:"https://www.postype.com/@miabooks/post/23837807", id:"post/23837807", price:"2,000P", psub:"첨부 1개", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"2027년판 발행", note:"2027 공휴일 24일(대체공휴일 7일) 반영 · 주간 플래너 12/28~1/31"},
+  {ch:"post", title:"❄️ 겨울·크리스마스 다꾸 스티커 30종", sub:"투명 PNG 30장 + A4 컷팅 시트 2장", url:"https://www.postype.com/@miabooks/post/23837837", id:"post/23837837", price:"1,500P", psub:"첨부 9개", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-11 2027 재발행", note:"PNG 24번 '2026 다이어리'→'2027 다이어리' 교체 · 파일 9개 유지 · 발행 10:53 유지"},
+  {ch:"post", title:"🖍️ 겨울·새해 색칠 도안 12종", sub:"A4 PDF 13쪽 · 300dpi 흑백 선화", url:"https://www.postype.com/@miabooks/post/23828668", id:"post/23828668", price:"1,500P", psub:"첨부 2개", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-10 발행", note:"미리보기 워터마크·저작권 문구 반영"},
+  {ch:"post", title:"💬 말풍선 이모티콘 24종", sub:"투명 PNG 24장 + A4 컷팅 시트 2장", url:"https://www.postype.com/@miabooks/post/23828456", id:"post/23828456", price:"1,500P", psub:"첨부 4개", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-10 발행", note:"카톡·문자·굿노트용 짧은 말 24가지"},
+  {ch:"post", title:"Cozy Korea 색칠공부 미니팩 · 5장면", sub:"A4 PDF 6쪽 · 영어·한국어 이야기 + 무료 오디오 QR", url:"https://www.postype.com/@miabooks/post/23828056", id:"post/23828056", price:"1,000P", psub:"첨부 1개", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-10 발행", note:"《Cozy Korea》 40장면 중 인기 5장면"},
+  {ch:"post", title:"《K-드라마처럼 말해요》 디지털 학습 3종 세트", sub:"워크북 70쪽 · 양면 카드 64장 · Anki 128장", url:"https://www.postype.com/@miabooks/post/23837289", id:"post/23837289", price:"9,900P", psub:"낱개는 각 4,900P", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-10 발행", note:"여행 회화 4종 중 세트 상품 · 원어민 음원 64개"},
+  {ch:"post", title:"여행 회화 낱개 3종", sub:"따라 쓰기 워크북 / 양면 플래시카드 / Anki 덱", url:"https://www.postype.com/@miabooks/post/23837317", id:"23837317 · 23837342 · 23837367", price:"각 4,900P", psub:"", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-10 발행", note:"워크북 70쪽 · 카드 64장 · Anki 128장을 하나씩 골라 담기"},
+  {ch:"post", title:"《콩쥐팥쥐》 디지털 굿즈 3종 합본", sub:"워크북 26쪽 · 색칠놀이 5종 · 스티커 58종", url:"https://www.postype.com/@miabooks/post/23837550", id:"post/23837550", price:"7,900P", psub:"첨부 6개", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-11 발행", note:"크티(119087)·검로드(kongjwi-bundle) 합본과 같은 구성"},
+  {ch:"post", title:"《아기 토끼와 놀아요》 굿즈 합본 (미루 2권)", sub:"플래시카드·필사 워크북 + 문방구 팩(스티커 70종)", url:"https://www.postype.com/@miabooks/post/23837403", id:"post/23837403", price:"7,900P", psub:"", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-11 발행", note:"낱개 2종을 한 번에 담은 합본"},
+  {ch:"post", title:"《미루와 빨간 사과》 굿즈 합본 (미루 1권)", sub:"플래시카드·필사 워크북 + 문방구 팩(스티커 69종)", url:"https://www.postype.com/@miabooks/post/23828272", id:"post/23828272", price:"7,900P", psub:"", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-10 발행", note:"굿노트 스티커시트 A4 5장 · 낱개 PNG 69종"},
+  {ch:"post", title:"《한국어 이디엄 64》 ①~④ 3종 세트", sub:"워크북 68쪽 · 카드 64장 · Anki 128장", url:"https://www.postype.com/@miabooks/post/23828134", id:"23828134 · 23828186 · 23828227 · 23828254", price:"각 9,900P", psub:"권별 판매", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-10 발행", note:"①001~064 ②065~128 ③129~192 ④193~256"},
+  {ch:"post", title:"무료 공개 2편", sub:"이디엄 ① 맛보기 1~3번 · 《내 비서 피클》 창업 에세이 1화", url:"https://www.postype.com/@miabooks/post/23828026", id:"23828026 · 23828044", price:"무료", psub:"채널 유입용", store:"포스타입", stage:"done", st:"✅ 공개", ss:"12-10 발행", note:"웹툰 1·2화도 무료(23823631 · 23823696)"},
+
+  /* ── 크티 (CTEE) ── */
+  {ch:"ctee", title:"이디엄 64 ①~④ 디지털 학습 3종 세트", sub:"4종 · 워크북+카드+Anki", url:"https://ctee.kr/item/store/118963", id:"118963 · 118954 · 117476 · 117438", price:"각 9,900원", psub:"", store:"크티", stage:"done", st:"✅ 판매중", ss:"마켓 노출 완료", note:"④권 118963 · ③권 118954 · ②권 117476 · ①권 117438"},
+  {ch:"ctee", title:"이디엄 64 낱개 12종", sub:"권별 워크북·양면 카드·Anki 덱", url:"https://ctee.kr/place/miabooks/store", id:"117439 · 117441 · 117442 외", price:"각 4,900원", psub:"", store:"크티", stage:"review", st:"🔵 일부 보류", ss:"②권 카드 117479 품질 보류", note:"검수 중 5건은 12-09 새 기준으로 보류 — 재신청 시점은 서진 님 결정 대기"},
+  {ch:"ctee", title:"미루 1권 굿즈 3종", sub:"플래시카드 워크북 · 문방구 팩 · 합본", url:"https://ctee.kr/item/store/117610", id:"117220 · 117233 · 117610", price:"4,900 / 5,900 / 7,900원", psub:"", store:"크티", stage:"done", st:"✅ 판매중", ss:"", note:"생성형 AI 표기 적용 여부는 아직 미정"},
+  {ch:"ctee", title:"미루 2권 굿즈 3종", sub:"합본 · 낱개 2종(12쪽·7쪽+스티커)", url:"https://ctee.kr/item/store/117425", id:"117425 · 117435 · 117436", price:"7,900 / 4,900 / 5,900원", psub:"", store:"크티", stage:"done", st:"✅ 판매중", ss:"", note:"스티커 70종 · 색칠놀이 · 주간 플래너"},
+  {ch:"ctee", title:"미루 3권 굿즈 3종", sub:"색칠 도안 · 이모티콘 48종 · 합본", url:"https://ctee.kr/item/store/120123", id:"120116 · 120119 · 120123", price:"4,900 / 5,900 / 7,900원", psub:"", store:"크티", stage:"done", st:"✅ 판매중", ss:"12-05 공개 등록", note:"'일부를 AI로 만들었어요' 표기 · 5MB 미만"},
+  {ch:"ctee", title:"콩쥐팥쥐 굿즈 3종", sub:"워크북 26쪽 · 색칠놀이 5종+스티커 58종 · 합본", url:"https://ctee.kr/item/store/119087", id:"119080 · 119084 · 119087", price:"4,900 / 5,900 / 7,900원", psub:"", store:"크티", stage:"done", st:"✅ 판매중", ss:"", note:"12-02~03 등록"},
+  {ch:"ctee", title:"여행 회화 굿즈 4종", sub:"세트 + 워크북·플래시카드·Anki 낱개", url:"https://ctee.kr/item/store/121167", id:"121167 ~ 121170", price:"세트 9,900 · 낱개 4,900원", psub:"", store:"크티", stage:"done", st:"✅ 판매중", ss:"12-08 발행", note:"Anki 15.9MB · 사용안내 PDF 첨부"},
+  {ch:"ctee", title:"음원 유통 순서 가이드 평생 이용권", sub:"DistroKid 26단계·Ditto 10단계 실제 화면", url:"https://ctee.kr/item/store/122159", id:"item/122159", price:"9,900원", psub:"정가 12,900원 · 23% 할인", store:"크티", stage:"done", st:"✅ 판매중", ss:"앱 이용권", note:"무료 미리보기 + 평생 이용권 · v1.2.0 · 검은망고 카드 등록 문의분"},
+  {ch:"ctee", title:"미아 뮤직 · 영상 편집기 · 합본 이용권", sub:"평생 이용권 3종", url:"https://ctee.kr/item/store/118568", id:"118559 · 118567 · 118568", price:"14,900 / 19,900 / 29,900원", psub:"", store:"크티", stage:"done", st:"✅ 판매중", ss:"앱 이용권", note:"합본은 두 앱 코드 1개씩 발급"},
+  {ch:"ctee", title:"채널닥터 · 번역 앱 이용권", sub:"채널닥터 1·3개월 / 번역 라이트·프로 1·3개월", url:"https://ctee.kr/item/store/118349", id:"118349 · 118395", price:"7,900원~ · 4,900원~", psub:"", store:"크티", stage:"done", st:"✅ 판매중", ss:"앱 이용권", note:"주문번호 메일 오면 코드 즉시 발급(yessso6970@gmail.com)"},
+  {ch:"ctee", title:"독자 전용 이용권 4종 (책 QR)", sub:"미아 뮤직 · 영상 편집기 · 채널닥터 · 번역 프로", url:"https://ctee.kr/item/store/118543", id:"118543 · 118545 · 118547 · 118550", price:"9,900 / 14,900 / 4,900~ / 6,900~", psub:"", store:"크티", stage:"plan", st:"🔒 상점 미노출", ss:"시크릿 링크", note:"《AI 음악으로 달러 벌기》·《플리》 부록 QR로만 열림"},
+
+  /* ── 검로드 (Gumroad) ── */
+  {ch:"gum", title:"미루 1·2권 굿즈 6종", sub:"낱개·합본 (달러 결제)", url:"https://yesso.gumroad.com/l/miru-vol1-bundle", id:"miru-vol1-* · miru-vol2-*", price:"$3.90 ~ $6.90", psub:"", store:"검로드", stage:"done", st:"✅ 판매중", ss:"", note:"직접 링크 수수료 10%+$0.50 · 정산 매주 수요일"},
+  {ch:"gum", title:"미루 3권 굿즈 3종", sub:"합본 · 이모티콘 48종 · 색칠 5장면", url:"https://yesso.gumroad.com/", id:"pswder · jqgnwv · rfipp", price:"$3.90 ~ $6.90", psub:"", store:"검로드", stage:"done", st:"✅ 판매중", ss:"12-05 등록", note:"영문 제목·설명으로 게시"},
+  {ch:"gum", title:"이디엄 ①~④ 16종", sub:"권별 워크북·플래시카드·Anki·합본", url:"https://yesso.gumroad.com/", id:"idiom-vol1~4-*", price:"각 $3.90", psub:"합본 $7.90", store:"검로드", stage:"done", st:"✅ 판매중", ss:"Anki 덱 12-07 교체", note:"256개 표현 · 스틸컷 256장 렌더 검증 완료"},
+  {ch:"gum", title:"콩쥐팥쥐 굿즈 3종", sub:"워크북 · 색칠+스티커 · 합본", url:"https://yesso.gumroad.com/l/kongjwi-bundle", id:"kongjwi-workbook · kongjwi-coloring-stickers · kongjwi-bundle", price:"$3.90 ~ $6.90", psub:"", store:"검로드", stage:"done", st:"✅ 판매중", ss:"", note:"합본 $6.90"},
+  {ch:"gum", title:"여행 회화 4종", sub:"세트 + 워크북·플래시카드·Anki", url:"https://yesso.gumroad.com/l/travel64-bundle", id:"travel64-bundle · workbook · flashcards · anki", price:"낱개 $3.90", psub:"세트 $7.90", store:"검로드", stage:"done", st:"✅ 판매중", ss:"risk review", note:"Discover만 꺼진 상태 · 직접 링크 판매는 정상"},
+
+  /* ── 미아 AI 랩 앱 ── */
+  {ch:"app", title:"음원 유통 순서 가이드", sub:"mia-distribution-guide · v1.2.0", url:"https://mia-distribution-guide.vercel.app/", id:"mia-distribution-guide.vercel.app", price:"9,900원", psub:"무료 미리보기 있음", store:"미아 AI 랩", stage:"live", st:"🟢 운영중", ss:"12-11 공식 정책 전수 반영", note:"크티 122159 · YouTube OAC 기준·12-04 AI 정산 발표 반영"},
+  {ch:"app", title:"미아 뮤직 AI", sub:"mia-music · 가사·스타일 생성", url:"https://mia-music.vercel.app/", id:"mia-music.vercel.app", price:"14,900원", psub:"독자 9,900원 · 평생", store:"미아 AI 랩", stage:"live", st:"🟢 운영중", ss:"무료 가사 10회/일", note:"크티 118559 · 독자 전용 118543"},
+  {ch:"app", title:"영상 편집기", sub:"mia-ai-lab-music-video-generator · v58", url:"https://mia-ai-lab-music-video-generator.vercel.app/", id:"mia-ai-lab-music-video-generator.vercel.app", price:"19,900원", psub:"독자 14,900원 · 평생", store:"미아 AI 랩", stage:"live", st:"🟢 운영중", ss:"이중 자막·롱폼", note:"크티 118567 · 독자 전용 118545 · 렌더는 브라우저에서(원가 0)"},
+  {ch:"app", title:"미아 뮤직 + 영상 편집기 합본", sub:"두 앱 평생 이용권 묶음", url:"https://ctee.kr/item/store/118568", id:"item/118568", price:"29,900원", psub:"", store:"미아 AI 랩", stage:"done", st:"✅ 판매중", ss:"앱 이용권", note:"코드 2개 동시 발급 · 식스샵 miaailab.kr 연결"},
+  {ch:"app", title:"채널닥터", sub:"mia-channel-doctor · 유튜브 채널 진단", url:"https://mia-channel-doctor.vercel.app/", id:"mia-channel-doctor.vercel.app", price:"7,900원~", psub:"1개월 7,900 · 3개월 19,900", store:"미아 AI 랩", stage:"live", st:"🟢 운영중", ss:"유튜브 API 실데이터", note:"크티 118349 · API 원가 0원"},
+  {ch:"app", title:"미아 번역 워크스페이스", sub:"mia-translation-workspace1 · 유튜브 제목·설명 번역", url:"https://mia-translation-workspace1.vercel.app/", id:"mia-translation-workspace1.vercel.app", price:"4,900원~", psub:"라이트 4,900 · 프로 9,900~", store:"미아 AI 랩", stage:"live", st:"🟢 운영중", ss:"50개 언어", note:"크티 118395 · 독자 프로 118550"},
+  {ch:"app", title:"WAV 매니저", sub:"mia-wav-manager · Suno WAV 내보내기 자동화", url:"https://mia-wav-manager.vercel.app/", id:"mia-wav-manager.vercel.app", price:"39,000원", psub:"독자 29,000원", store:"미아 AI 랩", stage:"wait", st:"🟣 출시 준비", ss:"Windows 10/11 + Chrome 전용", note:"테스터 첫 실행 확인 → 크티 등록 · 비상업 Vercel 대신 Netlify로 주소 이전 필요"},
+  {ch:"app", title:"무료 도구 5종", sub:"마스터 랩 · 제목 메이커 · 썸네일 스튜디오 · 프롬프트 연구소 · 크리에이터 연구소", url:"https://mia-master-lab.vercel.app/", id:"mia-master-lab · mia-title-lab · mia-thumbnail-studio · mia-prompt-lab · miacreatornew", price:"무료", psub:"", store:"미아 AI 랩", stage:"live", st:"🟢 운영중", ss:"11개 주소 응답 확인", note:"프롬프트 연구소는 판매하지 않고 무료 유지(12-02 요금 카드 삭제)"},
+  {ch:"app", title:"검은망고 앱 8종", sub:"BlackMango 카드 무료 기본 등록", url:"https://mia-distribution-guide.vercel.app/", id:"8번째 추가 등록 문의", price:"무료", psub:"", store:"미아 AI 랩", stage:"wait", st:"🟣 회신 대기", ss:"7종 등록 완료", note:"음원 유통 가이드(8번째) 추가 등록 메일 초안 완료 · 회신 오면 카드 공개 일정 확인"}
+];
+
 const CFG = {
   paper: {
     rows: PAPER, match: (r,f)=> f==="all" || (f==="plan" ? (r.stage==="plan"||r.stage==="concept"||r.stage==="wait"||r.stage==="review") : r.stage===f),
@@ -439,9 +530,15 @@ const CFG = {
     rows: KDP, match: (r,f)=> f==="all" || (f==="incubating" ? (r.stage==="making"||r.stage==="concept") : r.stage===f),
     filters: [["all","전체"],["live","Live"],["review","심사중"],["wait","업로드 대기"],["incubating","제작·기획중"]],
     fields: r=>[r.title,r.fmt,r.id,r.price,r.st,r.note].join(" ")
+  },
+  postype: {
+    rows: MIX, unit:"개", empty:"조건에 맞는 상품이 없습니다.",
+    match: (r,f)=> f==="all" || r.ch===f,
+    filters: [["all","전체"],["post","포스타입"],["ctee","크티"],["gum","검로드"],["app","미아 AI 랩 앱"]],
+    fields: r=>[r.title,r.sub,r.id,r.price,r.psub,r.store,r.st,r.ss,r.note].join(" ")
   }
 };
-const state = { paper:{f:"all",q:""}, ebook:{f:"all",q:""}, kdp:{f:"all",q:""} };
+const state = { paper:{f:"all",q:""}, ebook:{f:"all",q:""}, kdp:{f:"all",q:""}, postype:{f:"all",q:""} };
 
 const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -454,6 +551,19 @@ function rowHTML(tab,r,n){
       <div class="c-isbn" role="cell" data-label="ASIN / ISBN">${esc(r.id)}</div>
       <div class="c-price" role="cell" data-label="정가">${esc(r.price)}${r.psub?`<span class="s">${esc(r.psub)}</span>`:""}</div>
       <div class="c-status" role="cell" data-label="상태"><span class="badge b-${r.stage}">${esc(r.st)}</span></div>
+      <div class="c-note" role="cell" data-label="비고">${esc(r.note)}</div>
+    </div>`;
+  }
+  if(tab==="postype"){
+    const link = r.url
+      ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.id)}</a>`
+      : esc(r.id);
+    return `<div class="row" role="row">
+      <div class="c-title" role="cell" data-label="상품"><b>${no}${esc(r.title)}</b><span class="s">${esc(r.sub)}</span></div>
+      <div class="c-isbn" role="cell" data-label="링크 · 번호">${link}</div>
+      <div class="c-price" role="cell" data-label="가격">${esc(r.price)}${r.psub?`<span class="s">${esc(r.psub)}</span>`:""}</div>
+      <div class="c-store" role="cell" data-label="판매처"><b>${esc(r.store)}</b></div>
+      <div class="c-status" role="cell" data-label="상태"><span class="badge b-${r.stage}">${esc(r.st)}</span>${r.ss?`<span class="s">${esc(r.ss)}</span>`:""}</div>
       <div class="c-note" role="cell" data-label="비고">${esc(r.note)}</div>
     </div>`;
   }
@@ -473,10 +583,11 @@ function render(tab){
   const rows = cfg.rows.map((r,i)=>({r, n:i+1})).filter(o => cfg.match(o.r,st.f) && (!q || cfg.fields(o.r).toLowerCase().includes(q)));
   const box = document.getElementById("rows-"+tab);
   box.innerHTML = rows.length ? rows.map(o=>rowHTML(tab,o.r,o.n)).join("")
-    : `<div class="empty">조건에 맞는 책이 없습니다.</div>`;
+    : `<div class="empty">${cfg.empty || "조건에 맞는 책이 없습니다."}</div>`;
   const total = cfg.rows.length;
+  const unit = cfg.unit || "권";
   document.getElementById("count-"+tab).innerHTML =
-    `<b>${rows.length}</b>권 표시 / 전체 ${total}권` + (st.f!=="all"||q? " · 필터 적용 중":"");
+    `<b>${rows.length}</b>${unit} 표시 / 전체 ${total}${unit}` + (st.f!=="all"||q? " · 필터 적용 중":"");
   [...document.querySelectorAll(`#chips-${tab} .chip`)].forEach(c=>{
     const f=c.dataset.f;
     const n = f==="all" ? total : cfg.rows.filter(r=>cfg.match(r,f)).length;
@@ -508,10 +619,12 @@ function summary(){
   document.getElementById("sum-ebook-d").innerHTML = `완료 <b>${c(e,"done")}</b> · 미납본 <b>${c(e,"need")}</b> · 미출간 <b>${c(e,"plan")+c(e,"concept")}</b>`;
   document.getElementById("sum-kdp").innerHTML = k.length + "<span>상품</span>";
   document.getElementById("sum-kdp-d").innerHTML = `Live <b>${c(k,"live")}</b> · 심사 <b>${c(k,"review")}</b> · 대기 <b>${c(k,"wait")}</b> · 제작·기획 <b>${c(k,"making")+c(k,"concept")}</b>`;
+  document.getElementById("sum-mix").innerHTML = MIX.length + "<span>항목</span>";
+  document.getElementById("sum-mix-d").innerHTML = `포스타입 <b>22</b>편 · 크티 <b>42</b> · 검로드 <b>32</b> · 앱 <b>9</b>`;
 }
 
 function showTab(tab){
-  ["paper","ebook","kdp"].forEach(t=>{
+  ["paper","ebook","kdp","postype"].forEach(t=>{
     const on = t===tab;
     document.getElementById("tab-"+t).setAttribute("aria-selected", on?"true":"false");
     document.getElementById("panel-"+t).classList.toggle("on", on);
@@ -523,7 +636,7 @@ function showTab(tab){
 document.querySelectorAll(".tab").forEach(b=>{
   b.addEventListener("click", ()=>showTab(b.dataset.tab));
 });
-["paper","ebook","kdp"].forEach(tab=>{
+["paper","ebook","kdp","postype"].forEach(tab=>{
   buildChips(tab);
   const input = document.getElementById("q-"+tab);
   input.addEventListener("input", ()=>{ state[tab].q = input.value; render(tab); });
