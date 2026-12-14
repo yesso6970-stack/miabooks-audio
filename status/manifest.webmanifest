@@ -1,0 +1,21 @@
+{
+  "name": "미아북스 출간·납본 관리",
+  "short_name": "미아북스 관리",
+  "description": "종이책(부크크)·전자책(유페이퍼) 납본 현황과 아마존 KDP 출간 상태를 한눈에 관리합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/miabooks-audio/status/",
+  "scope": "/miabooks-audio/status/",
+  "id": "/miabooks-audio/status/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#1E2C3A",
+  "background_color": "#FBF7F0",
+  "categories": ["productivity", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

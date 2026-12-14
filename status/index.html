@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>미아북스 납본·출간 관리</title>
+<meta name="theme-color" content="#1E2C3A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="도서출판 미아북스">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="미아북스 납본·출간 관리 | 종이책·전자책·KDP">
+<meta property="og:description" content="미아북스가 펴낸 종이책·전자책·아마존 KDP와 포스타입·굿즈 앱까지 한눈에 보는 출간 관리 보드. 교보문고·예스24·알라딘 판매 현황과 납본 진행을 함께 확인합니다.">
+<meta property="og:url" content="https://yesso6970-stack.github.io/miabooks-audio/status/">
+<meta property="og:image" content="https://yesso6970-stack.github.io/miabooks-audio/status/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="미아북스 납본·출간 관리 — 종이책·전자책·아마존 KDP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="미아북스 납본·출간 관리 | 종이책·전자책·KDP">
+<meta name="twitter:description" content="종이책·전자책·아마존 KDP·굿즈까지, 미아북스 출간 현황 보드.">
+<meta name="twitter:image" content="https://yesso6970-stack.github.io/miabooks-audio/status/og-image.png">
+<meta name="description" content="미아북스 출간 도서의 납본·판매 현황 관리 페이지(내부용·검색 비노출).">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="미아북스 관리">
+<meta name="application-name" content="미아북스 관리">
+<style>
+:root{
+  --navy:#1E2C3A; --crimson:#AC3B2C; --gold:#A9854E; --cream:#FBF7F0;
+  --line:#E4D8C4; --ink:#23262B; --muted:#6E6A63; --white:#fff;
+  --shadow:0 1px 2px rgba(30,44,58,.05), 0 6px 18px rgba(30,44,58,.05);
+}
+*{box-sizing:border-box}
+html,body{max-width:100%; overflow-x:hidden}
+body{
+  margin:0; background:var(--cream); color:var(--ink); line-height:1.55;
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+header{background:var(--navy); color:#F6EFE2; padding:18px 20px}
+header .inner{max-width:1180px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap}
+.brand{font-size:11px; font-weight:800; letter-spacing:.22em; color:#C9A96F}
+.brand small{display:block; font-size:10px; letter-spacing:.16em; color:#A9B2BC; margin-top:3px; font-weight:600}
+header h1{margin:0; font-size:17px; font-weight:800; letter-spacing:-.01em; color:#fff}
+header .stamp{font-size:10.5px; color:#A9B2BC; letter-spacing:.04em; text-align:right}
+
+main{max-width:1180px; margin:0 auto; padding:22px 18px 12px}
+
+/* 요약 카드 */
+.summary{display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:20px}
+.scard{background:var(--white); border:1px solid var(--line); border-radius:16px; padding:14px 16px; box-shadow:var(--shadow)}
+.scard .k{font-size:11.5px; font-weight:800; letter-spacing:.06em; color:var(--gold)}
+.scard .v{font-size:24px; font-weight:800; letter-spacing:-.02em; color:var(--navy); margin-top:2px; line-height:1.2}
+.scard .v span{font-size:12px; font-weight:700; color:var(--muted); margin-left:2px}
+.scard .d{font-size:11.5px; color:var(--muted); margin-top:6px; line-height:1.5; word-break:keep-all}
+.scard .d b{color:var(--navy); font-weight:800}
+.scard.warn .v{color:var(--crimson)}
+
+/* 설치 안내 */
+.install{display:flex; align-items:center; gap:12px; background:#FFF8E9; border:1px dashed #DFC79A; border-radius:14px; padding:11px 14px; margin:0 0 16px}
+.install[hidden]{display:none}
+.install .ic{font-size:20px; line-height:1}
+.install .tx{flex:1 1 auto; min-width:0}
+.install .tx b{display:block; font-size:13px; color:var(--navy)}
+.install .tx span{display:block; font-size:11.5px; color:var(--muted); margin-top:1px}
+.install button{
+  appearance:none; font:inherit; font-size:12.5px; font-weight:800; cursor:pointer;
+  background:var(--navy); color:#fff; border:0; border-radius:10px; padding:9px 13px; min-height:40px; white-space:nowrap;
+}
+.install button:hover{background:#2C4054}
+.install .hide{background:transparent; color:var(--muted); font-size:15px; font-weight:700; padding:6px 8px; min-height:auto}
+.install-tip{font-size:11.5px; color:#5B5142; background:#FFFDF7; border:1px solid #EFE2C8; border-radius:10px; padding:9px 12px; margin:-10px 0 16px; line-height:1.75}
+.install-tip[hidden]{display:none}
+.install-tip b{color:var(--navy)}
+
+/* 탭 */
+nav.tabs{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; background:#F1EADD; border:1px solid var(--line); border-radius:16px; padding:6px; margin-bottom:16px}
+.tab{
+  appearance:none; border:0; background:transparent; color:var(--navy); cursor:pointer;
+  font:inherit; font-size:14px; font-weight:800; letter-spacing:-.01em;
+  padding:11px 6px; border-radius:11px; white-space:nowrap; transition:background .15s,color .15s,box-shadow .15s;
+  min-height:44px;
+}
+.tab .num{display:inline-block; color:var(--gold); margin-right:4px}
+.tab[aria-selected="true"]{background:var(--navy); color:#fff; box-shadow:0 2px 8px rgba(30,44,58,.18)}
+.tab[aria-selected="true"] .num{color:#E9C88B}
+.tab:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+
+/* 패널 */
+.panel{display:none}
+.panel.on{display:block}
+.phead{margin:0 0 12px}
+.phead h2{margin:0 0 5px; font-size:19px; letter-spacing:-.02em; color:var(--navy)}
+.phead .desc{margin:0; font-size:12.5px; color:var(--muted); line-height:1.65}
+.phead .links{margin-top:7px; font-size:12px; color:var(--muted)}
+.phead .links a{color:var(--crimson); font-weight:700; text-decoration:none; border-bottom:1px solid #E7C9C2}
+.phead .links a:hover{border-bottom-color:var(--crimson)}
+
+.notice{background:#FFF8E9; border:1px solid #EDD9AE; border-left:4px solid var(--gold); border-radius:12px; padding:12px 14px; margin:0 0 14px; font-size:12.5px; line-height:1.7; color:#5B5142}
+.notice b{color:var(--navy)}
+
+/* 도구줄 */
+.toolbar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px}
+.search{position:relative; flex:1 1 240px; min-width:0}
+.search input{
+  width:100%; font:inherit; font-size:13.5px; padding:10px 34px 10px 13px; min-height:42px;
+  border:1px solid var(--line); border-radius:11px; background:#fff; color:var(--ink);
+}
+.search input:focus{outline:2px solid #D9C7A6; outline-offset:0; border-color:var(--gold)}
+.search input::-webkit-search-cancel-button,
+.search input::-webkit-search-decoration{-webkit-appearance:none; appearance:none; display:none}
+.search .x{position:absolute; right:6px; top:50%; transform:translateY(-50%); border:0; background:transparent; cursor:pointer; color:#8A857B; font-size:19px; font-weight:400; padding:6px 8px; border-radius:8px; line-height:1; font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{
+  appearance:none; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer;
+  border:1px solid var(--line); background:#fff; color:#4A4D53; border-radius:999px; padding:8px 12px; min-height:38px;
+}
+.chip .n{font-weight:800; color:var(--gold); margin-left:3px}
+.chip.on{background:var(--navy); border-color:var(--navy); color:#fff}
+.chip.on .n{color:#E9C88B}
+.chip:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+
+/* 목록 */
+.list{background:var(--white); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow)}
+.lhead,.row{display:grid; align-items:start; gap:10px 14px; padding:11px 14px}
+.lhead{
+  font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--gold);
+  background:#F7F1E6; border-bottom:1px solid var(--line); text-transform:uppercase;
+}
+.row{border-bottom:1px solid #F0E9DC}
+.row:last-child{border-bottom:0}
+.row:nth-child(even){background:#FDFBF7}
+.grid-paper .lhead,.grid-paper .row{grid-template-columns:minmax(0,2.0fr) minmax(0,1.0fr) 104px minmax(0,.85fr) minmax(0,1.05fr) minmax(0,1.45fr)}
+.grid-ebook .lhead,.grid-ebook .row{grid-template-columns:minmax(0,2.0fr) minmax(0,1.0fr) 104px minmax(0,.85fr) minmax(0,1.05fr) minmax(0,1.45fr)}
+.grid-kdp .lhead,.grid-kdp .row{grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr) minmax(0,1.1fr) 68px minmax(0,.8fr) minmax(0,1.5fr)}
+.grid-postype .lhead,.grid-postype .row{grid-template-columns:minmax(0,1.95fr) minmax(0,1.1fr) minmax(0,.95fr) 84px 96px minmax(0,1.45fr)}
+.grid-postype .c-price{white-space:normal}
+.grid-postype .c-isbn a{color:var(--crimson); font-weight:700; text-decoration:none; border-bottom:1px solid #E7C9C2; word-break:break-all}
+.grid-postype .c-isbn a:hover{border-bottom-color:var(--crimson)}
+.grid-postype .c-isbn .u{display:block; font-size:10.5px; color:var(--muted); margin-top:2px}
+
+.c-title b{display:block; font-size:14px; font-weight:800; letter-spacing:-.01em; color:var(--navy); word-break:keep-all}
+.c-title .no{display:inline-block; min-width:1.55em; margin-right:.3em; color:#8B6B35; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:0}
+.c-title .s{display:block; font-size:11.5px; color:var(--muted); margin-top:2px}
+.c-isbn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12px; color:#4A4D53; word-break:break-all; padding-top:2px}
+.c-price{font-size:13px; font-weight:700; color:var(--navy); text-align:left; white-space:nowrap; padding-top:1px; font-variant-numeric:tabular-nums}
+.c-price .s{display:block; font-size:10.5px; font-weight:700; color:var(--muted); margin-top:2px; letter-spacing:-.01em; white-space:normal; line-height:1.3}
+.c-store b{display:block; font-size:12.5px; font-weight:700; color:#3C4048}
+.c-store .s{display:block; font-size:11px; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; word-break:break-all; margin-top:1px}
+.c-status .s{display:block; font-size:11px; color:var(--muted); margin-top:4px}
+.c-note{font-size:12px; color:#55504A; line-height:1.6; word-break:keep-all}
+.badge{display:inline-block; font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; white-space:nowrap; letter-spacing:-.01em}
+.b-done{background:#E6F3EA; color:#17603C}
+.b-second{background:#FDF1DA; color:#8A5A00}
+.b-need{background:#FBE7E4; color:#A33224}
+.b-plan{background:#EDEFF2; color:#586170}
+.b-review{background:#E5EEF9; color:#1B5A96}
+.b-live{background:#E6F3EA; color:#17603C}
+.b-wait{background:#F1E7F7; color:#6B3C8A}
+.b-making{background:#FDECD9; color:#8A4B00}
+.b-concept{background:#EFEFEA; color:#5E5B52}
+.b-pub{background:#DFF1F0; color:#0F5E5A}
+
+.empty{padding:34px 16px; text-align:center; font-size:13px; color:var(--muted)}
+.count{font-size:12px; color:var(--muted); margin:10px 2px 0}
+.count b{color:var(--navy)}
+
+footer{max-width:1180px; margin:0 auto; padding:18px 18px 34px; font-size:11.5px; color:#9C9488; line-height:1.8}
+footer .upd{color:#6E6A63; font-weight:700}
+
+/* 외부 서점(교보·예스24·알라딘) 공개 배지 */
+.sls{display:flex; flex-wrap:wrap; gap:4px; align-items:center; margin-top:5px}
+.sls .lb{font-size:10px; font-weight:800; letter-spacing:.06em; color:var(--gold); margin-right:1px}
+.slk{display:inline-flex; align-items:center; justify-content:center; min-width:44px; font-size:10.5px; font-weight:800; line-height:1.5; padding:2px 6px; border-radius:6px; border:1px solid transparent; white-space:nowrap; text-decoration:none; letter-spacing:-.01em}
+a.slk{cursor:pointer}
+a.slk:hover{filter:brightness(.96); text-decoration:underline}
+.slk.k{background:#EAF1FB; color:#1B4E8C; border-color:#C3D6EF}
+.slk.y{background:#FDECEC; color:#A61B22; border-color:#F2C3C5}
+.slk.a{background:#EDF1FC; color:#26479B; border-color:#C6D2F1}
+.slk.off{background:#F2F0EB; color:#9A948A; border-color:#E5E0D6; font-weight:700}
+.slk.pend{background:#F1E7F7; color:#6B3C8A; border-color:#DDC9EC}
+.legend{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:-4px 0 12px; font-size:11.5px; color:var(--muted)}
+.legend .slk{font-size:10.5px}
+
+@media (max-width:960px){
+  .summary{grid-template-columns:repeat(2,1fr)}
+  .grid-paper .lhead,.grid-paper .row,
+  .grid-ebook .lhead,.grid-ebook .row,
+  .grid-kdp .lhead,.grid-kdp .row{grid-template-columns:minmax(0,1.8fr) minmax(0,1.0fr) 104px minmax(0,.9fr) minmax(0,1.05fr) minmax(0,1.35fr)}
+  .grid-postype .lhead,.grid-postype .row{grid-template-columns:minmax(0,1.75fr) minmax(0,1.05fr) minmax(0,.95fr) 76px 88px minmax(0,1.3fr)}
+  .lhead,.row{padding:10px 12px; gap:8px}
+}
+@media (max-width:760px){
+  main{padding:16px 12px 8px}
+  header{padding:14px 14px}
+  header h1{font-size:15px}
+  header .stamp{display:none}
+  .scard{padding:12px 13px}
+  .summary .scard:last-child{grid-column:1 / -1}
+  .scard .v{font-size:21px}
+  .scard .d{font-size:11px; line-height:1.45}
+  .install{position:relative; flex-wrap:wrap; gap:8px 10px; padding:12px 38px 12px 13px}
+  .install .tx b{font-size:12.5px; word-break:keep-all}
+  .install .tx span{font-size:11px; word-break:keep-all}
+  .install #install-btn{flex:1 1 100%; width:100%; margin-top:2px}
+  .install .hide{position:absolute; top:5px; right:5px; padding:6px 8px}
+  nav.tabs{grid-template-columns:repeat(2,1fr); gap:4px; padding:5px; border-radius:14px}
+  .tab{font-size:12.5px; padding:10px 3px}
+  .tab .num{display:block; margin:0 0 1px}
+  .phead h2{font-size:17px}
+  .lhead{display:none}
+  .list{background:transparent; border:0; box-shadow:none; border-radius:0}
+  .row{
+    display:block; background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:13px 14px; margin-bottom:9px; box-shadow:var(--shadow);
+  }
+  .row:nth-child(even){background:#fff}
+  .row > div{padding:0; margin:0 0 7px; text-align:left; display:flex; gap:8px; align-items:baseline; flex-wrap:wrap}
+  .row > div:last-child{margin-bottom:0}
+  .row > div::before{
+    content:attr(data-label); flex:0 0 auto; width:74px; font-size:10.5px; font-weight:800;
+    letter-spacing:.05em; color:var(--gold);
+  }
+  .c-title{display:block !important}
+  .c-title::before{display:none}
+  .c-title b{font-size:15px}
+  .c-title .no{min-width:1.6em}
+  .c-price{font-weight:700}
+  .c-note{font-size:12.5px}
+  .c-note::before{align-self:flex-start}
+  footer{padding:14px 14px 28px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <div class="brand">MIA BOOKS<small>도서출판 미아북스</small></div>
+    <h1>납본 · 출간 관리</h1>
+    <div class="stamp">내부 관리용 · 검색 비노출<br>종이책 ｜ 전자책 ｜ 아마존 KDP ｜ 포스타입·굿즈·앱</div>
+  </div>
+</header>
+
+<main>
+  <section class="summary" aria-label="전체 요약">
+    <div class="scard">
+      <div class="k">전체 도서</div>
+      <div class="v" id="sum-total">–<span>종</span></div>
+      <div class="d" id="sum-total-d">국내 · 아마존</div>
+    </div>
+    <div class="scard">
+      <div class="k">종이책 납본</div>
+      <div class="v" id="sum-paper">–</div>
+      <div class="d" id="sum-paper-d">–</div>
+    </div>
+    <div class="scard warn">
+      <div class="k">전자책 납본</div>
+      <div class="v" id="sum-ebook">–</div>
+      <div class="d" id="sum-ebook-d">–</div>
+    </div>
+    <div class="scard">
+      <div class="k">아마존 KDP</div>
+      <div class="v" id="sum-kdp">–<span>상품</span></div>
+      <div class="d" id="sum-kdp-d">–</div>
+    </div>
+    <div class="scard">
+      <div class="k">포스타입·굿즈·앱</div>
+      <div class="v" id="sum-mix">–<span>항목</span></div>
+      <div class="d" id="sum-mix-d">–</div>
+    </div>
+  </section>
+
+  <section class="install" id="install" hidden>
+    <div class="ic">📲</div>
+    <div class="tx">
+      <b>앱처럼 설치해서 쓰기</b>
+      <span>홈 화면·바탕화면에 두면 주소창 없이 바로 열립니다.</span>
+    </div>
+    <button type="button" id="install-btn">설치 방법 보기</button>
+    <button type="button" class="hide" id="install-hide" aria-label="설치 안내 숨기기">✕</button>
+  </section>
+  <div class="install-tip" id="install-tip" hidden>
+    <b>안드로이드 Chrome</b> — 오른쪽 위 ⋮ → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b><br>
+    <b>PC Chrome / Edge</b> — 주소창 오른쪽 <b>설치 아이콘</b>(모니터에 ↓) → <b>설치</b><br>
+    <b>아이폰</b> — 공유 버튼 → <b>홈 화면에 추가</b>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="관리 구분">
+    <button class="tab" role="tab" id="tab-paper" data-tab="paper" aria-controls="panel-paper" aria-selected="true"><span class="num">1.</span>📕 종이책</button>
+    <button class="tab" role="tab" id="tab-ebook" data-tab="ebook" aria-controls="panel-ebook" aria-selected="false"><span class="num">2.</span>📱 전자책</button>
+    <button class="tab" role="tab" id="tab-kdp" data-tab="kdp" aria-controls="panel-kdp" aria-selected="false"><span class="num">3.</span>🌍 아마존 KDP</button>
+    <button class="tab" role="tab" id="tab-postype" data-tab="postype" aria-controls="panel-postype" aria-selected="false"><span class="num">4.</span>✨ 포스타입·굿즈·앱</button>
+  </nav>
+
+  <!-- 1. 종이책 -->
+  <section class="panel on" id="panel-paper" role="tabpanel" aria-labelledby="tab-paper">
+    <div class="phead">
+      <h2>1. 📕 종이책 (부크크 · 도서관 납본)</h2>
+      <p class="desc">부크크 POD 종이책은 국립중앙도서관 납본 대상입니다. 온라인 <b>납본신청</b> 후 책 2부를 <b>대한출판문화협회</b>로 등기 발송합니다(발행일로부터 30일 이내).</p>
+      <p class="links">바로가기 · <a href="https://bookk.co.kr" target="_blank" rel="noopener">부크크 서재</a> · <a href="https://seoji.nl.go.kr" target="_blank" rel="noopener">국립중앙도서관 ISBN·납본</a></p>
+    </div>
+    <div class="notice">표시된 정가는 <b>부크크에 등록된 종이책 판매가</b>입니다. 정가 아래 작은 글씨는 같은 책의 <b>전자책 정가</b>입니다. (2026-12-10 05:40 부크크 작가서재·오픈서재 화면 확인값 · 《나비와 보리》 1·2권 18,000원은 2026-12-11 11:41 심사요청 제출 화면 확인값) 《나비와 보리》 1·2권은 12-11 부크크 <b>심사요청</b> 상태이고, 3권은 아직 등록 전이라 <b>ISBN 신청 정가(18,000원)</b>를 표시했습니다. 12-13 새로 추가한 《아마존 KDP, 내 책으로 달러 벌기》·저학년 동화 3편(《웅웅, 주머니 속 작은 북》은 달리 공모전 출품 확정)은 <b>원고·PDF 완성 단계</b>라 정가를 <b>미정</b>으로 두었습니다.<br><br><b>3대 서점 공개 현황(2026-12-11 12:40 실제 검색 확인)</b> — 종이책 15종 중 <b>예스24 14종</b> 판매중, <b>알라딘 5종</b> 판매중, <b>교보문고는 종이책(POD) 0종</b>(전자책만 취급). 《무자본…》은 부크크에서만 판매중이고 3대 서점 유통 반영 전입니다.<br><br><b>12-13 추가</b> — <b>시니어 힐링 컬러링북 3종</b>(《마음이 쉬어가는 사계절 꽃과 시》·《복과 길운이 깃드는 우리 민화》·《뇌가 젊어지는 정겨운 옛 추억》)은 <b>제작·기획</b> 단계입니다. A4 · 컬러 64쪽 · 정가 <b>16,800원</b>, ISBN은 5차 발행자번호 신청 예정입니다.</div>
+    <div class="legend" aria-label="서점 배지 안내"><span class="lb" style="font-weight:800;color:#A9854E">서점 배지</span><span class="slk k">교보</span><span class="slk y">예스24</span><span class="slk a">알라딘</span> = 판매중(누르면 그 서점 페이지) · <span class="slk off">교보</span> = 미등록 · <span class="slk pend">유통 대기</span> = 심사·반영 전</div>
+    <div class="toolbar">
+      <div class="search">
+        <label class="sr-only" for="q-paper" style="position:absolute;left:-9999px">종이책 검색</label>
+        <input id="q-paper" type="search" placeholder="제목 · ISBN · 부크크 번호로 검색" autocomplete="off">
+        <button class="x" type="button" data-clear="q-paper" aria-label="검색어 지우기">×</button>
+      </div>
+      <div class="chips" id="chips-paper" role="group" aria-label="종이책 필터"></div>
+    </div>
+    <div class="list grid-paper" id="list-paper" role="table" aria-label="종이책 납본 현황">
+      <div class="lhead" role="row">
+        <div role="columnheader">도서</div><div role="columnheader">종이 ISBN</div><div role="columnheader">종이책 정가</div>
+        <div role="columnheader">부크크</div><div role="columnheader">납본 상태</div><div role="columnheader">다음 할 일</div>
+      </div>
+      <div id="rows-paper"></div>
+    </div>
+    <p class="count" id="count-paper"></p>
+  </section>
+
+  <!-- 2. 전자책 -->
+  <section class="panel" id="panel-ebook" role="tabpanel" aria-labelledby="tab-ebook">
+    <div class="phead">
+      <h2>2. 📱 전자책 (유페이퍼 · 출협 납본)</h2>
+      <p class="desc">유페이퍼 전자책은 <b>대한출판문화협회 전자책 납본</b>으로 접수합니다(PDF 업로드). 보상금은 검수 후 보통 2달 이내 입금되고, 지급 전 면세 전자계산서를 발행합니다.</p>
+      <p class="links">바로가기 · <a href="https://napbon.kpa21.or.kr" target="_blank" rel="noopener">전자책 납본(출협)</a> · <a href="https://upaper.kr" target="_blank" rel="noopener">유페이퍼</a></p>
+    </div>
+    <div class="notice">표시된 정가는 <b>유페이퍼에 등록된 전자책 판매가</b>입니다. 정가 아래 작은 글씨는 같은 책의 <b>종이책 정가</b>입니다. 종이책과 전자책은 정가가 다릅니다 — 예) 《붉은 산수유야》 종이 18,000원 / 전자 12,000원. (2026-12-10 05:40 유페이퍼 관리자 화면 확인값 · 《무자본…》 12,000원은 2026-12-11 승인·판매 화면 확인값) 《나비와 보리》 1·2권은 색칠북이라 <b>전자책은 진행하지 않고</b>, 종이책 + 포스타입·크티 인쇄용 PDF 방향으로 갑니다.<br><br><b>3대 서점 공개 현황(2026-12-11 12:40 실제 검색 확인)</b> — 전자책 15종 중 <b>교보 13종</b> · <b>예스24 11종</b> · <b>알라딘 10종</b> 판매중. 《콩쥐팥쥐》·《무자본…》은 유페이퍼에서만 판매중이라 서점 배급 반영을 기다리는 중이고, 이디엄 ③·④ 전자책은 <b>교보에만</b> 먼저 들어갔습니다(12-11 11:52 유페이퍼 상용화 안내 메일 + 교보 상품페이지 E000013955202 · E000013955196 확인). 종이책 ③·④는 12-12 10:04 <b>예스24</b>에서도 판매를 시작했습니다(203744721 · 203744650 · 각 19,000원).<br><br><b>12-13 추가</b> — 시니어 힐링 컬러링북 3종은 색칠북이지만 <b>인쇄용 PDF 전자책</b>으로 유페이퍼에 올릴 예정이라(<b>제작·기획</b> · 정가 미정) 전자책 탭에 함께 두었습니다.</div>
+    <div class="legend" aria-label="서점 배지 안내"><span class="lb" style="font-weight:800;color:#A9854E">서점 배지</span><span class="slk k">교보</span><span class="slk y">예스24</span><span class="slk a">알라딘</span> = 판매중(누르면 그 서점 페이지) · <span class="slk off">교보</span> = 미등록 · <span class="slk pend">유통 대기</span> = 심사·반영 전</div>
+    <div class="toolbar">
+      <div class="search">
+        <label class="sr-only" for="q-ebook" style="position:absolute;left:-9999px">전자책 검색</label>
+        <input id="q-ebook" type="search" placeholder="제목 · ISBN · 유페이퍼 번호로 검색" autocomplete="off">
+        <button class="x" type="button" data-clear="q-ebook" aria-label="검색어 지우기">×</button>
+      </div>
+      <div class="chips" id="chips-ebook" role="group" aria-label="전자책 필터"></div>
+    </div>
+    <div class="list grid-ebook" id="list-ebook" role="table" aria-label="전자책 납본 현황">
+      <div class="lhead" role="row">
+        <div role="columnheader">도서</div><div role="columnheader">전자 ISBN</div><div role="columnheader">전자책 정가</div>
+        <div role="columnheader">유페이퍼</div><div role="columnheader">전자책 납본</div><div role="columnheader">다음 할 일</div>
+      </div>
+      <div id="rows-ebook"></div>
+    </div>
+    <p class="count" id="count-ebook"></p>
+  </section>
+
+  <!-- 3. 아마존 KDP -->
+  <section class="panel" id="panel-kdp" role="tabpanel" aria-labelledby="tab-kdp">
+    <div class="phead">
+      <h2>3. 🌍 아마존 KDP (해외 · 한국 납본 없음)</h2>
+      <div class="notice">
+        <b>아마존 KDP로 해외 발행한 도서는 한국 납본 대상이 아닙니다.</b> 국립중앙도서관 납본은 국내에서 발행·제작된 자료만 대상으로 하며(속지주의), KDP 도서는 ASIN·해외 ISBN을 사용합니다.
+        미국 저작권청(17 U.S.C. §407)도 <b>전자책 전용 출간은 면제</b>, <b>종이책은 서면으로 요구할 때만</b> 제출하면 됩니다.
+      </div>
+      <p class="links">바로가기 · <a href="https://kdp.amazon.com/bookshelf" target="_blank" rel="noopener">KDP 책장</a></p>
+    </div>
+    <div class="toolbar">
+      <div class="search">
+        <label class="sr-only" for="q-kdp" style="position:absolute;left:-9999px">KDP 검색</label>
+        <input id="q-kdp" type="search" placeholder="제목 · ASIN · ISBN으로 검색" autocomplete="off">
+        <button class="x" type="button" data-clear="q-kdp" aria-label="검색어 지우기">×</button>
+      </div>
+      <div class="chips" id="chips-kdp" role="group" aria-label="KDP 필터"></div>
+    </div>
+    <div class="list grid-kdp" id="list-kdp" role="table" aria-label="아마존 KDP 현황">
+      <div class="lhead" role="row">
+        <div role="columnheader">도서</div><div role="columnheader">판본</div><div role="columnheader">ASIN / ISBN</div>
+        <div role="columnheader">정가</div><div role="columnheader">상태</div><div role="columnheader">비고</div>
+      </div>
+      <div id="rows-kdp"></div>
+    </div>
+    <p class="count" id="count-kdp"></p>
+  </section>
+
+  <!-- 4. 포스타입·굿즈·앱 -->
+  <section class="panel" id="panel-postype" role="tabpanel" aria-labelledby="tab-postype">
+    <div class="phead">
+      <h2>4. ✨ 포스타입·굿즈·앱</h2>
+      <p class="desc">포스타입 웹툰·디지털 굿즈, 크티(원화)·검로드(달러) 굿즈 <b>각 32종</b>, 미아 AI 랩 앱 이용권까지 한 표에 모았습니다. 결제하면 그 자리에서 파일이나 이용권 코드를 받는 디지털 상품이고, <b>번호·주소를 누르면 실제 판매 페이지</b>가 새 창으로 열립니다.</p>
+      <p class="links">바로가기 · <a href="https://www.postype.com/@miabooks" target="_blank" rel="noopener">포스타입 @miabooks</a> · <a href="https://ctee.kr/place/miabooks/store" target="_blank" rel="noopener">크티 콘텐츠상점</a> · <a href="https://yesso.gumroad.com" target="_blank" rel="noopener">검로드 스토어</a> · <a href="https://miaailab.kr" target="_blank" rel="noopener">미아 AI 랩</a></p>
+    </div>
+    <div class="notice">2026-12-11 12:25~12:50 직접 확인한 값입니다 — <b>포스타입 22편</b>(공개 글 기준, 4~30화 예약분은 발행 전이라 빠짐) · <b>크티 42상품</b>(굿즈 32 + 이용권 10, 독자 전용 4종 포함) · <b>검로드 32상품</b> · <b>미아 AI 랩 앱 9항목</b>. 크티 상품은 <b>공개 38종 모두 스토어에서 판매 중</b>이고(판매중 38 · 시크릿 4 · 일시중지·중단 0), <b>마켓 노출만</b> 12-09 새 기준(누적 판매 1,500원·구매자 2명)으로 추가 신청을 멈춘 상태입니다(노출 완료 7종 유지 · 검수 중 5건은 마켓 노출만 보류). 포스타입 12월 굿즈 3종은 12-11 <b>2027년판으로 재발행</b>을 마쳤습니다.</div>
+    <div class="toolbar">
+      <div class="search">
+        <label class="sr-only" for="q-postype" style="position:absolute;left:-9999px">포스타입·굿즈·앱 검색</label>
+        <input id="q-postype" type="search" placeholder="상품명 · 포스타입/크티 번호 · 가격으로 검색" autocomplete="off">
+        <button class="x" type="button" data-clear="q-postype" aria-label="검색어 지우기">×</button>
+      </div>
+      <div class="chips" id="chips-postype" role="group" aria-label="판매처 필터"></div>
+    </div>
+    <div class="list grid-postype" id="list-postype" role="table" aria-label="포스타입·굿즈·앱 현황">
+      <div class="lhead" role="row">
+        <div role="columnheader">상품</div><div role="columnheader">링크 · 번호</div><div role="columnheader">가격</div>
+        <div role="columnheader">판매처</div><div role="columnheader">상태</div><div role="columnheader">비고 · 다음 할 일</div>
+      </div>
+      <div id="rows-postype"></div>
+    </div>
+    <p class="count" id="count-postype"></p>
+  </section>
+</main>
+
+<footer>
+  <div class="upd">마지막 업데이트: 2026-12-14 08:46 KST</div>
+  <div>3대 서점(교보·예스24·알라딘) 배지는 2026-12-11 12:40 ISBN·저자(유서진)로 직접 검색해 상품페이지와 구매버튼까지 확인한 값입니다. 회색 배지는 그 서점에 아직 등록되지 않았다는 뜻입니다.</div>
+  <div>도서출판 미아북스 · 납본·출간 내부 관리 페이지 (검색엔진 비노출)</div>
+  <div>정가는 2026-12-10 05:40 부크크 작가서재·유페이퍼 관리자·KDP 책장 화면에서 1권씩 대조한 값이고, 《나비와 보리》 1·2권은 12-11 부크크 심사요청(A4 86쪽 · 18,000원), 3권의 18,000원은 ISBN 신청 정가입니다. 2026-12-11 변동: 《나비와 보리》 1·2권 ISBN 완료(979-11-223749-8-8 / -9-5 · 부가기호 77810 · 발행일 12-17) 후 부크크 등록·심사요청(727595 / 727607) 제출, 《무자본·무재고 디지털 굿즈로 수익 내기》 유페이퍼 전자책(12,000원 · 1233782) 승인·판매 개시, 《내일의 이별이 들려》 포스타입 3화 공개 + 4~30화(12-11~2027-01-06 매일 20:00 · 회차 500P) 예약 완료. 종이책 납본 상태는 12-09 등기 발송분, <b>전자책은 2026-12-10 09:02 대한출판문화협회 납본현황 실조회(총 14건 · 접수완료 2 · 접수대기 12)</b>에 《무자본…》 1건이 더해져 미납본 1건이 남아 있습니다(아직 출협 미신청). KDP 상태는 <b>2026-12-13 12:44 KDP 책장 직접 조회값</b>입니다(《Korean Slang 64》 Vol.2 Kindle B0HTKCSRYV $9.99 <b>Live</b> · Vol.1 Kindle B0HVBYMRGT $9.99·종이책 B0HVHYR2VG $16.99 Live · 《Cozy Korea》 Vol.1 종이책 B0HVWYC4S7 $9.99 <b>Live</b>(ISBN 979-8-15167-217-7 · 《Stories, Culture & Coloring》 88쪽 8.5×8.5in) · Vol.2 종이책 B0HVWWX3XD $9.99 <b>Live</b>(ISBN 979-8-15168-134-6 · 《Landmarks, Traditions & Coloring》 88쪽 8.5×8.5in) — 두 종이책 모두 출간 직후라 아마존이 재고 표시까지 최대 3일 걸린다고 안내). 《Cozy Korea》 1~3권은 12-10 내지 88쪽·펼침표지 17.4482×8.75in·책등 0.1982in·책등 글자 여유 0.0625in·본문 QR 40/40을 실측 확인했고, KDP 주간 생성 한도(포맷별 주 2권 · 12-13 09:00 KST 초기화)로 3권을 한 주에 올릴 수 없어 12-13 이후 2권 + 다음 주 1권으로 나눠 올립니다. <b>2026-12-13 추가</b>: 《아마존 KDP, 내 책으로 달러 벌기》(종이책 A5 136쪽·전자책 138쪽, 원고·PDF 완성 → ISBN 신청 전), 《황실의 계약서를 고치는 여자》 웹툰 단행본(A5 편집본·전자책 7분할본 — 종이책 없이 전자책 전용으로 확정), 저학년 동화 3편(《보글보글, 수요일 지우개 세탁소》·《휙휙, 우주 3번 줄넘기》는 미아북스 자체 출간 예정, 《웅웅, 주머니 속 작은 북》은 달리 공모전(12-31 마감) 출품 확정), 《미루와 빨간 사과》·《아기 토끼와 놀아요》 1·2권 영어–한국어·독일어–한국어판 4권(정가 $16.99·€16.99 확정 · 12-13 KDP 필수 3건 + 장면 삽화 폭 통일 완료 → 종이책 주 2권 한도로 순차 등록 예정)을 목록에 넣었습니다. 또 <b>시니어 힐링 컬러링북 3종</b>(《마음이 쉬어가는 사계절 꽃과 시》·《복과 길운이 깃드는 우리 민화》·《뇌가 젊어지는 정겨운 옛 추억》)을 종이책(부크크 · A4 컬러 64쪽 · 16,800원 · 5차 발행자번호 신청 예정)·전자책(인쇄용 PDF · 정가 미정)·아마존 영문판(Paperback · 제작·기획)에 각각 넣었습니다. <b>2026-12-13 웹툰 방침</b>: 앞으로 웹툰은 전부 전자책 전용으로 내기로 확정해 《내일의 이별이 들려》·《황실의 계약서를 고치는 여자》·《파혼 다음 날, 라이벌과 계약했다》를 종이책 탭에서 빼고 전자책 탭에만 두었습니다(종이책 납본 대상 아님). <b>2026-12-14 확인</b>: 《파혼 다음 날, 라이벌과 계약했다》는 <b>전 36화 예정</b>으로 아직 완결이 아닙니다(12-13 30화까지 파일 완성 · 31~36화 남음). 12-13 아침에 보낸 30화 완결 안내는 이 36화 기준으로 정정했습니다.</div>
+  <div>4. 포스타입·굿즈·앱 탭은 2026-12-11 12:25 포스타입 채널(@miabooks) 공개 글 22편, 크티 콘텐츠상점 상품 42건, 검로드 스토어 상품 목록, 미아 AI 랩 앱 11개 주소 응답을 직접 대조한 값입니다. 가격은 포스타입 P(포인트) · 크티 원화 · 검로드 달러로 판매처마다 다릅니다. 크티 판매 상태는 2026-12-11 12:50 콘텐츠 상품 관리 화면에서 <b>전체 42상품 중 판매중 38 · 시크릿 4 · 판매 일시중지 0 · 판매 중단 0</b>으로 확인했고, ‘보류’는 상품 판매가 아니라 마켓 노출 신청에만 해당합니다.</div>
+</footer>
+
+<script>
+const PAPER = [
+  {stage:"done", title:"붉은 산수유야", sub:"시집 · 발행 2026-11-30", isbn:"979-11-223097-0-6", price:"18,000원", psub:"전자 12,000원", store:"판매중", sid:"693002", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 18,000원 청구 · 기한 12-30"},
+  {stage:"done", title:"미루와 빨간 사과", sub:"미루 그림동화 1권 · 발행 2026-11-30", isbn:"979-11-223097-2-0", price:"18,000원", psub:"전자 12,000원", store:"판매중", sid:"692996", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 18,000원 청구 · 기한 12-30"},
+  {stage:"done", title:"아기 토끼와 놀아요", sub:"미루 그림동화 2권 · 발행 2026-11-30", isbn:"979-11-223097-4-4", price:"18,000원", psub:"전자 12,000원", store:"판매중", sid:"700640", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 18,000원 청구 · 기한 12-30"},
+  {stage:"done", title:"내 비서 피클", sub:"실용·에세이 · 발행 2026-11-30", isbn:"979-11-223282-0-2", price:"18,000원", psub:"전자 12,000원", store:"판매중", sid:"705618", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 18,000원 청구 · 기한 12-30"},
+  {stage:"done", title:"Gemini Educator 합격 바이블", sub:"실용서 · 발행 2026-11-30", isbn:"979-11-223282-2-6", price:"18,000원", psub:"전자 13,000원", store:"판매중", sid:"705590", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 18,000원 청구 · 기한 12-30"},
+  {stage:"done", title:"왜 내 출판사를 내야 하는가?", sub:"실용서 212쪽 · 발행 2026-11-30", isbn:"979-11-223282-4-0", price:"22,000원", psub:"전자 15,000원", store:"판매중", sid:"705577", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 22,000원 청구 · 기한 12-30"},
+  {stage:"done", title:"한국어 이디엄 64 ①", sub:"어학 64표현 · 발행 2026-12-08", isbn:"979-11-223282-6-4", price:"19,000원", psub:"전자 12,000원", store:"판매중", sid:"705582", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 19,000원 청구"},
+  {stage:"done", title:"한국어 이디엄 64 ②", sub:"어학 64표현 · 발행 2026-12-08", isbn:"979-11-223282-8-8", price:"19,000원", psub:"전자 12,000원", store:"판매중", sid:"705579", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 19,000원 청구"},
+  {stage:"done", title:"플리, 수익이 되다", sub:"실용서 171쪽 · 발행 2026-11-30", isbn:"979-11-223097-8-2", price:"22,000원", psub:"전자 15,000원", store:"판매중", sid:"699141", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 22,000원 청구 · 기한 12-30"},
+  {stage:"done", title:"하루 만에 내 홈페이지 만들기", sub:"실용서 116쪽 · 발행 2026-12-10", isbn:"979-11-223484-0-8", price:"19,000원", psub:"전자 14,000원", store:"판매중", sid:"707631", st:"✅ 발송완료", ss:"1차 · 12-09 등기", note:"보상금 19,000원 청구"},
+
+  {stage:"second", title:"AI 음악으로 달러 벌기", sub:"실용서 114쪽 · 발행 2026-11-30", isbn:"979-11-223484-2-2", price:"18,000원", psub:"전자 12,000원", store:"판매중", sid:"709872", st:"⏳ 2차 납본 대상", ss:"아직 미발송", note:"실물 2부 주문 → 납본서 작성 → 등기 (기한 12-30)"},
+  {stage:"second", title:"미루의 전래동화 ① 콩쥐팥쥐", sub:"그림동화 · 발행 2026-12-11", isbn:"979-11-223484-8-4", price:"18,000원", psub:"전자 12,000원", store:"판매중", sid:"713509", st:"⏳ 2차 납본 대상", ss:"12-11 발행 후", note:"발행 후 실물 2부 → 등기 (기한 2027-01-10)"},
+  {stage:"second", title:"한국어 이디엄 64 ③", sub:"어학 64표현 · 발행 2026-12-08", isbn:"979-11-223484-4-6", price:"19,000원", psub:"전자 12,000원", store:"판매중", sid:"713897", st:"⏳ 2차 납본 대상", ss:"아직 미발송", note:"실물 2부 주문 → 등기 (기한 2027-01-07)"},
+  {stage:"second", title:"한국어 이디엄 64 ④", sub:"어학 64표현 · 발행 2026-12-08", isbn:"979-11-223484-6-0", price:"19,000원", psub:"전자 12,000원", store:"판매중", sid:"713890", st:"⏳ 2차 납본 대상", ss:"아직 미발송", note:"실물 2부 주문 → 등기 (기한 2027-01-07)"},
+
+  {stage:"second", title:"무자본·무재고 디지털 굿즈로 수익 내기", sub:"실용서 A5 102쪽 · 발행 2026-12-20", isbn:"979-11-223749-0-2", price:"18,000원", psub:"전자 12,000원 · 유페이퍼 판매중(12-11)", store:"판매중", sid:"720396", st:"⏳ 2차 납본 대상", ss:"12-10 입점 완료", note:"부크크 서점 판매중(12-10 입점) + 유페이퍼 전자책 판매 개시(12-11) → 실물 2부 납본 (기한 2027-01-19)"},
+
+  {stage:"review", title:"안녕, 나비와 보리!", sub:"나비와 보리 ① · A4 86쪽 그림동화", isbn:"979-11-223749-8-8", price:"18,000원", psub:"전자 미진행 · 색칠북", store:"부크크 심사중", sid:"727595", st:"📝 심사요청", ss:"12-11 제출 · 영업일 2~3일", note:"ISBN 완료(부가기호 77810 · 12-17 발행) · 유페이퍼 미진행 → 승인 후 판매 개시 → 실물 2부 납본"},
+  {stage:"review", title:"나비와 보리의 우리나라 여행", sub:"나비와 보리 ② · A4 86쪽 그림동화", isbn:"979-11-223749-9-5", price:"18,000원", psub:"전자 미진행 · 색칠북", store:"부크크 심사중", sid:"727607", st:"📝 심사요청", ss:"12-11 제출 · 영업일 2~3일", note:"ISBN 완료(부가기호 77810 · 12-17 발행) · 유페이퍼 미진행 → 승인 후 판매 개시 → 실물 2부 납본"},
+  {stage:"wait", title:"나비와 보리의 도시 하루", sub:"나비와 보리 ③ · A4 88쪽 그림동화", isbn:"신청 중", price:"18,000원", psub:"신청 정가", store:"출간 대기", sid:"발행예정 12-17", st:"🟣 등록 대기", ss:"5차 번호 배정 후 등록", note:"88쪽 A4 · 5차 발행자번호(134726) 신청 중"},
+
+  {stage:"plan", title:"K-드라마처럼 말해요, 한국 여행 회화", sub:"여행 회화 158쪽 · 발행예정 12-16", isbn:"979-11-223749-2-6", price:"19,000원", psub:"등록 예정 · 전자 12,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"부크크 등록 전", note:"ISBN 완료(12-10~11 확인) → 확정판 → 부크크 등록"},
+  {stage:"plan", title:"4060 왕초보 AI·디지털 용어 100", sub:"실용서 214쪽 · 발행예정 12-16", isbn:"979-11-223749-4-0", price:"19,000원", psub:"등록 예정 · 전자 12,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"부크크 등록 전", note:"ISBN 완료(12-10~11 확인) → 확정판 → 부크크 등록"},
+  {stage:"plan", title:"4060 스마트폰·AI 실전 따라 하기 50", sub:"실용서 124쪽 · 발행예정 12-16", isbn:"979-11-223749-6-4", price:"19,000원", psub:"등록 예정 · 전자 12,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"부크크 등록 전", note:"ISBN 완료(12-10~11 확인) → 확정판 → 부크크 등록"},
+  {stage:"plan", title:"미루와 두 개의 상자", sub:"미루 그림동화 3권 · 출간 대기", isbn:"979-11-223097-6-8", price:"18,000원", psub:"등록 예정 · 전자 12,000원", store:"출간 대기", sid:"12-17 이후", st:"⬜ 미출간", ss:"4·5화 QR 12-17 공개", note:"12-17 이후 출간 → 실물 2부 납본"},
+  {stage:"plan", title:"아마존 KDP, 내 책으로 달러 벌기", sub:"실용서 · A5 136쪽 인쇄용 내지 / 138쪽 전자책", isbn:"신청 예정", price:"미정", psub:"전자 미정 · 138쪽", store:"등록 준비", sid:"ISBN 신청 전", st:"⬜ 미출간", ss:"원고·PDF 완성(12-12)", note:"인쇄용 내지·전자책·펼침표지(책등 7.78mm) 제작 완료 → ISBN 발급 → 부크크·유페이퍼 등록 → 실물 2부 납본"},
+  {stage:"plan", title:"웅웅, 주머니 속 작은 북", sub:"저학년 동화 6화 · 137.8매 · 달리 공모전 출품 확정", isbn:"신청 예정", price:"미정", psub:"전자 미정", store:"달리 공모전 출품", sid:"12-31 마감", st:"⬜ 미출간", ss:"출품용 최종본 완성(12-12)", note:"달리 그림책&동화책 공모전 출품용 최종본 완성 → 결과 후 출간 일정 확정 → ISBN 신청 → 부크크·유페이퍼 등록 → 실물 2부 납본"},
+  {stage:"plan", title:"보글보글, 수요일 지우개 세탁소", sub:"저학년 동화 6화 · 129.9매 · 미아북스 출간 예정", isbn:"신청 예정", price:"미정", psub:"전자 미정", store:"출간 예정", sid:"미아북스 자체 출간", st:"⬜ 미출간", ss:"원고 완성(12-12)", note:"외부 검토·2차 손질까지 반영한 최종 원고 완성 → 조판 → ISBN 신청 → 부크크·유페이퍼 등록 → 실물 2부 납본"},
+  {stage:"plan", title:"휙휙, 우주 3번 줄넘기", sub:"저학년 동화 6화 · 118.3매 · 미아북스 출간 예정", isbn:"신청 예정", price:"미정", psub:"전자 미정", store:"출간 예정", sid:"미아북스 자체 출간", st:"⬜ 미출간", ss:"원고 완성(12-12)", note:"외부 검토·2차 손질까지 반영한 최종 원고 완성 → 조판 → ISBN 신청 → 부크크·유페이퍼 등록 → 실물 2부 납본"},
+
+  {stage:"making", title:"마음이 쉬어가는 사계절 꽃과 시", sub:"시니어 힐링 컬러링북 01 · A4 컬러 64쪽", isbn:"5차 번호 신청 예정", price:"16,800원", psub:"전자 인쇄용 PDF", store:"출간 준비", sid:"부크크 등록 전", st:"✍️ 제작·기획", ss:"ISBN 신청 전", note:"5차 발행자번호 신청 → 부크크 등록·심사요청 → 실물 2부 납본(발행일 +30일)"},
+  {stage:"making", title:"복과 길운이 깃드는 우리 민화", sub:"시니어 힐링 컬러링북 02 · A4 컬러 64쪽", isbn:"5차 번호 신청 예정", price:"16,800원", psub:"전자 인쇄용 PDF", store:"출간 준비", sid:"부크크 등록 전", st:"✍️ 제작·기획", ss:"ISBN 신청 전", note:"5차 발행자번호 신청 → 부크크 등록·심사요청 → 실물 2부 납본(발행일 +30일)"},
+  {stage:"making", title:"뇌가 젊어지는 정겨운 옛 추억", sub:"시니어 힐링 컬러링북 03 · A4 컬러 64쪽", isbn:"5차 번호 신청 예정", price:"16,800원", psub:"전자 인쇄용 PDF", store:"출간 준비", sid:"부크크 등록 전", st:"✍️ 제작·기획", ss:"ISBN 신청 전", note:"5차 발행자번호 신청 → 부크크 등록·심사요청 → 실물 2부 납본(발행일 +30일)"}
+];
+
+const EBOOK = [
+  {stage:"done", title:"붉은 산수유야", sub:"시집", isbn:"979-11-223097-1-3", price:"12,000원", psub:"종이 18,000원", store:"판매중", sid:"1230200", st:"✅ 납본 신청", ss:"협회 접수완료", note:"검수 완료 · 보상금 12,000원 지급 대기"},
+  {stage:"done", title:"미루와 빨간 사과", sub:"미루 그림동화 1권", isbn:"979-11-223097-3-7", price:"12,000원", psub:"종이 18,000원", store:"판매중", sid:"1230259", st:"✅ 납본 신청", ss:"협회 접수완료", note:"검수 완료 · 보상금 12,000원 지급 대기"},
+  {stage:"done", title:"아기 토끼와 놀아요", sub:"미루 그림동화 2권", isbn:"979-11-223097-5-1", price:"12,000원", psub:"종이 18,000원", store:"판매중", sid:"1230723", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
+  {stage:"done", title:"내 비서 피클", sub:"실용·에세이", isbn:"979-11-223282-1-9", price:"12,000원", psub:"종이 18,000원", store:"판매중", sid:"1230977", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
+  {stage:"done", title:"Gemini Educator 합격 바이블", sub:"실용서", isbn:"979-11-223282-3-3", price:"13,000원", psub:"종이 18,000원", store:"판매중", sid:"1220227", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
+  {stage:"done", title:"왜 내 출판사를 내야 하는가?", sub:"실용서", isbn:"979-11-223282-5-7", price:"15,000원", psub:"종이 22,000원", store:"판매중", sid:"1230976", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
+  {stage:"done", title:"한국어 이디엄 64 ①", sub:"어학 64표현", isbn:"979-11-223282-7-1", price:"12,000원", psub:"종이 19,000원", store:"판매중", sid:"1231070", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
+  {stage:"done", title:"한국어 이디엄 64 ②", sub:"어학 64표현", isbn:"979-11-223282-9-5", price:"12,000원", psub:"종이 19,000원", store:"판매중", sid:"1231073", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
+  {stage:"done", title:"플리, 수익이 되다", sub:"실용서", isbn:"979-11-223097-9-9", price:"15,000원", psub:"종이 22,000원", store:"판매중", sid:"1230426", st:"✅ 납본 신청", ss:"협회 접수대기", note:"검수 대기 중"},
+
+  {stage:"done", title:"AI 음악으로 달러 벌기", sub:"실용서 · 12-08 판매 개시", isbn:"979-11-223484-3-9", price:"12,000원", psub:"종이 18,000원", store:"판매중", sid:"1232601", st:"✅ 납본 신청", ss:"12-10 접수 · 접수대기", note:"검수 대기 중 · 보상금 12,000원"},
+  {stage:"done", title:"하루 만에 내 홈페이지 만들기", sub:"실용서 · 11-29 판매 개시", isbn:"979-11-223484-1-5", price:"14,000원", psub:"종이 19,000원", store:"판매중", sid:"1231257", st:"✅ 납본 신청", ss:"12-10 접수 · 접수대기", note:"검수 대기 중 · 보상금 14,000원"},
+  {stage:"done", title:"미루의 전래동화 ① 콩쥐팥쥐", sub:"그림동화 · 12-04 판매 개시", isbn:"979-11-223484-9-1", price:"12,000원", psub:"종이 18,000원", store:"판매중", sid:"1232976", st:"✅ 납본 신청", ss:"12-10 접수 · 접수대기", note:"검수 대기 중 · 보상금 12,000원"},
+  {stage:"done", title:"한국어 이디엄 64 ③", sub:"어학 64표현 · 12-03 판매 개시", isbn:"979-11-223484-5-3", price:"12,000원", psub:"종이 19,000원", store:"판매중", sid:"1232805", st:"✅ 납본 신청", ss:"12-10 접수 · 접수대기", note:"검수 대기 중 · 보상금 12,000원"},
+  {stage:"done", title:"한국어 이디엄 64 ④", sub:"어학 64표현 · 12-03 판매 개시", isbn:"979-11-223484-7-7", price:"12,000원", psub:"종이 19,000원", store:"판매중", sid:"1232807", st:"✅ 납본 신청", ss:"12-10 접수 · 접수대기", note:"검수 대기 중 · 보상금 12,000원"},
+
+  {stage:"need", title:"무자본·무재고 디지털 굿즈로 수익 내기", sub:"실용서 · 4차 ISBN · 12-11 판매 개시", isbn:"979-11-223749-1-9", price:"12,000원", psub:"종이 18,000원 · 부크크 판매중", store:"판매중", sid:"1233782", st:"🔴 납본 필요", ss:"유페이퍼 승인 · 판매중", note:"12-11 심사 승인·판매 개시 → PDF 업로드해 출협 전자책 납본 신청"},
+  {stage:"plan", title:"K-드라마처럼 말해요, 한국 여행 회화", sub:"여행 회화 158쪽", isbn:"979-11-223749-3-3", price:"12,000원", psub:"등록 예정 · 종이 19,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"유페이퍼 등록 전", note:"확정판 → 유페이퍼 등록 → 납본"},
+  {stage:"plan", title:"4060 왕초보 AI·디지털 용어 100", sub:"실용서 213쪽", isbn:"979-11-223749-5-7", price:"12,000원", psub:"등록 예정 · 종이 19,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"유페이퍼 등록 전", note:"확정판 → 유페이퍼 등록 → 납본"},
+  {stage:"plan", title:"4060 스마트폰·AI 실전 따라 하기 50", sub:"실용서 124쪽", isbn:"979-11-223749-7-1", price:"12,000원", psub:"등록 예정 · 종이 19,000원", store:"ISBN 접수", sid:"발행예정 12-16", st:"⬜ 미출간", ss:"유페이퍼 등록 전", note:"확정판 → 유페이퍼 등록 → 납본"},
+  {stage:"plan", title:"미루와 두 개의 상자", sub:"미루 그림동화 3권", isbn:"979-11-223097-7-5", price:"12,000원", psub:"등록 예정 · 종이 18,000원", store:"출간 대기", sid:"12-17 이후", st:"⬜ 미출간", ss:"유페이퍼 등록 전", note:"12-17 이후 출간 → 납본"},
+  {stage:"plan", title:"아마존 KDP, 내 책으로 달러 벌기", sub:"실용서 · 138쪽 전자책", isbn:"신청 예정", price:"미정", psub:"종이 미정 · A5 136쪽", store:"등록 준비", sid:"유페이퍼 등록 전", st:"⬜ 미출간", ss:"원고·PDF 완성(12-12)", note:"전자책 PDF 138쪽 제작 완료 → ISBN 발급 → 유페이퍼 등록 → 출협 납본"},
+  {stage:"plan", title:"웅웅, 주머니 속 작은 북", sub:"저학년 동화 6화 · 137.8매 · 달리 공모전 출품 확정", isbn:"신청 예정", price:"미정", psub:"종이 미정", store:"달리 공모전 출품", sid:"12-31 마감", st:"⬜ 미출간", ss:"출품용 최종본 완성(12-12)", note:"공모 결과 후 출간 일정 확정 → 유페이퍼 등록 → 출협 납본"},
+  {stage:"plan", title:"보글보글, 수요일 지우개 세탁소", sub:"저학년 동화 6화 · 129.9매 · 미아북스 출간 예정", isbn:"신청 예정", price:"미정", psub:"종이 미정", store:"출간 예정", sid:"유페이퍼 등록 전", st:"⬜ 미출간", ss:"원고 완성(12-12)", note:"최종 원고 완성 → 조판 → ISBN 신청 → 유페이퍼 등록 → 출협 납본"},
+  {stage:"plan", title:"휙휙, 우주 3번 줄넘기", sub:"저학년 동화 6화 · 118.3매 · 미아북스 출간 예정", isbn:"신청 예정", price:"미정", psub:"종이 미정", store:"출간 예정", sid:"유페이퍼 등록 전", st:"⬜ 미출간", ss:"원고 완성(12-12)", note:"최종 원고 완성 → 조판 → ISBN 신청 → 유페이퍼 등록 → 출협 납본"},
+  {stage:"concept", title:"내일의 이별이 들려", sub:"포스타입 웹툰 · 30화 완결 예정 · 전자책 전용", isbn:"—", price:"—", psub:"종이책 없음", store:"연재중", sid:"3화 공개 · 4~30화 매일 20:00 예약", st:"✍️ 연재중", ss:"회차당 500P · 1·2화 무료 · 웹툰 전자책", note:"12-11~2027-01-06 27편 예약 완료 → 30화 완결 후 전자책 전용 출간 → 출협 전자책 납본(종이책 미출간)"},
+  {stage:"plan", title:"황실의 계약서를 고치는 여자", sub:"웹툰 단행본 A5 · 전 36화 · 전자책 5화씩 7묶음(마지막 31~36화 6화)", isbn:"신청 예정", price:"미정", psub:"종이책 없음", store:"유페이퍼 등록 전", sid:"A5 편집본·분할본", st:"🟣 출간 준비", ss:"분할본 7종 규격 통과 · 표지 JPG·ISBN 준비", note:"종이책 없이 전자책 전용 출간 확정 → 분할본 7종 규격 검수 통과(유페이퍼 등록 가능) → 표지 JPG(1600×2400) 준비 → ISBN 신청 → 유페이퍼 등록 → 출협 전자책 납본"},
+  {stage:"making", title:"파혼 다음 날, 라이벌과 계약했다", sub:"웹툰 · 전 36화 예정 · 제작 중(30화까지 준비) · 전자책 전용", isbn:"신청 예정", price:"미정", psub:"종이책 없음", store:"유페이퍼 등록 전", sid:"A5 편집본 01~30화 · 읽기용 zip 6종", st:"✍️ 제작중", ss:"30화까지 파일 완성(12-13) · 36화 예정 · 미완결", note:"전 36화짜리 작품(2026-12-14 확인 · 완결 아님) → 30화까지 A5 전자책 편집본·읽기용 완성(12-13) → 남은 31~36화 제작 → 36화 완결 후 ISBN 신청 → 유페이퍼 등록 → 출협 전자책 납본"},
+
+  {stage:"making", title:"마음이 쉬어가는 사계절 꽃과 시", sub:"시니어 힐링 컬러링북 01 · 인쇄용 PDF 전자책", isbn:"신청 예정", price:"미정", psub:"종이 16,800원 · A4 컬러 64쪽", store:"유페이퍼 등록 전", sid:"인쇄용 PDF 예정", st:"✍️ 제작·기획", ss:"ISBN 신청 전", note:"인쇄용 PDF 전자책 → ISBN 신청 → 유페이퍼 등록 → 출협 전자책 납본"},
+  {stage:"making", title:"복과 길운이 깃드는 우리 민화", sub:"시니어 힐링 컬러링북 02 · 인쇄용 PDF 전자책", isbn:"신청 예정", price:"미정", psub:"종이 16,800원 · A4 컬러 64쪽", store:"유페이퍼 등록 전", sid:"인쇄용 PDF 예정", st:"✍️ 제작·기획", ss:"ISBN 신청 전", note:"인쇄용 PDF 전자책 → ISBN 신청 → 유페이퍼 등록 → 출협 전자책 납본"},
+  {stage:"making", title:"뇌가 젊어지는 정겨운 옛 추억", sub:"시니어 힐링 컬러링북 03 · 인쇄용 PDF 전자책", isbn:"신청 예정", price:"미정", psub:"종이 16,800원 · A4 컬러 64쪽", store:"유페이퍼 등록 전", sid:"인쇄용 PDF 예정", st:"✍️ 제작·기획", ss:"ISBN 신청 전", note:"인쇄용 PDF 전자책 → ISBN 신청 → 유페이퍼 등록 → 출협 전자책 납본"}
+];
+
+const KDP = [
+  {stage:"live", title:"64 Korean Idioms Vol.1", fmt:"Kindle", id:"B0HGXB43C2", price:"$9.99", st:"🟢 Live", note:"시리즈 WPMKDH9KVZ0 · 1번"},
+  {stage:"live", title:"64 Korean Idioms Vol.1", fmt:"Paperback", id:"B0HT9WJ4WW", price:"$14.99", st:"🟢 Live", note:"무료 KDP ISBN"},
+  {stage:"live", title:"64 Korean Idioms Vol.2", fmt:"Kindle", id:"B0H2SNNSB1", price:"$9.99", st:"🟢 Live", note:"시리즈 2번"},
+  {stage:"live", title:"64 Korean Idioms Vol.2", fmt:"Paperback", id:"B0HTC1QP6K", price:"$14.99", st:"🟢 Live", note:"무료 KDP ISBN"},
+  {stage:"live", title:"64 Korean Idioms Vol.3", fmt:"Kindle", id:"B0H4D6L2G7", price:"$9.99", st:"🟢 Live", note:"시리즈 3번"},
+  {stage:"live", title:"64 Korean Idioms Vol.3", fmt:"Paperback", id:"B0HTJYXYN6", price:"$14.99", st:"🟢 Live", note:"ISBN 979-8-1480-7265-2"},
+  {stage:"live", title:"64 Korean Idioms Vol.4", fmt:"Kindle", id:"B0GX2Z9NF8", price:"$9.99", st:"🟢 Live", note:"시리즈 4번"},
+  {stage:"live", title:"64 Korean Idioms Vol.4", fmt:"Paperback", id:"B0HTK258TV", price:"$14.99", st:"🟢 Live", note:"ISBN 979-8-1480-7459-5"},
+  {stage:"live", title:"Speak Like a K-Drama", fmt:"Kindle", id:"B0HV957CBX", price:"$9.99", st:"🟢 Live", note:"12-08 게시 · 64개 여행 장면"},
+  {stage:"live", title:"Speak Like a K-Drama", fmt:"Paperback", id:"B0HVCF24NH", price:"$16.99", st:"🟢 Live", note:"KDP ISBN 979-81-5034-996-4"},
+  {stage:"live", title:"Korean Slang 64 Vol.1", fmt:"Kindle", id:"B0HVBYMRGT", price:"$9.99", st:"🟢 Live", note:"12-09 게시 · 시리즈 korean slang 64"},
+
+  {stage:"live", title:"Korean Slang 64 Vol.1", fmt:"Paperback", id:"B0HVHYR2VG", price:"$16.99", st:"🟢 Live", note:"12-10 종이책 출간 · KDP ISBN 979-8-150-47372-0 · 12-13 책장 재확인 Live"},
+
+  {stage:"wait", title:"《미루와 빨간 사과》 (1권 영어–한국어)", fmt:"Paperback", id:"—", price:"$16.99", st:"🟣 출간 준비", note:"Miru and the Red Apple · 5편 합본 66쪽 · 12-13 KDP 필수 3건 + 장면 삽화 폭 통일 완료 · 종이책 주 2권 한도로 순차 등록 예정"},
+  {stage:"wait", title:"《미루와 빨간 사과》 (1권 독일어–한국어)", fmt:"Paperback", id:"—", price:"€16.99", st:"🟣 출간 준비", note:"Miru und der rote Apfel · 5편 합본 64쪽 · 12-13 KDP 필수 3건 + 장면 삽화 폭 통일 완료 · 종이책 주 2권 한도로 순차 등록 예정"},
+  {stage:"wait", title:"《아기 토끼와 놀아요》 (2권 영어–한국어)", fmt:"Paperback", id:"—", price:"$16.99", st:"🟣 출간 준비", note:"Let’s Play with Little Bunny! · 5편 합본 62쪽 · 12-13 KDP 필수 3건 + 장면 삽화 폭 통일 완료 · 종이책 주 2권 한도로 순차 등록 예정"},
+  {stage:"wait", title:"《아기 토끼와 놀아요》 (2권 독일어–한국어)", fmt:"Paperback", id:"—", price:"€16.99", st:"🟣 출간 준비", note:"Komm, kleines Häschen, wir spielen! · 5편 합본 62쪽 · 12-13 KDP 필수 3건 + 장면 삽화 폭 통일 완료 · 종이책 주 2권 한도로 순차 등록 예정"},
+  {stage:"live", title:"Korean Slang 64 Vol.2", fmt:"Kindle", id:"B0HTKCSRYV", price:"$9.99", st:"🟢 Live", note:"12-13 출간(Live) · 시리즈 korean slang 64 2번 · amazon.com/dp/B0HTKCSRYV · 상품페이지 확인($9.99 · 12-13 발매)"},
+  {stage:"wait", title:"Korean Slang 64 Vol.2", fmt:"Paperback", id:"—", price:"$16.99 예정", st:"🟣 업로드 대기", note:"파일·등록정보 준비 완료 · 종이책 주 2권 한도로 12-20 제출 예정"},
+  {stage:"live", title:"Cozy Korea Vol.1", fmt:"Paperback", id:"B0HVWYC4S7", price:"$9.99", st:"🟢 Live", note:"《Stories, Culture & Coloring》 88쪽 8.5×8.5in · 12-13 출간(Live) · ISBN 979-8-15167-217-7 · amazon.com/dp/B0HVWYC4S7 · 재고 표시까지 최대 3일"},
+
+  {stage:"live", title:"Cozy Korea Vol.2", fmt:"Paperback", id:"B0HVWWX3XD", price:"$9.99", st:"🟢 Live", note:"《Landmarks, Traditions & Coloring》 88쪽 8.5×8.5in · 12-13 출간(Live) · ISBN 979-8-15168-134-6 · amazon.com/dp/B0HVWWX3XD · 재고 표시까지 최대 3일"},
+  {stage:"wait", title:"Cozy Korea Vol.3", fmt:"Paperback", id:"—", price:"$9.99 예정", st:"🟣 업로드 대기", note:"Cafe, K-Pop & City Life · 88쪽·QR 40/40 확인 · 12-20 이후(주 2권 한도)"},
+
+  {stage:"making", title:"《마음이 쉬어가는 사계절 꽃과 시》 (영문판)", fmt:"Paperback", id:"—", price:"미정", st:"✍️ 제작·기획", note:"Four Seasons Flowers & Poetry Coloring Book · 시니어 힐링 컬러링북 01 · A4 컬러 64쪽 · KDP 등록 전(정가 미정)"},
+  {stage:"making", title:"《복과 길운이 깃드는 우리 민화》 (영문판)", fmt:"Paperback", id:"—", price:"미정", st:"✍️ 제작·기획", note:"Korean Folk Art Coloring Book · 시니어 힐링 컬러링북 02 · A4 컬러 64쪽 · KDP 등록 전(정가 미정)"},
+  {stage:"making", title:"《뇌가 젊어지는 정겨운 옛 추억》 (영문판)", fmt:"Paperback", id:"—", price:"미정", st:"✍️ 제작·기획", note:"Nostalgic Korean Memories Coloring Book · 시니어 힐링 컬러링북 03 · A4 컬러 64쪽 · KDP 등록 전(정가 미정)"}
+];
+
+/* 4. 포스타입 · 크티 · 검로드 · 미아 AI 랩 앱 (2026-12-11 12:2x 확인값) */
+const MIX = [
+  /* ── 포스타입 @miabooks ── */
+  {ch:"post", title:"내일의 이별이 들려", sub:"포스타입 웹툰 · 30화 완결 예정", url:"https://www.postype.com/@miabooks/post/23827781", id:"post/23827781", price:"회당 500P", psub:"1·2화 무료", store:"포스타입", stage:"making", st:"✍️ 연재중", ss:"3화 공개 · 4~30화 예약", note:"4~30화 매일 20:00 예약(12-11~2027-01-06) → 30화 완결 후 전자책 전용 출간 → 출협 전자책 납본"},
+  {ch:"post", title:"황실의 계약서를 고치는 여자", sub:"포스타입 새 웹툰 · 기획·작화", url:"https://www.postype.com/@miabooks", id:"채널 등록 전", price:"—", psub:"", store:"포스타입", stage:"making", st:"✍️ 제작중", ss:"연재 준비", note:"연재 시작 후 전자책 전용 단행본 출간 → 출협 전자책 납본"},
+  {ch:"post", title:"파혼 다음 날, 라이벌과 계약했다", sub:"포스타입 새 웹툰 · 전 36화 예정 · 제작중(30화까지 준비)", url:"https://www.postype.com/@miabooks", id:"채널 등록 전", price:"—", psub:"", store:"포스타입", stage:"making", st:"✍️ 제작중", ss:"30화까지 파일 완성 · 36화 예정 · 채널 등록 전", note:"전 36화 예정·미완결(2026-12-14 확인) → 30화까지 A5 편집본·읽기용 준비 완료(12-13) → 36화까지 제작 후 포스타입 연재 → 전자책 전용 출간 → 출협 전자책 납본"},
+  {ch:"post", title:"🎄 크리스마스·연말 엽서 & 카톡 카드 6종", sub:"A6 엽서 6종 + 카톡 카드 1080 PNG 6장", url:"https://www.postype.com/@miabooks/post/23837768", id:"post/23837768", price:"1,500P", psub:"첨부 4개", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-11 2027 재발행", note:"카드 04 앞면 Happy New Year 2027 반영 · 미리보기·대표 이미지 교체 · 발행 09:57 유지"},
+  {ch:"post", title:"📅 2027 새해 먼슬리 플래너 & 다짐 시트", sub:"A4 14쪽 · 12개월 달력·1월 먼슬리·습관 트래커", url:"https://www.postype.com/@miabooks/post/23837807", id:"post/23837807", price:"2,000P", psub:"첨부 1개", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"2027년판 발행", note:"2027 공휴일 24일(대체공휴일 7일) 반영 · 주간 플래너 12/28~1/31"},
+  {ch:"post", title:"❄️ 겨울·크리스마스 다꾸 스티커 30종", sub:"투명 PNG 30장 + A4 컷팅 시트 2장", url:"https://www.postype.com/@miabooks/post/23837837", id:"post/23837837", price:"1,500P", psub:"첨부 9개", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-11 2027 재발행", note:"PNG 24번 '2026 다이어리'→'2027 다이어리' 교체 · 파일 9개 유지 · 발행 10:53 유지"},
+  {ch:"post", title:"🖍️ 겨울·새해 색칠 도안 12종", sub:"A4 PDF 13쪽 · 300dpi 흑백 선화", url:"https://www.postype.com/@miabooks/post/23828668", id:"post/23828668", price:"1,500P", psub:"첨부 2개", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-10 발행", note:"미리보기 워터마크·저작권 문구 반영"},
+  {ch:"post", title:"💬 말풍선 이모티콘 24종", sub:"투명 PNG 24장 + A4 컷팅 시트 2장", url:"https://www.postype.com/@miabooks/post/23828456", id:"post/23828456", price:"1,500P", psub:"첨부 4개", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-10 발행", note:"카톡·문자·굿노트용 짧은 말 24가지"},
+  {ch:"post", title:"Cozy Korea 색칠공부 미니팩 · 5장면", sub:"A4 PDF 6쪽 · 영어·한국어 이야기 + 무료 오디오 QR", url:"https://www.postype.com/@miabooks/post/23828056", id:"post/23828056", price:"1,000P", psub:"첨부 1개", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-10 발행", note:"《Cozy Korea》 40장면 중 인기 5장면"},
+  {ch:"post", title:"《K-드라마처럼 말해요》 디지털 학습 3종 세트", sub:"워크북 70쪽 · 양면 카드 64장 · Anki 128장", url:"https://www.postype.com/@miabooks/post/23837289", id:"post/23837289", price:"9,900P", psub:"낱개는 각 4,900P", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-10 발행", note:"여행 회화 4종 중 세트 상품 · 원어민 음원 64개"},
+  {ch:"post", title:"여행 회화 낱개 3종", sub:"따라 쓰기 워크북 / 양면 플래시카드 / Anki 덱", url:"https://www.postype.com/@miabooks/post/23837317", id:"23837317 · 23837342 · 23837367", price:"각 4,900P", psub:"", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-10 발행", note:"워크북 70쪽 · 카드 64장 · Anki 128장을 하나씩 골라 담기"},
+  {ch:"post", title:"《콩쥐팥쥐》 디지털 굿즈 3종 합본", sub:"워크북 26쪽 · 색칠놀이 5종 · 스티커 58종", url:"https://www.postype.com/@miabooks/post/23837550", id:"post/23837550", price:"7,900P", psub:"첨부 6개", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-11 발행", note:"크티(119087)·검로드(kongjwi-bundle) 합본과 같은 구성"},
+  {ch:"post", title:"《아기 토끼와 놀아요》 굿즈 합본 (미루 2권)", sub:"플래시카드·필사 워크북 + 문방구 팩(스티커 70종)", url:"https://www.postype.com/@miabooks/post/23837403", id:"post/23837403", price:"7,900P", psub:"", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-11 발행", note:"낱개 2종을 한 번에 담은 합본"},
+  {ch:"post", title:"《미루와 빨간 사과》 굿즈 합본 (미루 1권)", sub:"플래시카드·필사 워크북 + 문방구 팩(스티커 69종)", url:"https://www.postype.com/@miabooks/post/23828272", id:"post/23828272", price:"7,900P", psub:"", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-10 발행", note:"굿노트 스티커시트 A4 5장 · 낱개 PNG 69종"},
+  {ch:"post", title:"《한국어 이디엄 64》 ①~④ 3종 세트", sub:"워크북 68쪽 · 카드 64장 · Anki 128장", url:"https://www.postype.com/@miabooks/post/23828134", id:"23828134 · 23828186 · 23828227 · 23828254", price:"각 9,900P", psub:"권별 판매", store:"포스타입", stage:"done", st:"✅ 판매중", ss:"12-10 발행", note:"①001~064 ②065~128 ③129~192 ④193~256"},
+  {ch:"post", title:"무료 공개 2편", sub:"이디엄 ① 맛보기 1~3번 · 《내 비서 피클》 창업 에세이 1화", url:"https://www.postype.com/@miabooks/post/23828026", id:"23828026 · 23828044", price:"무료", psub:"채널 유입용", store:"포스타입", stage:"done", st:"✅ 공개", ss:"12-10 발행", note:"웹툰 1·2화도 무료(23823631 · 23823696)"},
+
+  /* ── 크티 (CTEE) ── */
+  {ch:"ctee", title:"이디엄 64 ①~④ 디지털 학습 3종 세트", sub:"4종 · 워크북+카드+Anki", url:"https://ctee.kr/item/store/118963", id:"118963 · 118954 · 117476 · 117438", price:"각 9,900원", psub:"", store:"크티", stage:"done", st:"✅ 판매중", ss:"마켓 노출 완료", note:"④권 118963 · ③권 118954 · ②권 117476 · ①권 117438"},
+  {ch:"ctee", title:"이디엄 64 낱개 12종", sub:"권별 워크북·양면 카드·Anki 덱", url:"https://ctee.kr/place/miabooks/store", id:"117439 · 117441 · 117442 외", price:"각 4,900원", psub:"", store:"크티", stage:"done", st:"✅ 판매중", ss:"스토어 판매중 · 마켓 노출만 보류", note:"낱개 12종 모두 스토어 판매중(②권 카드 117479 포함 · 12-11 상품 관리에서 판매중 확인) · 마켓 노출 신청만 12-09 새 기준으로 보류 — 재신청 시점은 서진 님 결정 대기"},
+  {ch:"ctee", title:"미루 1권 굿즈 3종", sub:"플래시카드 워크북 · 문방구 팩 · 합본", url:"https://ctee.kr/item/store/117610", id:"117220 · 117233 · 117610", price:"4,900 / 5,900 / 7,900원", psub:"", store:"크티", stage:"done", st:"✅ 판매중", ss:"", note:"생성형 AI 표기 적용 여부는 아직 미정"},
+  {ch:"ctee", title:"미루 2권 굿즈 3종", sub:"합본 · 낱개 2종(12쪽·7쪽+스티커)", url:"https://ctee.kr/item/store/117425", id:"117425 · 117435 · 117436", price:"7,900 / 4,900 / 5,900원", psub:"", store:"크티", stage:"done", st:"✅ 판매중", ss:"", note:"스티커 70종 · 색칠놀이 · 주간 플래너"},
+  {ch:"ctee", title:"미루 3권 굿즈 3종", sub:"색칠 도안 · 이모티콘 48종 · 합본", url:"https://ctee.kr/item/store/120123", id:"120116 · 120119 · 120123", price:"4,900 / 5,900 / 7,900원", psub:"", store:"크티", stage:"done", st:"✅ 판매중", ss:"12-05 공개 등록", note:"'일부를 AI로 만들었어요' 표기 · 5MB 미만"},
+  {ch:"ctee", title:"콩쥐팥쥐 굿즈 3종", sub:"워크북 26쪽 · 색칠놀이 5종+스티커 58종 · 합본", url:"https://ctee.kr/item/store/119087", id:"119080 · 119084 · 119087", price:"4,900 / 5,900 / 7,900원", psub:"", store:"크티", stage:"done", st:"✅ 판매중", ss:"", note:"12-02~03 등록"},
+  {ch:"ctee", title:"여행 회화 굿즈 4종", sub:"세트 + 워크북·플래시카드·Anki 낱개", url:"https://ctee.kr/item/store/121167", id:"121167 ~ 121170", price:"세트 9,900 · 낱개 4,900원", psub:"", store:"크티", stage:"done", st:"✅ 판매중", ss:"12-08 발행", note:"Anki 15.9MB · 사용안내 PDF 첨부"},
+  {ch:"ctee", title:"음원 유통 순서 가이드 평생 이용권", sub:"DistroKid 26단계·Ditto 10단계 실제 화면", url:"https://ctee.kr/item/store/122159", id:"item/122159", price:"9,900원", psub:"정가 12,900원 · 23% 할인", store:"크티", stage:"done", st:"✅ 판매중", ss:"앱 이용권", note:"무료 미리보기 + 평생 이용권 · v1.2.0 · 검은망고 카드 등록 문의분"},
+  {ch:"ctee", title:"미아 뮤직 · 영상 편집기 · 합본 이용권", sub:"평생 이용권 3종", url:"https://ctee.kr/item/store/118568", id:"118559 · 118567 · 118568", price:"14,900 / 19,900 / 29,900원", psub:"", store:"크티", stage:"done", st:"✅ 판매중", ss:"앱 이용권", note:"합본은 두 앱 코드 1개씩 발급"},
+  {ch:"ctee", title:"채널닥터 · 번역 앱 이용권", sub:"채널닥터 1·3개월 / 번역 라이트·프로 1·3개월", url:"https://ctee.kr/item/store/118349", id:"118349 · 118395", price:"7,900원~ · 4,900원~", psub:"", store:"크티", stage:"done", st:"✅ 판매중", ss:"앱 이용권", note:"주문번호 메일 오면 코드 즉시 발급(yessso6970@gmail.com)"},
+  {ch:"ctee", title:"독자 전용 이용권 4종 (책 QR)", sub:"미아 뮤직 · 영상 편집기 · 채널닥터 · 번역 프로", url:"https://ctee.kr/item/store/118543", id:"118543 · 118545 · 118547 · 118550", price:"9,900 / 14,900 / 4,900~ / 6,900~", psub:"", store:"크티", stage:"plan", st:"🔒 상점 미노출", ss:"시크릿 링크", note:"《AI 음악으로 달러 벌기》·《플리》 부록 QR로만 열림"},
+
+  /* ── 검로드 (Gumroad) ── */
+  {ch:"gum", title:"미루 1·2권 굿즈 6종", sub:"낱개·합본 (달러 결제)", url:"https://yesso.gumroad.com/l/miru-vol1-bundle", id:"miru-vol1-* · miru-vol2-*", price:"$3.90 ~ $6.90", psub:"", store:"검로드", stage:"done", st:"✅ 판매중", ss:"", note:"직접 링크 수수료 10%+$0.50 · 정산 매주 수요일"},
+  {ch:"gum", title:"미루 3권 굿즈 3종", sub:"합본 · 이모티콘 48종 · 색칠 5장면", url:"https://yesso.gumroad.com/", id:"pswder · jqgnwv · rfipp", price:"$3.90 ~ $6.90", psub:"", store:"검로드", stage:"done", st:"✅ 판매중", ss:"12-05 등록", note:"영문 제목·설명으로 게시"},
+  {ch:"gum", title:"이디엄 ①~④ 16종", sub:"권별 워크북·플래시카드·Anki·합본", url:"https://yesso.gumroad.com/", id:"idiom-vol1~4-*", price:"각 $3.90", psub:"합본 $7.90", store:"검로드", stage:"done", st:"✅ 판매중", ss:"Anki 덱 12-07 교체", note:"256개 표현 · 스틸컷 256장 렌더 검증 완료"},
+  {ch:"gum", title:"콩쥐팥쥐 굿즈 3종", sub:"워크북 · 색칠+스티커 · 합본", url:"https://yesso.gumroad.com/l/kongjwi-bundle", id:"kongjwi-workbook · kongjwi-coloring-stickers · kongjwi-bundle", price:"$3.90 ~ $6.90", psub:"", store:"검로드", stage:"done", st:"✅ 판매중", ss:"", note:"합본 $6.90"},
+  {ch:"gum", title:"여행 회화 4종", sub:"세트 + 워크북·플래시카드·Anki", url:"https://yesso.gumroad.com/l/travel64-bundle", id:"travel64-bundle · workbook · flashcards · anki", price:"낱개 $3.90", psub:"세트 $7.90", store:"검로드", stage:"done", st:"✅ 판매중", ss:"risk review", note:"Discover만 꺼진 상태 · 직접 링크 판매는 정상"},
+
+  /* ── 미아 AI 랩 앱 ── */
+  {ch:"app", title:"음원 유통 순서 가이드", sub:"mia-distribution-guide · v1.2.0", url:"https://mia-distribution-guide.vercel.app/", id:"mia-distribution-guide.vercel.app", price:"9,900원", psub:"무료 미리보기 있음", store:"미아 AI 랩", stage:"live", st:"🟢 운영중", ss:"12-11 공식 정책 전수 반영", note:"크티 122159 · YouTube OAC 기준·12-04 AI 정산 발표 반영"},
+  {ch:"app", title:"미아 뮤직 AI", sub:"mia-music · 가사·스타일 생성", url:"https://mia-music.vercel.app/", id:"mia-music.vercel.app", price:"14,900원", psub:"독자 9,900원 · 평생", store:"미아 AI 랩", stage:"live", st:"🟢 운영중", ss:"무료 가사 10회/일", note:"크티 118559 · 독자 전용 118543"},
+  {ch:"app", title:"영상 편집기", sub:"mia-ai-lab-music-video-generator · v58", url:"https://mia-ai-lab-music-video-generator.vercel.app/", id:"mia-ai-lab-music-video-generator.vercel.app", price:"19,900원", psub:"독자 14,900원 · 평생", store:"미아 AI 랩", stage:"live", st:"🟢 운영중", ss:"이중 자막·롱폼", note:"크티 118567 · 독자 전용 118545 · 렌더는 브라우저에서(원가 0)"},
+  {ch:"app", title:"미아 뮤직 + 영상 편집기 합본", sub:"두 앱 평생 이용권 묶음", url:"https://ctee.kr/item/store/118568", id:"item/118568", price:"29,900원", psub:"", store:"미아 AI 랩", stage:"done", st:"✅ 판매중", ss:"앱 이용권", note:"코드 2개 동시 발급 · 식스샵 miaailab.kr 연결"},
+  {ch:"app", title:"채널닥터", sub:"mia-channel-doctor · 유튜브 채널 진단", url:"https://mia-channel-doctor.vercel.app/", id:"mia-channel-doctor.vercel.app", price:"7,900원~", psub:"1개월 7,900 · 3개월 19,900", store:"미아 AI 랩", stage:"live", st:"🟢 운영중", ss:"유튜브 API 실데이터", note:"크티 118349 · API 원가 0원"},
+  {ch:"app", title:"미아 번역 워크스페이스", sub:"mia-translation-workspace1 · 유튜브 제목·설명 번역", url:"https://mia-translation-workspace1.vercel.app/", id:"mia-translation-workspace1.vercel.app", price:"4,900원~", psub:"라이트 4,900 · 프로 9,900~", store:"미아 AI 랩", stage:"live", st:"🟢 운영중", ss:"50개 언어", note:"크티 118395 · 독자 프로 118550"},
+  {ch:"app", title:"WAV 매니저", sub:"mia-wav-manager · Suno WAV 내보내기 자동화", url:"https://mia-wav-manager.vercel.app/", id:"mia-wav-manager.vercel.app", price:"39,000원", psub:"독자 29,000원", store:"미아 AI 랩", stage:"wait", st:"🟣 출시 준비", ss:"Windows 10/11 + Chrome 전용", note:"테스터 첫 실행 확인 → 크티 등록 · 비상업 Vercel 대신 Netlify로 주소 이전 필요"},
+  {ch:"app", title:"무료 도구 5종", sub:"마스터 랩 · 제목 메이커 · 썸네일 메이커 · 프롬프트 연구소 · 크리에이터 연구소", url:"https://mia-master-lab.vercel.app/", id:"mia-master-lab · mia-title-lab · mia-thumbnail-studio · mia-prompt-lab · miacreatornew", price:"무료", psub:"", store:"미아 AI 랩", stage:"live", st:"🟢 운영중", ss:"11개 주소 응답 확인", note:"프롬프트 연구소는 판매하지 않고 무료 유지(12-02 요금 카드 삭제)"},
+  {ch:"app", title:"검은망고 앱 8종", sub:"BlackMango 카드 무료 기본 등록", url:"https://mia-distribution-guide.vercel.app/", id:"8번째 추가 등록 문의", price:"무료", psub:"", store:"미아 AI 랩", stage:"wait", st:"🟣 회신 대기", ss:"7종 등록 완료", note:"8번째(음원 유통 가이드) 추가 등록 메일 12-11 11:37 발송 → 회신 오면 카드 공개 일정 확인"}
+];
+
+const CFG = {
+  paper: {
+    rows: PAPER, match: (r,f)=> f==="all" || (f==="plan" ? (r.stage==="plan"||r.stage==="concept"||r.stage==="wait"||r.stage==="review"||r.stage==="making") : r.stage===f),
+    filters: [["all","전체"],["done","납본완료"],["second","2차 납본대상"],["plan","심사·등록 대기"]],
+    fields: r=>[r.title,r.sub,r.isbn,r.price,r.store,r.sid,r.st,r.ss,r.note].join(" ")
+  },
+  ebook: {
+    rows: EBOOK, match: (r,f)=> f==="all" || (f==="plan" ? (r.stage==="plan"||r.stage==="concept"||r.stage==="making") : r.stage===f),
+    filters: [["all","전체"],["done","납본완료"],["need","납본필요"],["plan","심사·준비중"]],
+    fields: r=>[r.title,r.sub,r.isbn,r.price,r.store,r.sid,r.st,r.ss,r.note].join(" ")
+  },
+  kdp: {
+    rows: KDP, match: (r,f)=> f==="all" || (f==="incubating" ? (r.stage==="making"||r.stage==="concept") : r.stage===f),
+    filters: [["all","전체"],["live","Live"],["pub","출간 진행중"],["review","심사중"],["wait","업로드 대기"],["incubating","제작·기획중"]],
+    fields: r=>[r.title,r.fmt,r.id,r.price,r.st,r.note].join(" ")
+  },
+  postype: {
+    rows: MIX, unit:"개", empty:"조건에 맞는 상품이 없습니다.",
+    match: (r,f)=> f==="all" || r.ch===f,
+    filters: [["all","전체"],["post","포스타입"],["ctee","크티"],["gum","검로드"],["app","미아 AI 랩 앱"]],
+    fields: r=>[r.title,r.sub,r.id,r.price,r.psub,r.store,r.st,r.ss,r.note].join(" ")
+  }
+};
+const state = { paper:{f:"all",q:""}, ebook:{f:"all",q:""}, kdp:{f:"all",q:""}, postype:{f:"all",q:""} };
+
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* 교보(k) · 예스24(y) · 알라딘(a) 실제 판매 페이지 — 2026-12-11 12:40 전수 확인값 */
+const STORE_LABEL = {k:"교보", y:"예스24", a:"알라딘"};
+const STORES = {
+  paper: {
+    "붉은 산수유야":{y:"https://www.yes24.com/product/goods/202468825", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408422844"},
+    "미루와 빨간 사과":{y:"https://www.yes24.com/product/goods/202468675", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408425853"},
+    "아기 토끼와 놀아요":{y:"https://www.yes24.com/product/goods/203130354"},
+    "내 비서 피클":{y:"https://www.yes24.com/product/goods/203744937"},
+    "Gemini Educator 합격 바이블":{y:"https://www.yes24.com/product/goods/203744428"},
+    "왜 내 출판사를 내야 하는가?":{y:"https://www.yes24.com/product/goods/203130340", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409043921"},
+    "한국어 이디엄 64 ①":{y:"https://www.yes24.com/product/goods/203130358", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409014419"},
+    "한국어 이디엄 64 ②":{y:"https://www.yes24.com/product/goods/203130348", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409013994"},
+    "플리, 수익이 되다":{y:"https://www.yes24.com/product/goods/203130433"},
+    "하루 만에 내 홈페이지 만들기":{y:"https://www.yes24.com/product/goods/203744813"},
+    "AI 음악으로 달러 벌기":{y:"https://www.yes24.com/product/goods/203744580"},
+    "미루의 전래동화 ① 콩쥐팥쥐":{y:"https://www.yes24.com/product/goods/203743912"},
+    "한국어 이디엄 64 ③":{y:"https://www.yes24.com/product/goods/203744721"},
+    "한국어 이디엄 64 ④":{y:"https://www.yes24.com/product/goods/203744650"},
+    "무자본·무재고 디지털 굿즈로 수익 내기":{state:"유통 대기"},
+    "안녕, 나비와 보리!":{state:"심사중"},
+    "나비와 보리의 우리나라 여행":{state:"심사중"}
+  },
+  ebook: {
+    "붉은 산수유야":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013940701", y:"https://www.yes24.com/product/goods/203052427", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408249679"},
+    "미루와 빨간 사과":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013940702", y:"https://www.yes24.com/product/goods/203140804", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408249317"},
+    "아기 토끼와 놀아요":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013940711", y:"https://www.yes24.com/product/goods/203260625", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409029378"},
+    "내 비서 피클":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013936851", y:"https://www.yes24.com/product/goods/203772136", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409131173"},
+    "Gemini Educator 합격 바이블":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013884770", y:"https://www.yes24.com/product/goods/202797533", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408048031"},
+    "왜 내 출판사를 내야 하는가?":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013936850", y:"https://www.yes24.com/product/goods/203772124", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409131146"},
+    "한국어 이디엄 64 ①":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013936876", y:"https://www.yes24.com/product/goods/203763093", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409131918"},
+    "한국어 이디엄 64 ②":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013936888", y:"https://www.yes24.com/product/goods/203763407", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409131900"},
+    "플리, 수익이 되다":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013940706", y:"https://www.yes24.com/product/goods/203198212", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408599517"},
+    "하루 만에 내 홈페이지 만들기":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013940813", y:"https://www.yes24.com/product/goods/203931191", a:"https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=409224572"},
+    "AI 음악으로 달러 벌기":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013945881", y:"https://www.yes24.com/product/goods/204009971"},
+    "미루의 전래동화 ① 콩쥐팥쥐":{state:"유통 대기"},
+    "한국어 이디엄 64 ③":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013955202"},
+    "한국어 이디엄 64 ④":{k:"https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013955196"},
+    "무자본·무재고 디지털 굿즈로 수익 내기":{state:"유통 반영 대기"}
+  }
+};
+
+function storeHTML(tab, r){
+  const m = STORES[tab] && STORES[tab][r.title];
+  if(!m) return "";
+  if(m.state) return `<div class="sls"><span class="lb">서점</span><span class="slk pend">${esc(m.state)}</span></div>`;
+  const chips = ["k","y","a"].map(s => m[s]
+    ? `<a class="slk on ${s}" href="${m[s]}" target="_blank" rel="noopener noreferrer" title="${STORE_LABEL[s]} 판매중 — 새 창에서 열기">${STORE_LABEL[s]}</a>`
+    : `<span class="slk off" title="${STORE_LABEL[s]} 미등록">${STORE_LABEL[s]}</span>`);
+  return `<div class="sls"><span class="lb">서점</span>${chips.join("")}</div>`;
+}
+
+function rowHTML(tab,r,n){
+  const no = `<span class="no">${n}.</span>`;
+  if(tab==="kdp"){
+    return `<div class="row" role="row">
+      <div class="c-title" role="cell" data-label="도서"><b>${no}${esc(r.title)}</b></div>
+      <div class="c-store" role="cell" data-label="판본"><b>${esc(r.fmt)}</b></div>
+      <div class="c-isbn" role="cell" data-label="ASIN / ISBN">${esc(r.id)}</div>
+      <div class="c-price" role="cell" data-label="정가">${esc(r.price)}${r.psub?`<span class="s">${esc(r.psub)}</span>`:""}</div>
+      <div class="c-status" role="cell" data-label="상태"><span class="badge b-${r.stage}">${esc(r.st)}</span></div>
+      <div class="c-note" role="cell" data-label="비고">${esc(r.note)}</div>
+    </div>`;
+  }
+  if(tab==="postype"){
+    const link = r.url
+      ? `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.id)}</a>`
+      : esc(r.id);
+    return `<div class="row" role="row">
+      <div class="c-title" role="cell" data-label="상품"><b>${no}${esc(r.title)}</b><span class="s">${esc(r.sub)}</span></div>
+      <div class="c-isbn" role="cell" data-label="링크 · 번호">${link}</div>
+      <div class="c-price" role="cell" data-label="가격">${esc(r.price)}${r.psub?`<span class="s">${esc(r.psub)}</span>`:""}</div>
+      <div class="c-store" role="cell" data-label="판매처"><b>${esc(r.store)}</b></div>
+      <div class="c-status" role="cell" data-label="상태"><span class="badge b-${r.stage}">${esc(r.st)}</span>${r.ss?`<span class="s">${esc(r.ss)}</span>`:""}</div>
+      <div class="c-note" role="cell" data-label="비고">${esc(r.note)}</div>
+    </div>`;
+  }
+  return `<div class="row" role="row">
+    <div class="c-title" role="cell"><b>${no}${esc(r.title)}</b><span class="s">${esc(r.sub)}</span>${storeHTML(tab,r)}</div>
+    <div class="c-isbn" role="cell" data-label="ISBN">${esc(r.isbn)}</div>
+    <div class="c-price" role="cell" data-label="정가">${esc(r.price)}${r.psub?`<span class="s">${esc(r.psub)}</span>`:""}</div>
+    <div class="c-store" role="cell" data-label="판매처"><b>${esc(r.store)}</b><span class="s">${esc(r.sid)}</span></div>
+    <div class="c-status" role="cell" data-label="납본 상태"><span class="badge b-${r.stage}">${esc(r.st)}</span><span class="s">${esc(r.ss)}</span></div>
+    <div class="c-note" role="cell" data-label="다음 할 일">${esc(r.note)}</div>
+  </div>`;
+}
+
+function render(tab){
+  const cfg = CFG[tab], st = state[tab];
+  const q = st.q.trim().toLowerCase();
+  const rows = cfg.rows.map((r,i)=>({r, n:i+1})).filter(o => cfg.match(o.r,st.f) && (!q || cfg.fields(o.r).toLowerCase().includes(q)));
+  const box = document.getElementById("rows-"+tab);
+  box.innerHTML = rows.length ? rows.map(o=>rowHTML(tab,o.r,o.n)).join("")
+    : `<div class="empty">${cfg.empty || "조건에 맞는 책이 없습니다."}</div>`;
+  const total = cfg.rows.length;
+  const unit = cfg.unit || "권";
+  document.getElementById("count-"+tab).innerHTML =
+    `<b>${rows.length}</b>${unit} 표시 / 전체 ${total}${unit}` + (st.f!=="all"||q? " · 필터 적용 중":"");
+  [...document.querySelectorAll(`#chips-${tab} .chip`)].forEach(c=>{
+    const f=c.dataset.f;
+    const n = f==="all" ? total : cfg.rows.filter(r=>cfg.match(r,f)).length;
+    c.querySelector(".n").textContent = n;
+    c.classList.toggle("on", f===st.f);
+    c.setAttribute("aria-pressed", f===st.f ? "true":"false");
+  });
+}
+
+function buildChips(tab){
+  const wrap = document.getElementById("chips-"+tab);
+  wrap.innerHTML = CFG[tab].filters.map(([f,label])=>`<button class="chip" type="button" data-f="${f}" aria-pressed="false">${label}<span class="n"></span></button>`).join("");
+  wrap.addEventListener("click", e=>{
+    const b = e.target.closest(".chip"); if(!b) return;
+    state[tab].f = b.dataset.f; render(tab);
+  });
+}
+
+function summary(){
+  const p = PAPER, e = EBOOK, k = KDP;
+  const c = (arr,s)=>arr.filter(r=>r.stage===s).length;
+  const korean = new Set([...PAPER, ...EBOOK].map(r=>r.title)).size;
+  const kdpTitles = new Set(KDP.map(r=>r.title)).size;
+  document.getElementById("sum-total").innerHTML = (korean + kdpTitles) + "<span>종</span>";
+  document.getElementById("sum-total-d").innerHTML = `국내 <b>${korean}</b> · 아마존 <b>${kdpTitles}</b>`;
+  document.getElementById("sum-paper").textContent = c(p,"done") + " / " + p.length;
+  document.getElementById("sum-paper-d").innerHTML = `완료 <b>${c(p,"done")}</b> · 2차 대상 <b>${c(p,"second")}</b> · 심사중 <b>${c(p,"review")}</b> · 등록 대기 <b>${c(p,"wait")}</b> · 제작·기획 <b>${c(p,"making")}</b> · 미출간 <b>${c(p,"plan")+c(p,"concept")}</b>`;
+  document.getElementById("sum-ebook").textContent = c(e,"done") + " / " + e.length;
+  document.getElementById("sum-ebook-d").innerHTML = `완료 <b>${c(e,"done")}</b> · 미납본 <b>${c(e,"need")}</b> · 미출간 <b>${c(e,"plan")+c(e,"concept")}</b>` + (c(e,"making") ? ` · 제작·기획 <b>${c(e,"making")}</b>` : "");
+  document.getElementById("sum-kdp").innerHTML = k.length + "<span>상품</span>";
+  document.getElementById("sum-kdp-d").innerHTML = `Live <b>${c(k,"live")}</b> · 출간중 <b>${c(k,"pub")}</b> · 심사 <b>${c(k,"review")}</b> · 대기 <b>${c(k,"wait")}</b> · 제작·기획 <b>${c(k,"making")+c(k,"concept")}</b>`;
+  document.getElementById("sum-mix").innerHTML = MIX.length + "<span>항목</span>";
+  document.getElementById("sum-mix-d").innerHTML = `포스타입 <b>22</b>편 · 크티 <b>42</b> · 검로드 <b>32</b> · 앱 <b>9</b>`;
+}
+
+function showTab(tab){
+  ["paper","ebook","kdp","postype"].forEach(t=>{
+    const on = t===tab;
+    document.getElementById("tab-"+t).setAttribute("aria-selected", on?"true":"false");
+    document.getElementById("panel-"+t).classList.toggle("on", on);
+  });
+  try{ localStorage.setItem("miaStatusTab", tab); }catch(_){}
+  render(tab);
+}
+
+document.querySelectorAll(".tab").forEach(b=>{
+  b.addEventListener("click", ()=>showTab(b.dataset.tab));
+});
+["paper","ebook","kdp","postype"].forEach(tab=>{
+  buildChips(tab);
+  const input = document.getElementById("q-"+tab);
+  input.addEventListener("input", ()=>{ state[tab].q = input.value; render(tab); });
+});
+document.querySelectorAll("[data-clear]").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    const id = b.dataset.clear, input = document.getElementById(id);
+    input.value = ""; const tab = id.replace("q-",""); state[tab].q = ""; render(tab); input.focus();
+  });
+});
+
+summary();
+let start = "paper";
+try{ const saved = localStorage.getItem("miaStatusTab"); if(saved && CFG[saved]) start = saved; }catch(_){}
+const hash = (location.hash||"").replace("#","");
+if(CFG[hash]) start = hash;
+showTab(start);
+window.addEventListener("hashchange", ()=>{
+  const h = (location.hash||"").replace("#","");
+  if(CFG[h]) showTab(h);
+});
+
+/* ── 설치형 앱(PWA) ── */
+(function(){
+  const card = document.getElementById("install");
+  const btn = document.getElementById("install-btn");
+  const hide = document.getElementById("install-hide");
+  const tip = document.getElementById("install-tip");
+  let promptEvent = null;
+  const standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  let hidden = false;
+  try{ hidden = localStorage.getItem("miaInstallHidden") === "1"; }catch(_){}
+  if(!standalone && !hidden) card.hidden = false;
+
+  window.addEventListener("beforeinstallprompt", (e)=>{
+    e.preventDefault(); promptEvent = e;
+    btn.textContent = "앱으로 설치";
+    if(!standalone && !hidden) card.hidden = false;
+  });
+  window.addEventListener("appinstalled", ()=>{
+    card.hidden = true; tip.hidden = true; promptEvent = null;
+    try{ localStorage.setItem("miaInstallHidden", "1"); }catch(_){}
+  });
+
+  btn.addEventListener("click", async ()=>{
+    if(promptEvent){
+      promptEvent.prompt();
+      try{ await promptEvent.userChoice; }catch(_){}
+      promptEvent = null;
+      return;
+    }
+    tip.hidden = !tip.hidden;
+  });
+  hide.addEventListener("click", ()=>{
+    card.hidden = true; tip.hidden = true;
+    try{ localStorage.setItem("miaInstallHidden", "1"); }catch(_){}
+  });
+})();
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load", ()=>{
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
