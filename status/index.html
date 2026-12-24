@@ -80,7 +80,7 @@ main{max-width:1180px; margin:0 auto; padding:22px 18px 12px}
 .install-tip b{color:var(--navy)}
 
 /* 탭 */
-nav.tabs{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; background:#F1EADD; border:1px solid var(--line); border-radius:16px; padding:6px; margin-bottom:16px}
+nav.tabs{display:grid; grid-template-columns:repeat(5,1fr); gap:8px; background:#F1EADD; border:1px solid var(--line); border-radius:16px; padding:6px; margin-bottom:16px}
 .tab{
   appearance:none; border:0; background:transparent; color:var(--navy); cursor:pointer;
   font:inherit; font-size:14px; font-weight:800; letter-spacing:-.01em;
@@ -188,6 +188,82 @@ a.slk:hover{filter:brightness(.96); text-decoration:underline}
 .legend{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:-4px 0 12px; font-size:11.5px; color:var(--muted)}
 .legend .slk{font-size:10.5px}
 
+/* 5. 매출·수익 (암호화) */
+.sales-lock{background:#fff; border:1px solid var(--line); border-radius:16px; padding:26px 20px; text-align:center; box-shadow:var(--shadow); max-width:540px; margin:4px auto 14px}
+.sales-lock[hidden]{display:none}
+.sales-lock .lock-ic{font-size:34px; line-height:1}
+.sales-lock h3{margin:8px 0 6px; font-size:17px; color:var(--navy); letter-spacing:-.01em}
+.sales-lock p{margin:0 auto 16px; max-width:420px; font-size:12.5px; color:var(--muted); line-height:1.75; word-break:keep-all}
+#sales-form{display:flex; gap:8px; justify-content:center; align-items:center; flex-wrap:wrap}
+#sales-pin{width:150px; font:inherit; font-size:20px; font-weight:800; letter-spacing:.35em; text-align:center; padding:8px 6px 8px 13px; min-height:46px; border:1px solid var(--line); border-radius:11px; background:#fff; color:var(--navy)}
+#sales-pin:focus{outline:2px solid #D9C7A6; border-color:var(--gold)}
+#sales-pin::placeholder{letter-spacing:.12em; font-size:16px; color:#B9B2A5}
+#sales-unlock{appearance:none; font:inherit; font-size:14px; font-weight:800; cursor:pointer; background:var(--navy); color:#fff; border:0; border-radius:11px; padding:11px 17px; min-height:46px}
+#sales-unlock:hover{background:#2C4054}
+#sales-unlock[disabled]{opacity:.6; cursor:default}
+.sales-err{margin:12px auto 0; max-width:420px; font-size:12.5px; font-weight:700; color:#A33224; background:#FBE7E4; border:1px solid #F2C7C0; border-radius:10px; padding:8px 12px}
+.sales-err[hidden]{display:none}
+.sales-bar{display:flex; justify-content:space-between; align-items:center; gap:10px; margin:0 2px 10px; font-size:11.5px; color:var(--muted)}
+.sales-bar .sales-upd b{color:var(--navy)}
+.sales-lockbtn{appearance:none; font:inherit; font-size:12px; font-weight:800; cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--navy); border-radius:10px; padding:7px 12px; min-height:36px; white-space:nowrap}
+.sales-lockbtn:hover{background:#F7F1E6}
+.sales-summary{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:14px}
+.sales-summary .scard .v{font-size:22px}
+.sales-ctrl{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px}
+.seg{display:inline-flex; background:#F1EADD; border:1px solid var(--line); border-radius:12px; padding:4px; gap:4px}
+.segbtn{appearance:none; border:0; background:transparent; font:inherit; font-size:13px; font-weight:800; color:var(--navy); padding:8px 14px; border-radius:9px; cursor:pointer; min-height:38px; white-space:nowrap}
+.segbtn.on{background:var(--navy); color:#fff; box-shadow:0 2px 6px rgba(30,44,58,.16)}
+.segbtn:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+.sales-months{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+.sales-months[hidden]{display:none}
+.sales-months .lbl{font-size:11px; font-weight:800; color:var(--gold); letter-spacing:.04em; margin-right:2px}
+.sales-months .chip{font-variant-numeric:tabular-nums}
+.sales-ch{display:grid; grid-template-columns:1fr; gap:12px}
+.chcard{background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 16px; box-shadow:var(--shadow)}
+.chhead{display:flex; align-items:flex-start; justify-content:space-between; gap:8px 12px; flex-wrap:wrap}
+.chhead .nm{font-size:15px; font-weight:800; letter-spacing:-.01em; color:var(--navy); word-break:keep-all; line-height:1.45}
+.chhead .nm .num{color:var(--gold); margin-right:5px}
+.chhead .nm .sub{display:block; font-size:11.5px; font-weight:600; color:var(--muted); margin-top:2px; word-break:keep-all}
+.chbadge{flex:0 0 auto; display:inline-block; font-size:11.5px; font-weight:800; padding:3px 10px; border-radius:999px; background:#F1EADD; color:#7A5A26; white-space:nowrap; letter-spacing:-.01em}
+.chstats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px 14px; margin-top:11px; padding-top:11px; border-top:1px solid #F0E9DC}
+.chstats.two{grid-template-columns:repeat(2,1fr)}
+.chstats .stat{min-width:0}
+.chstats .k{font-size:10.5px; font-weight:800; letter-spacing:.05em; color:var(--gold); word-break:keep-all}
+.chstats .v{font-size:19px; font-weight:800; letter-spacing:-.02em; color:var(--navy); line-height:1.3; font-variant-numeric:tabular-nums; word-break:keep-all}
+.chstats .s{font-size:11px; color:var(--muted); margin-top:2px; line-height:1.55; word-break:keep-all}
+.chitems{list-style:none; margin:10px 0 0; padding:0; border-top:1px dashed #E9DFCC}
+.chitems li{padding:7px 0; border-bottom:1px dashed #EFE6D6; font-size:12.5px; color:#3C4048}
+.chitems li:last-child{border-bottom:0; padding-bottom:0}
+.chitems .it{display:flex; justify-content:space-between; align-items:baseline; gap:6px 12px; flex-wrap:wrap}
+.chitems .it-t{font-weight:700; color:var(--navy); word-break:keep-all}
+.chitems .it-t em{font-style:normal; font-weight:700; font-size:11px; color:var(--muted); margin-left:4px}
+.chitems .it-v{font-weight:800; color:#2B3440; white-space:nowrap; font-variant-numeric:tabular-nums}
+.chitems .it-n{font-size:11px; color:var(--muted); margin-top:2px}
+.chitems .it-empty{color:var(--muted); font-size:12px}
+.chnotes{margin:9px 0 0; padding-left:16px; font-size:11.5px; color:var(--muted); line-height:1.7; word-break:keep-all}
+.sales-other{background:#FFFDF7; border:1px solid #EFE2C8; border-radius:14px; padding:12px 15px; margin-top:12px}
+.sales-other h4{margin:0 0 6px; font-size:12px; font-weight:800; letter-spacing:.03em; color:var(--gold)}
+.sales-other .oline{display:flex; justify-content:space-between; gap:6px 12px; flex-wrap:wrap; font-size:12.5px; color:#3C4048}
+.sales-other .oline b{color:var(--navy); font-weight:800}
+.sales-other .oline .m{color:var(--muted); font-size:11px; font-weight:700; margin-left:5px}
+.sales-note{font-size:11px; color:#9C9488; line-height:1.7; margin:12px 2px 0; word-break:keep-all}
+.admin-tool{margin-top:16px; border:1px dashed var(--line); border-radius:12px; padding:9px 13px; background:#FFFDF8}
+.admin-tool summary{cursor:pointer; font-size:11.5px; font-weight:800; color:var(--muted); letter-spacing:.01em; min-height:24px; line-height:1.6}
+.admin-tool .at-inner{margin-top:8px; display:flex; flex-direction:column; gap:7px}
+.admin-tool .at-row{display:flex; gap:7px; align-items:center; flex-wrap:wrap; font-size:11.5px; color:var(--muted)}
+.admin-tool textarea{width:100%; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11.5px; line-height:1.5; border:1px solid var(--line); border-radius:9px; padding:8px 10px; background:#fff; color:var(--ink); resize:vertical}
+.admin-tool input[type="password"]{width:120px; font:inherit; font-size:14px; letter-spacing:.2em; padding:6px 8px; min-height:38px; border:1px solid var(--line); border-radius:9px; background:#fff; color:var(--navy)}
+.admin-tool button{appearance:none; font:inherit; font-size:12.5px; font-weight:800; cursor:pointer; background:var(--navy); color:#fff; border:0; border-radius:9px; padding:8px 13px; min-height:38px}
+.admin-tool .at-msg{font-size:11.5px; color:var(--muted)}
+.admin-tool pre{margin:0; max-height:180px; overflow:auto; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11px; line-height:1.5; background:#F7F3EA; border:1px solid var(--line); border-radius:9px; padding:8px 10px; white-space:pre-wrap; word-break:break-all}
+.admin-tool pre[hidden]{display:none}
+.admin-tool input[type="file"]{max-width:100%; font-size:11.5px}
+
+@media (min-width:761px) and (max-width:900px){
+  nav.tabs{gap:5px}
+  .tab{font-size:12px; padding:10px 2px; letter-spacing:-.02em}
+  .tab .num{margin-right:2px}
+}
 @media (max-width:960px){
   .summary{grid-template-columns:repeat(2,1fr)}
   .grid-paper .lhead,.grid-paper .row,
@@ -211,6 +287,17 @@ a.slk:hover{filter:brightness(.96); text-decoration:underline}
   .install #install-btn{flex:1 1 100%; width:100%; margin-top:2px}
   .install .hide{position:absolute; top:5px; right:5px; padding:6px 8px}
   nav.tabs{grid-template-columns:repeat(2,1fr); gap:4px; padding:5px; border-radius:14px}
+  nav.tabs .tab:last-child:nth-child(odd){grid-column:1 / -1}
+  .sales-summary{grid-template-columns:1fr; gap:9px}
+  .sales-summary .scard .v{font-size:20px}
+  .sales-ctrl{flex-direction:column; align-items:stretch}
+  .seg{display:flex; width:100%}
+  .segbtn{flex:1}
+  .chcard{padding:13px}
+  .chstats{grid-template-columns:repeat(2,1fr); gap:9px 12px}
+  .chstats .stat:nth-child(3){grid-column:1 / -1}
+  .chstats .v{font-size:17px}
+  .sales-lock{padding:22px 15px}
   .tab{font-size:12.5px; padding:10px 3px}
   .tab .num{display:block; margin:0 0 1px}
   .phead h2{font-size:17px}
@@ -245,7 +332,7 @@ a.slk:hover{filter:brightness(.96); text-decoration:underline}
   <div class="inner">
     <div class="brand">MIA BOOKS<small>도서출판 미아북스</small></div>
     <h1>납본 · 출간 관리</h1>
-    <div class="stamp">내부 관리용 · 검색 비노출<br>종이책 ｜ 전자책 ｜ 아마존 KDP ｜ 포스타입·굿즈·앱</div>
+    <div class="stamp">내부 관리용 · 검색 비노출<br>종이책 ｜ 전자책 ｜ 아마존 KDP ｜ 포스타입·굿즈·앱 ｜ 매출·수익</div>
   </div>
 </header>
 
@@ -298,6 +385,7 @@ a.slk:hover{filter:brightness(.96); text-decoration:underline}
     <button class="tab" role="tab" id="tab-ebook" data-tab="ebook" aria-controls="panel-ebook" aria-selected="false"><span class="num">2.</span>📱 전자책</button>
     <button class="tab" role="tab" id="tab-kdp" data-tab="kdp" aria-controls="panel-kdp" aria-selected="false"><span class="num">3.</span>🌍 아마존 KDP</button>
     <button class="tab" role="tab" id="tab-postype" data-tab="postype" aria-controls="panel-postype" aria-selected="false"><span class="num">4.</span>✨ 포스타입·굿즈·앱</button>
+    <button class="tab" role="tab" id="tab-sales" data-tab="sales" aria-controls="panel-sales" aria-selected="false"><span class="num">5.</span>💰 매출·수익</button>
   </nav>
 
   <!-- 1. 종이책 -->
@@ -408,10 +496,60 @@ a.slk:hover{filter:brightness(.96); text-decoration:underline}
     </div>
     <p class="count" id="count-postype"></p>
   </section>
+  <!-- 5. 매출·수익 -->
+  <section class="panel" id="panel-sales" role="tabpanel" aria-labelledby="tab-sales">
+    <div class="phead">
+      <h2>5. 💰 매출·수익</h2>
+      <p class="desc">국내 종이책·국내 전자책·아마존 KDP(Kindle·Paperback·KENP) <b>5개 채널</b>의 판매·인세 현황입니다. 매출 데이터는 <b>4자리 비밀번호로 암호화(AES-256-GCM)</b>되어 있어 잠금을 풀어야 표시되고, 푼 상태는 <b>이 탭(세션)에서만</b> 유지됩니다.</p>
+    </div>
+
+    <div class="sales-lock" id="sales-lock">
+      <div class="lock-ic" aria-hidden="true">🔒</div>
+      <h3>매출·수익 데이터 잠금</h3>
+      <p>4자리 비밀번호를 입력하면 이 화면에서 복호화해 보여 줍니다.<br>탭을 닫거나 <b>잠그기</b>를 누르면 바로 다시 잠깁니다.</p>
+      <form id="sales-form" autocomplete="off">
+        <input id="sales-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="4자리 비밀번호" placeholder="••••">
+        <button type="submit" id="sales-unlock">🔓 잠금 해제</button>
+      </form>
+      <div class="sales-err" id="sales-err" role="alert" hidden></div>
+    </div>
+
+    <div id="sales-view" hidden>
+      <div class="sales-bar">
+        <span class="sales-upd" id="sales-upd"></span>
+        <button type="button" class="sales-lockbtn" id="sales-lockbtn">🔒 잠그기</button>
+      </div>
+      <div class="sales-summary" id="sales-summary"></div>
+      <div class="sales-ctrl">
+        <div class="seg" role="group" aria-label="보기 전환">
+          <button type="button" class="segbtn on" id="sales-mode-total" data-mode="total" aria-pressed="true">총 누적</button>
+          <button type="button" class="segbtn" id="sales-mode-month" data-mode="month" aria-pressed="false">월별 리스트</button>
+        </div>
+        <div class="sales-months" id="sales-months" role="group" aria-label="월 선택" hidden></div>
+      </div>
+      <div class="sales-ch" id="sales-channels"></div>
+      <div class="sales-other" id="sales-other"></div>
+      <p class="sales-note">※ 예상 인세는 단순 계산 추정치로 실제 정산 금액과 다를 수 있습니다. 매출 데이터는 암호문 상태로만 저장되며, 브라우저 안에서만 복호화해 표시합니다.</p>
+    </div>
+
+    <details class="admin-tool" id="sales-admin">
+      <summary>관리자용 · 새 달 데이터를 암호문(sales.enc.json)으로 만들기</summary>
+      <div class="at-inner">
+        <div class="at-row"><input type="file" id="at-file" accept=".json,application/json"><span>JSON 파일을 고르면 아래에 채워집니다(또는 직접 붙여넣기).</span></div>
+        <textarea id="at-in" rows="5" spellcheck="false" placeholder='{"version":1,"updatedAt":"...","months":[...],"...":...}'></textarea>
+        <div class="at-row">
+          <input id="at-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="암호화 비밀번호" placeholder="4자리 비밀번호">
+          <button type="button" id="at-go">🔐 암호문 만들기</button>
+        </div>
+        <div class="at-msg" id="at-msg">암호문은 화면에만 표시됩니다. 이 도구는 아무것도 서버로 보내지 않습니다.</div>
+        <pre id="at-out" hidden></pre>
+      </div>
+    </details>
+  </section>
 </main>
 
 <footer>
-  <div class="upd">마지막 업데이트: 2026-12-22 08:19 KST</div>
+  <div class="upd">마지막 업데이트: 2026-12-24 11:05 KST · 5번 매출·수익 탭 추가</div>
   <div>3대 서점(교보·예스24·알라딘) 배지는 2026-12-11 12:40 ISBN·저자(유서진)로 직접 검색해 상품페이지와 구매버튼까지 확인한 값입니다. 회색 배지는 그 서점에 아직 등록되지 않았다는 뜻입니다. 2026-12-20 추가: 《무자본·무재고 디지털 굿즈로 수익 내기》 전자책은 교보문고 E000013981872 · 예스24 206594313 상품페이지(제목·유서진·12,000원)를 직접 열어 확인한 뒤 연결했습니다.</div>
   <div>도서출판 미아북스 · 납본·출간 내부 관리 페이지 (검색엔진 비노출)</div>
   <div>정가는 2026-12-10 05:40 부크크 작가서재·유페이퍼 관리자·KDP 책장 화면에서 1권씩 대조한 값이고, 《나비와 보리》 1·2권은 12-11 부크크 심사요청(A4 86쪽 · 18,000원), 3권은 12-16 ISBN 완료(979-11-23292-00-7 · 부가기호 77810 · 18,000원 · 발행일 12-24) 후 12-17 공식 바코드 반영 확정본을 드라이브에 올렸습니다(부크크 등록 전). 2026-12-11 변동: 《나비와 보리》 1·2권 ISBN 완료(979-11-223749-8-8 / -9-5 · 부가기호 77810 · 발행일 12-17) 후 부크크 등록·심사요청(727595 / 727607) 제출, 《무자본·무재고 디지털 굿즈로 수익 내기》 유페이퍼 전자책(12,000원 · 1233782) 승인·판매 개시, 《내일의 이별이 들려》 포스타입 3화 공개 + 4~30화(12-11~2027-01-06 매일 20:00 · 회차 500P) 예약 완료. 종이책은 1차 10종이 12-09 등기 발송분이고 2차 5종은 12-19 국립중앙도서관 일괄납본신청 접수(납본신청)·발송 대기이며, <b>전자책은 2026-12-19 대한출판문화협회 납본현황 실조회 기준 총 18건 · 접수대기 16 · 접수완료 2(미납본 0건)</b>입니다. KDP 상태는 <b>2026-12-13 12:44 KDP 책장 직접 조회값</b>입니다(《Korean Slang 64》 Vol.2 Kindle B0HTKCSRYV $9.99 <b>Live</b> · Vol.1 Kindle B0HVBYMRGT $9.99·종이책 B0HVHYR2VG $16.99 Live · 《Cozy Korea》 Vol.1 종이책 B0HVWYC4S7 $9.99 <b>Live</b>(ISBN 979-8-15167-217-7 · 《Stories, Culture & Coloring》 88쪽 8.5×8.5in) · Vol.2 종이책 B0HVWWX3XD $9.99 <b>Live</b>(ISBN 979-8-15168-134-6 · 《Landmarks, Traditions & Coloring》 88쪽 8.5×8.5in) — 두 종이책 모두 출간 직후라 아마존이 재고 표시까지 최대 3일 걸린다고 안내). 《Cozy Korea》 1~3권은 12-10 내지 88쪽·펼침표지 17.4482×8.75in·책등 0.1982in·책등 글자 여유 0.0625in·본문 QR 40/40을 실측 확인했고, KDP 주간 생성 한도(포맷별 주 2권 · 일요일 09:00 KST 초기화)로 3권을 한 주에 올릴 수 없어 12-13 이후 2권 + 다음 주 1권으로 나눠 올렸고, 12-20 09:12~10:38 KST에 《Cozy Korea》 Vol.3·《Korean Slang 64 Vol.2》 종이책 2종을 제출(In review)했습니다. <b>2026-12-15 17:39~17:42 유페이퍼 전자책 3권 승인완료</b>: 《무자본·무재고 디지털 굿즈로 수익 내기》 1233782 · 《미아 쌤의 4060 왕초보 AI·디지털 용어 100》 1235454 · 《미아 쌤의 4060 스마트폰·AI 실전 따라 하기 50》 1235455 — 각 12,000원, 세 권 모두 출협 전자책 납본 대상입니다. <b>2026-12-13 추가</b>: 《아마존 KDP, 내 책으로 달러 벌기》(12-13 기준 A5 136쪽·전자책 138쪽 → 이후 수정본4로 142·150쪽), 《황실의 계약서를 고치는 여자》 웹툰 단행본(A5 편집본·전자책 7분할본 — 종이책 없이 전자책 전용으로 확정), 저학년 동화 3편(《보글보글, 수요일 지우개 세탁소》·《휙휙, 우주 3번 줄넘기》는 미아북스 자체 출간 예정, 《웅웅, 주머니 속 작은 북》은 달리 공모전(12-31 마감) 출품 확정), 《미루와 빨간 사과》·《아기 토끼와 놀아요》 1·2권 영어–한국어·독일어–한국어판 4권(정가 $16.99·€16.99 확정 · 12-13 KDP 필수 3건 + 장면 삽화 폭 통일 완료 → 종이책 주 2권 한도로 순차 등록 예정)을 목록에 넣었습니다. 또 <b>시니어 힐링 컬러링북 3종</b>(《마음이 쉬어가는 사계절 꽃과 시》·《복과 길운이 깃드는 우리 민화》·《뇌가 젊어지는 정겨운 옛 추억》)을 종이책(부크크 · A4 컬러 64쪽 · 16,800원 · 5차 발행자번호 신청 예정)·전자책(인쇄용 PDF · 정가 미정)·아마존 영문판(Paperback · 제작·기획)에 각각 넣었습니다. <b>2026-12-13 웹툰 방침</b>: 앞으로 웹툰은 전부 전자책 전용으로 내기로 확정해 《내일의 이별이 들려》·《황실의 계약서를 고치는 여자》·《파혼 다음 날, 라이벌과 계약했다》를 종이책 탭에서 빼고 전자책 탭에만 두었습니다(종이책 납본 대상 아님). <b>2026-12-14 확인</b>: 《파혼 다음 날, 라이벌과 계약했다》는 <b>전 36화 예정</b>으로 아직 완결이 아닙니다(12-13 30화까지 파일 완성 · 31~36화 남음). 12-13 아침에 보낸 30화 완결 안내는 이 36화 기준으로 정정했습니다. <b>2026-12-15 반영</b>: ①《시니어 큰글씨 컬러링북》 01·02·03 제목·정가 18,000원·"5차 발행자번호 발급 완료 → ISBN 신청 대기"로 정리 ②아마존 KDP 컬러링북을 영문 3권(Book 1~3)·독문 2권(Band 1~2)으로 교체(8.5×11in · 72쪽 스탠다드 컬러로 개편 중 · $9.99/€9.99 예정) ③독일어판 《64 Koreanische Redewendungen (Band 1)》 추가(내지 136쪽 · 오디오 64개 웹 플레이어 배포) ④《아마존 KDP, 내 책으로 달러 벌기》 완본 수정본4(A5 142쪽 인쇄용 / 150쪽 전자책) ⑤《파혼 다음 날, 라이벌과 계약했다》 1~36화 A5 통합 검토본(224쪽) 완성 ⑥유페이퍼 12-14 상용화 — 《콩쥐팥쥐》 교보, 《한국어 이디엄 64 ③》 외 1권(④) 예스24·알라딘, 《AI 음악으로 달러 벌기》 알라딘 판매 개시. <b>오디오북 복구</b>: 12-14 웹 UI 커밋(9a9b8a8)에서 지워진 상태 페이지·cozykorea 1·2·3권 플레이어와 idiom-de-1을 모두 되살려 404 0건으로 확인. <b>12-15 슬랭툰</b>: 드라이브 「미아북스｜지우와 민재의 한국어 슬랭툰 64편」 폴더의 검수보고서(12-15)를 확인해 《지우와 민재의 한국어 슬랭툰 64편》(가제)을 전자책 목록에 추가 — 인스타툰 64편 320장·표지 JPG(1600×2560)·검수보고서 완성, 전자책 PDF 조판 전이라 정가·ISBN 신청 전입니다. <b>12-16 반영</b>: ①《코리안 슬랭툰》 1·2권 — 국내 유페이퍼 전자책 제외·아마존 KDP 전용(영문·독문+오디오) 확정 → 전자책 목록에서 빼고 KDP에 1·2권(기획·준비) 추가 ②《아마존 KDP, 내 책으로 달러 벌기》 새 파란 펼침표지 확정 → 종이책 142쪽·전자책 150쪽 ISBN 2건 신청 중 ③《K-드라마처럼 말해요, 한국 여행 회화》 유페이퍼 판매신청 진행 중(12,000원) · 아마존 영문판 Live 유지 + 12-10 검수 수정분 업데이트 진행 중 · 독일어판 12-21 착수 예정 추가 ④《미루 스토리타임》 1·2권 영·독일어판 4종 300dpi 전수 통과·풀블리드 표지 완료 → KDP 업로드 대기(준비 완료) ⑤4060 두 권 유페이퍼 승인완료(1235454·1235455·12,000원) 반영 확인. <b>12-18 반영</b>: 《아마존 KDP, 내 책으로 달러 벌기》 <b>ISBN 2건 완료</b>(종이책 979-11-23292-01-4 · 전자책 979-11-23292-02-1 · 부가기호 13320/15320 · 2026-12-24 발행) → 12-18 공식 바코드 PDF 수령(EAN-13 9791123292014 판독 일치)·연관 ISBN 양방향 정정신청 2건(접수 31·32)·판권지 ISBN·발행일(2026년 12월 24일 초판 1쇄) 교체·확정본(인쇄용 142쪽 2.07MB · 전자책 150쪽 2.38MB)·바코드 반영 펼침표지(310.471×216.35mm · 책등 8.121mm) 빌드 완료. 등록은 종이책 1월 부크크 한도, 전자책 유페이퍼 순서입니다. <b>2026-12-18~20 반영</b>: ①《K-드라마처럼 말해요, 한국 여행 회화》 유페이퍼 12-17 08:54 승인(1235778) · 《아마존 KDP, 내 책으로 달러 벌기》 유페이퍼 12-18 등록·판매신청(1236366 · 12,000원 · 승인 대기). ②출협 전자책 12-19 4종 추가 접수 → 총 18건(접수대기 16 · 접수완료 2 · 미납본 0). ③종이책 2차 5종 12-19 국립중앙도서관 일괄납본신청 접수(납본신청) · 납본서·보상청구서 92,000원 · 계산서 12-19자 준비 · 발송 대기(납본처: 국립중앙도서관 국가자료납본센터). ④KDP 12-20 종이책 2종 제출(In review): Cozy Korea Vol.3 979-8-15439-131-0 $9.99 · Korean Slang 64 Vol.2 979-8-15443-552-6 $16.99. ⑤《미루》 영·독판 4종은 볼로냐·런던 도서전 결과 확인 전까지 등록 보류(12-20 결정) · 시니어 큰글씨 컬러링북 영문 1·2권은 12-27 09:10 업로드 예약. <b>12-21 반영</b>: ①《Cozy Korea》 Vol.3 Paperback Live(12-20 12:50 · ASIN B0HWZNTVKB · $9.99) · 《Korean Slang 64 Vol.2》 Paperback Live(12-20 22:11 · ASIN B0HX16TV6B · $16.99). ②《아마존 KDP, 내 책으로 달러 벌기》 종이책 발행예정일 2026-12-24 → <b>2027-01-15</b> 정정 33번(12-21 접수 → 15:08 <b>처리완료</b>) · 연관 ISBN 정정 31·32번 12-21 처리완료 · 유페이퍼 1236366은 12-21 10:31 기준 승인대기. ③《시니어 큰글씨 컬러링북》 1~3권이 12-21 크티 4종(132305·132317·132318·합본 132323)과 포스타입 3종(23940527·23940592·23940906)에 출력용 PDF로 판매 개시(포스타입 합본 23941033은 초안 · 12-22 10:30 재시도 예약). <b>12-22 반영</b>: ①《아마존 KDP, 내 책으로 달러 벌기》 종이책(979-11-23292-01-4) 발행예정일 2027-01-15 정정 33번이 12-21 15:08 한국서지표준센터 정정통보 처리완료 메일로 <b>완료</b> 처리됐습니다. ②유페이퍼 전자책 1236366은 12-22 08:12 관리자 화면 기준 <b>승인대기</b> 지속(제휴사 12개사 요청대기). ③부크크 《나비와 보리》 1·2권(727595·727607)은 <b>심사요청</b> 지속(12-22 08:14 작가서재). ④포스타입 합본 23941033은 아직 초안(공개 URL 404 · 12-22 08:10 확인) · 12-22 10:30 재시도 예약. ⑤시니어 큰글씨 컬러링북 크티 4종(132305·132317·132318·132323)·포스타입 단권 3종(23940527·23940592·23940906) URL 200 정상. ⑥유페이퍼 제휴사 관리에서 《K-드라마처럼 말해요, 한국 여행 회화》(1235778)·4060 두 권(1235454·1235455)은 교보·예스24·알라딘 <b>제휴신청</b> 상태 그대로(신규 상용화 없음).</div>
@@ -603,7 +741,9 @@ const CFG = {
     match: (r,f)=> f==="all" || r.ch===f,
     filters: [["all","전체"],["post","포스타입"],["ctee","크티"],["gum","검로드"],["app","미아 AI 랩 앱"]],
     fields: r=>[r.title,r.sub,r.id,r.price,r.psub,r.store,r.st,r.ss,r.note].join(" ")
-  }
+  },
+  /* 5. 매출·수익 탭은 MiaSales 모듈이 자체 렌더링 (CFG는 탭 진입 판별용) */
+  sales: { rows: [], filters: [] }
 };
 const state = { paper:{f:"all",q:""}, ebook:{f:"all",q:""}, kdp:{f:"all",q:""}, postype:{f:"all",q:""} };
 
@@ -746,13 +886,13 @@ function summary(){
 }
 
 function showTab(tab){
-  ["paper","ebook","kdp","postype"].forEach(t=>{
+  ["paper","ebook","kdp","postype","sales"].forEach(t=>{
     const on = t===tab;
     document.getElementById("tab-"+t).setAttribute("aria-selected", on?"true":"false");
     document.getElementById("panel-"+t).classList.toggle("on", on);
   });
   try{ localStorage.setItem("miaStatusTab", tab); }catch(_){}
-  render(tab);
+  if(tab==="sales"){ MiaSales.enter(); } else { render(tab); }
 }
 
 document.querySelectorAll(".tab").forEach(b=>{
@@ -769,6 +909,241 @@ document.querySelectorAll("[data-clear]").forEach(b=>{
     input.value = ""; const tab = id.replace("q-",""); state[tab].q = ""; render(tab); input.focus();
   });
 });
+
+/* ── 5. 매출·수익 (AES-256-GCM · PBKDF2-SHA256 암호문을 브라우저에서만 복호화) ── */
+const MiaSales = (function(){
+  const KEY_NAME = "miaSalesKey";   /* 세션(탭) 동안만 유지하는 파생 키 — 비밀번호 자체는 저장하지 않음 */
+  const ITER = 200000;
+  const ENC = new TextEncoder(), DEC = new TextDecoder();
+  const $ = id => document.getElementById(id);
+  const nf = new Intl.NumberFormat("ko-KR");
+  const esc = s => String(s==null?"":s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const b64 = u => { const a = new Uint8Array(u); let t=""; for(let i=0;i<a.length;i++) t+=String.fromCharCode(a[i]); return btoa(t); };
+  const ub64 = s => { const t = atob(s), a = new Uint8Array(t.length); for(let i=0;i<t.length;i++) a[i]=t.charCodeAt(i); return a; };
+
+  let BLOB = null, DATA = null, MODE = "total", MONTH = null;
+
+  async function deriveBits(pin, salt, iter){
+    const base = await crypto.subtle.importKey("raw", ENC.encode(String(pin)), "PBKDF2", false, ["deriveBits"]);
+    const bits = await crypto.subtle.deriveBits({name:"PBKDF2", salt, iterations: iter, hash:"SHA-256"}, base, 256);
+    return new Uint8Array(bits);
+  }
+  async function decryptWith(bits, blob){
+    const key = await crypto.subtle.importKey("raw", bits, {name:"AES-GCM"}, false, ["decrypt"]);
+    const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv: ub64(blob.iv)}, key, ub64(blob.ct));
+    return JSON.parse(DEC.decode(pt));
+  }
+  async function loadBlob(){
+    if(BLOB) return BLOB;
+    const res = await fetch("sales.enc.json", {cache:"no-store"});
+    if(!res.ok) throw new Error("NOFILE");
+    const b = await res.json();
+    if(!b || !b.salt || !b.iv || !b.ct || !b.iter) throw new Error("BADBLOB");
+    BLOB = b; return b;
+  }
+  async function encrypt(obj, pin){
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const bits = await deriveBits(pin, salt, ITER);
+    const key = await crypto.subtle.importKey("raw", bits, {name:"AES-GCM"}, false, ["encrypt"]);
+    const ct = new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM", iv}, key, ENC.encode(JSON.stringify(obj))));
+    return {v:1, alg:"AES-256-GCM", kdf:"PBKDF2-SHA256", iter:ITER, salt:b64(salt), iv:b64(iv), ct:b64(ct), updatedAt: obj.updatedAt || ""};
+  }
+
+  const money = (v, cur) => cur === "USD" ? "$" + Number(v||0).toFixed(2) : nf.format(Number(v||0)) + "원";
+  const qv = (v, unit) => nf.format(Number(v||0)) + (unit || "");
+  const monthLabel = id => { const p = String(id).split("-"); return p[0] + "년 " + Number(p[1]) + "월"; };
+
+  function renderSummary(d){
+    const todayK = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date());
+    const diff = s => Math.max(0, Math.round((Date.parse(todayK + "T00:00:00Z") - Date.parse(s + "T00:00:00Z")) / 86400000));
+    const ms = d.milestones || [];
+    const main = ms.length ? diff(ms[0].date) : 0;
+    const inline = ms.map(m => esc(m.label.replace(/\s*첫 출간$/, "")) + " D+" + diff(m.date)).join(" · ");
+    const o = d.overview || {};
+    $("sales-summary").innerHTML =
+      '<div class="scard"><div class="k">경과 일수</div><div class="v" id="sales-dday">D+' + main + '</div><div class="d">' +
+        (ms.length ? esc(ms[0].label) + " " + esc(ms[0].date) + " 기준" : "") + "<br>" + inline + '</div></div>' +
+      '<div class="scard"><div class="k">' + esc(o.label || "국내 도서 총 판매") + '</div><div class="v">' + qv(o.qty, o.unit) + " · " + money(o.gross, "KRW") +
+        '</div><div class="d">예상 인세 약 <b>' + money(o.royaltyEstimate, "KRW") + '</b> · 실제 입금 <b>' + money(o.royaltyPaid, "KRW") + '</b></div></div>' +
+      '<div class="scard"><div class="k">아마존 KDP</div><div class="v">' + money(o.kdpUsd, "USD") + '</div><div class="d">' + esc(o.kdpNote || "") + '</div></div>';
+  }
+
+  function statHTML(k, v, sub){
+    return '<div class="stat"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div>' + (sub ? '<div class="s">' + esc(sub) + '</div>' : "") + '</div>';
+  }
+  function headHTML(ch, sub, badge){
+    return '<div class="chhead"><div class="nm"><span class="num">' + esc(ch.num || "") + '</span>' + esc(ch.name) +
+      '<span class="sub">' + esc(sub || ch.sub || "") + '</span></div>' + (badge ? '<span class="chbadge">' + esc(badge) + '</span>' : "") + '</div>';
+  }
+  function chTotalHTML(ch){
+    const t = ch.total || {}, cur = ch.currency || "KRW";
+    const stats = [
+      statHTML("판매 수량", qv(t.qty, t.unit)),
+      statHTML("판매 금액" + (t.grossNote ? " (" + t.grossNote + ")" : ""), money(t.gross, cur))
+    ];
+    if(t.royalty != null) stats.push(statHTML(t.royaltyLabel || "인세", money(t.royalty, cur), t.royaltyNote || ""));
+    const notes = (ch.notes || []).map(n => "<li>" + esc(n) + "</li>").join("");
+    return '<div class="chcard" data-ch="' + esc(ch.id) + '">' + headHTML(ch, null, ch.badge) +
+      '<div class="chstats' + (t.royalty != null ? "" : " two") + '">' + stats.join("") + '</div>' +
+      (notes ? '<ul class="chnotes">' + notes + '</ul>' : "") + '</div>';
+  }
+  function chMonthHTML(ch, mid){
+    const m = (ch.months || {})[mid] || {qty:0, unit:(ch.total && ch.total.unit) || "", gross:0};
+    const cur = ch.currency || "KRW";
+    const stats = [
+      statHTML("판매 수량", qv(m.qty, m.unit)),
+      statHTML("판매 금액", money(m.gross, cur))
+    ];
+    if(m.royalty != null) stats.push(statHTML(m.royaltyLabel || "인세", money(m.royalty, cur), m.state ? m.state : ""));
+    else if(m.state) stats.push(statHTML("정산 상태", m.state));
+    const items = m.items || [];
+    const itemsHTML = items.length
+      ? '<ul class="chitems">' + items.map(function(it){
+          const t = it.label ? esc(it.label) : "《" + esc(it.title) + "》";
+          const meta = [it.where, it.date].filter(Boolean).join(" · ");
+          const right = [qv(it.qty, it.unit || m.unit || ""), it.gross != null ? money(it.gross, cur) : null, it.royalty != null ? "인세 " + money(it.royalty, cur) : null].filter(Boolean).join(" · ");
+          return '<li><div class="it"><span class="it-t">' + t + (meta ? ' <em>' + esc(meta) + '</em>' : "") + '</span><b class="it-v">' + esc(right) + '</b></div>' +
+            (it.note ? '<div class="it-n">' + esc(it.note) + '</div>' : "") + '</li>';
+        }).join("") + '</ul>'
+      : '<ul class="chitems"><li class="it-empty">이 달 판매 기록이 없습니다.</li></ul>';
+    const notes = (m.notes || []).map(n => "<li>" + esc(n) + "</li>").join("");
+    return '<div class="chcard" data-ch="' + esc(ch.id) + '">' + headHTML(ch, (ch.sub ? ch.sub + " · " : "") + monthLabel(mid), qv(m.qty, m.unit)) +
+      '<div class="chstats' + ((m.royalty != null || m.state) ? "" : " two") + '">' + stats.join("") + '</div>' + itemsHTML +
+      (notes ? '<ul class="chnotes">' + notes + '</ul>' : "") + '</div>';
+  }
+  function renderChannels(){
+    if(!DATA) return;
+    $("sales-channels").innerHTML = MODE === "month"
+      ? (DATA.channels || []).map(ch => chMonthHTML(ch, MONTH)).join("")
+      : (DATA.channels || []).map(ch => chTotalHTML(ch)).join("");
+    const oth = DATA.other || [];
+    $("sales-other").innerHTML = oth.length
+      ? "<h4>" + esc(DATA.otherTitle || "기타 참고 (도서 합계 제외)") + "</h4>" + oth.map(function(o){
+          return '<div class="oline"><span><b>' + esc(o.name) + '</b><span class="m">' + esc([o.where, o.date].filter(Boolean).join(" · ")) + '</span>' +
+            (o.note ? '<span class="m">' + esc(o.note) + '</span>' : "") + '</span><b>' + qv(o.qty, o.unit) + ' · ' + money(o.amount, "KRW") + '</b></div>';
+        }).join("")
+      : "";
+  }
+  function renderMonths(){
+    const months = (DATA && DATA.months) || [];
+    $("sales-months").innerHTML = '<span class="lbl">월 선택</span>' + months.map(function(m){
+      return '<button type="button" class="chip' + (m === MONTH ? " on" : "") + '" data-m="' + esc(m) + '" aria-pressed="' + (m === MONTH) + '">' + esc(m) + '</button>';
+    }).join("");
+  }
+  function setMode(mode){
+    MODE = mode;
+    $("sales-mode-total").classList.toggle("on", mode === "total");
+    $("sales-mode-month").classList.toggle("on", mode === "month");
+    $("sales-mode-total").setAttribute("aria-pressed", mode === "total" ? "true" : "false");
+    $("sales-mode-month").setAttribute("aria-pressed", mode === "month" ? "true" : "false");
+    $("sales-months").hidden = mode !== "month";
+    if(mode === "month"){
+      const months = (DATA && DATA.months) || [];
+      if(!MONTH || months.indexOf(MONTH) < 0) MONTH = months.length ? months[months.length - 1] : null;
+      renderMonths();
+    }
+    renderChannels();
+  }
+  function showData(d){
+    DATA = d;
+    MONTH = null;
+    $("sales-lock").hidden = true;
+    $("sales-err").hidden = true;
+    $("sales-view").hidden = false;
+    $("sales-upd").innerHTML = "기준일 <b>" + esc(d.basis || d.updatedAt || "") + "</b> · 데이터 갱신 " + esc(d.updatedAt || "");
+    renderSummary(d);
+    setMode("total");
+  }
+  function lock(){
+    DATA = null; BLOB = null; MONTH = null; MODE = "total";
+    try{ sessionStorage.removeItem(KEY_NAME); }catch(_){}
+    $("sales-summary").innerHTML = "";
+    $("sales-channels").innerHTML = "";
+    $("sales-other").innerHTML = "";
+    $("sales-view").hidden = true;
+    $("sales-lock").hidden = false;
+    $("sales-pin").value = "";
+    $("sales-err").hidden = true;
+  }
+  async function enter(){
+    if(DATA) return;
+    let sk = null;
+    try{ sk = sessionStorage.getItem(KEY_NAME); }catch(_){}
+    if(sk){
+      try{
+        const blob = await loadBlob();
+        const d = await decryptWith(ub64(sk), blob);
+        showData(d); return;
+      }catch(_){ try{ sessionStorage.removeItem(KEY_NAME); }catch(__){} }
+    }
+    $("sales-lock").hidden = false;
+    $("sales-view").hidden = true;
+  }
+  async function onUnlock(e){
+    if(e) e.preventDefault();
+    const inp = $("sales-pin"), err = $("sales-err"), btn = $("sales-unlock");
+    const pin = String(inp.value || "").trim();
+    err.hidden = true;
+    if(!/^\d{4}$/.test(pin)){
+      err.textContent = "4자리 숫자 비밀번호를 입력해 주세요."; err.hidden = false; inp.focus(); return;
+    }
+    btn.disabled = true;
+    try{
+      const blob = await loadBlob();
+      const bits = await deriveBits(pin, ub64(blob.salt), blob.iter);
+      let d;
+      try{ d = await decryptWith(bits, blob); }
+      catch(_){
+        err.textContent = "비밀번호가 맞지 않습니다. 다시 확인해 주세요."; err.hidden = false;
+        inp.value = ""; inp.focus(); return;
+      }
+      try{ sessionStorage.setItem(KEY_NAME, b64(bits)); }catch(_){}
+      inp.value = "";
+      showData(d);
+    }catch(ex){
+      err.textContent = (ex && ex.message === "NOFILE")
+        ? "암호문 파일(sales.enc.json)을 불러오지 못했습니다."
+        : "복호화 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.";
+      err.hidden = false;
+    }finally{ btn.disabled = false; }
+  }
+  function init(){
+    $("sales-form").addEventListener("submit", onUnlock);
+    $("sales-pin").addEventListener("input", function(){ this.value = this.value.replace(/[^0-9]/g, "").slice(0, 4); });
+    $("sales-lockbtn").addEventListener("click", lock);
+    $("sales-mode-total").addEventListener("click", function(){ setMode("total"); });
+    $("sales-mode-month").addEventListener("click", function(){ setMode("month"); });
+    $("sales-months").addEventListener("click", function(e){
+      const b = e.target.closest(".chip"); if(!b) return;
+      MONTH = b.dataset.m; renderMonths(); renderChannels();
+    });
+    const f = $("at-file"), ta = $("at-in"), apin = $("at-pin"), go = $("at-go"), out = $("at-out"), msg = $("at-msg");
+    f.addEventListener("change", function(){
+      const file = f.files && f.files[0]; if(!file) return;
+      const fr = new FileReader();
+      fr.onload = function(){ ta.value = String(fr.result || ""); msg.textContent = "파일을 읽었습니다: " + file.name; };
+      fr.onerror = function(){ msg.textContent = "파일을 읽지 못했습니다."; };
+      fr.readAsText(file);
+    });
+    go.addEventListener("click", async function(){
+      out.hidden = true; out.textContent = "";
+      try{
+        const obj = JSON.parse(ta.value);
+        const p = String(apin.value || "").trim();
+        if(!/^\d{4}$/.test(p)){ msg.textContent = "4자리 숫자 비밀번호를 입력해 주세요."; return; }
+        msg.textContent = "암호화 중…";
+        const blob = await encrypt(obj, p);
+        apin.value = "";
+        out.textContent = JSON.stringify(blob);
+        out.hidden = false;
+        msg.textContent = "암호문을 만들었습니다. 아래 내용 전체를 복사해 status/sales.enc.json 파일로 저장하세요.";
+      }catch(ex){ msg.textContent = "암호화하지 못했습니다: " + (ex && ex.message ? ex.message : ex); }
+    });
+  }
+  init();
+  return { enter: enter, preview: showData, lock: lock, encrypt: encrypt };
+})();
 
 summary();
 let start = "paper";
