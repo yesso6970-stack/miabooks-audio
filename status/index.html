@@ -219,6 +219,41 @@ a.slk:hover{filter:brightness(.96); text-decoration:underline}
 .sales-months .lbl{font-size:11px; font-weight:800; color:var(--gold); letter-spacing:.04em; margin-right:2px}
 .sales-months .chip{font-variant-numeric:tabular-nums}
 .sales-ch{display:grid; grid-template-columns:1fr; gap:12px}
+/* 월별 합산 카드 · 월별 비교표 */
+.sales-mtot{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px}
+.sales-mtot[hidden]{display:none}
+.mtcard{background:#FFFDF7; border:1px solid #E6D8BC; border-radius:16px; padding:13px 15px; box-shadow:var(--shadow); min-width:0}
+.mtcard .mt-h{font-size:13.5px; font-weight:800; color:var(--navy); letter-spacing:-.01em; line-height:1.4; word-break:keep-all}
+.mtcard .mt-h .sub{display:block; font-size:10.5px; font-weight:700; color:var(--gold); margin-top:2px; letter-spacing:0}
+.mtcard .mt-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px 12px; margin-top:10px; padding-top:10px; border-top:1px solid #F0E4CC}
+.mtcard .mt-stats .k{display:block; font-size:10.5px; font-weight:800; color:var(--gold); letter-spacing:.04em; word-break:keep-all}
+.mtcard .mt-stats b{display:block; font-size:18px; font-weight:800; color:var(--navy); letter-spacing:-.02em; line-height:1.3; font-variant-numeric:tabular-nums; word-break:keep-all}
+.mtcard .mt-note{font-size:11px; color:var(--muted); margin-top:8px; line-height:1.55; word-break:keep-all}
+.mt-foot{grid-column:1 / -1; margin:0 2px; font-size:11px; color:#9C9488; line-height:1.6; word-break:keep-all}
+.sales-cmp{background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px 14px 10px; box-shadow:var(--shadow); margin-bottom:12px}
+.sales-cmp[hidden]{display:none}
+.sales-cmp h4{margin:0 0 7px; font-size:12px; font-weight:800; letter-spacing:.03em; color:var(--gold)}
+.sales-cmp table{width:100%; border-collapse:collapse; table-layout:fixed; font-variant-numeric:tabular-nums}
+.sales-cmp th,.sales-cmp td{padding:7px 3px; border-bottom:1px solid #F0E9DC; text-align:right; vertical-align:top; word-break:keep-all}
+.sales-cmp th:first-child,.sales-cmp td:first-child{text-align:left}
+.sales-cmp thead th{font-size:10.5px; font-weight:800; color:var(--gold); line-height:1.35; border-bottom:1.5px solid #E4D8C2}
+.sales-cmp thead th .u{display:block; font-size:9.5px; font-weight:800}
+.sales-cmp tbody th{font-size:11px; font-weight:800; color:var(--navy); line-height:1.4}
+.sales-cmp tbody td{font-size:12px; font-weight:800; color:var(--navy); line-height:1.35}
+.sales-cmp td .s{display:block; font-size:9.5px; font-weight:600; color:var(--muted); margin-top:1px; line-height:1.4}
+.sales-cmp tbody tr.on{background:#FFF8EA}
+.sales-cmp tfoot th,.sales-cmp tfoot td{background:#F7F1E6; font-weight:800; color:var(--navy); border-bottom:0; border-top:1.5px solid #E4D8C2; padding-top:8px; padding-bottom:8px}
+.sales-cmp tfoot th{font-size:11px; line-height:1.35}
+.sales-cmp tfoot td{font-size:12px}
+.sales-cmp .cmp-note{font-size:10.5px; color:#9C9488; line-height:1.6; margin:8px 1px 0; word-break:keep-all}
+@media (min-width:761px){
+  .sales-cmp thead th{font-size:12px}
+  .sales-cmp thead th .u{font-size:10.5px}
+  .sales-cmp tbody th,.sales-cmp tfoot th{font-size:12.5px}
+  .sales-cmp tbody td,.sales-cmp tfoot td{font-size:14px}
+  .sales-cmp td .s{font-size:11px}
+  .sales-cmp .cmp-note{font-size:11.5px}
+}
 .chcard{background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 16px; box-shadow:var(--shadow)}
 .chhead{display:flex; align-items:flex-start; justify-content:space-between; gap:8px 12px; flex-wrap:wrap}
 .chhead .nm{font-size:15px; font-weight:800; letter-spacing:-.01em; color:var(--navy); word-break:keep-all; line-height:1.45}
@@ -296,6 +331,23 @@ a.slk:hover{filter:brightness(.96); text-decoration:underline}
   .sales-ctrl{flex-direction:column; align-items:stretch}
   .seg{display:flex; width:100%}
   .segbtn{flex:1}
+  .sales-mtot{grid-template-columns:1fr 1fr; gap:8px}
+  .mtcard{padding:10px 10px; border-radius:14px}
+  .mtcard .mt-h{font-size:11.5px}
+  .mtcard .mt-h .sub{font-size:9.5px}
+  .mtcard .mt-stats{grid-template-columns:1fr; gap:4px; margin-top:8px; padding-top:7px}
+  .mtcard .mt-stats .st{display:flex; justify-content:space-between; align-items:baseline; gap:4px}
+  .mtcard .mt-stats .k{display:inline; font-size:9.5px; letter-spacing:0}
+  .mtcard .mt-stats b{display:inline; font-size:13px; letter-spacing:-.01em}
+  .mtcard .mt-note{font-size:9.5px}
+  .mt-foot{font-size:10px}
+  .sales-cmp{padding:10px 8px 8px}
+  .sales-cmp th,.sales-cmp td{padding:6px 2px}
+  .sales-cmp thead th{font-size:9.5px}
+  .sales-cmp thead th .u{font-size:8.5px}
+  .sales-cmp tbody th,.sales-cmp tfoot th{font-size:9.5px; line-height:1.35}
+  .sales-cmp tbody td,.sales-cmp tfoot td{font-size:10.5px}
+  .sales-cmp td .s{font-size:9px}
   .chcard{padding:13px}
   .chstats{grid-template-columns:repeat(2,1fr); gap:9px 12px}
   .chstats .stat:nth-child(3){grid-column:1 / -1}
@@ -530,6 +582,8 @@ a.slk:hover{filter:brightness(.96); text-decoration:underline}
         </div>
         <div class="sales-months" id="sales-months" role="group" aria-label="월 선택" hidden></div>
       </div>
+      <div class="sales-cmp" id="sales-cmp" hidden></div>
+      <div class="sales-mtot" id="sales-mtot" hidden></div>
       <div class="sales-ch" id="sales-channels"></div>
       <div class="sales-other" id="sales-other"></div>
       <p class="sales-note">※ 예상 인세는 단순 계산 추정치로 실제 정산 금액과 다를 수 있습니다. 매출 데이터는 암호문 상태로만 저장되며, 브라우저 안에서만 복호화해 표시합니다.</p>
@@ -1016,6 +1070,88 @@ const MiaSales = (function(){
       '<div class="chstats' + ((m.royalty != null || m.state) ? "" : " two") + '">' + stats.join("") + '</div>' + itemsHTML +
       (notes ? '<ul class="chnotes">' + notes + '</ul>' : "") + '</div>';
   }
+  function monthSums(mid){
+    const r = {dq:0, dg:0, dr:0, paid:0, due:0, hasState:false,
+               pQ:0, pG:0, pR:0, pHas:false, eQ:0, eG:0, eR:0, eHas:false,
+               kQ:0, kPages:0, kR:0};
+    (DATA.channels || []).forEach(function(ch){
+      const m = (ch.months || {})[mid]; if(!m) return;
+      const q = Number(m.qty || 0), g = Number(m.gross || 0), ry = m.royalty != null ? Number(m.royalty) : null;
+      if((ch.currency || "KRW") === "USD"){
+        r.kR += g;
+        if(ch.id === "kdp-kenp") r.kPages += q; else r.kQ += q;
+        return;
+      }
+      r.dq += q; r.dg += g; r.dr += (ry || 0);
+      if(m.state){
+        r.hasState = true;
+        if(ry != null){ if(/지급\s*완료/.test(String(m.state))) r.paid += ry; else r.due += ry; }
+      }
+      if(ch.id === "kr-paper"){ r.pQ += q; r.pG += g; r.pR += (ry || 0); if(ry != null) r.pHas = true; }
+      else if(ch.id === "kr-ebook"){ r.eQ += q; r.eG += g; r.eR += (ry || 0); if(ry != null) r.eHas = true; }
+    });
+    return r;
+  }
+  function totalSums(list){
+    const t = {dq:0, dg:0, dr:0, pQ:0, pG:0, pR:0, pHas:false, eQ:0, eG:0, eR:0, eHas:false, kQ:0, kPages:0, kR:0};
+    list.forEach(function(s){
+      ["dq","dg","dr","pQ","pG","pR","eQ","eG","eR","kQ","kPages","kR"].forEach(function(k){ t[k] += s[k]; });
+      if(s.pHas) t.pHas = true;
+      if(s.eHas) t.eHas = true;
+    });
+    return t;
+  }
+  function cmpTd(main, sub){
+    return '<td>' + esc(main) + (sub ? '<span class="s">' + esc(sub) + '</span>' : "") + '</td>';
+  }
+  function renderMonthTotals(){
+    const box = $("sales-mtot");
+    if(!DATA || MODE !== "month" || !MONTH){ box.hidden = true; box.innerHTML = ""; return; }
+    const s = monthSums(MONTH), lab = monthLabel(MONTH);
+    const parts = [];
+    if(s.hasState && s.paid) parts.push("지급완료 " + money(s.paid, "KRW"));
+    if(s.hasState && s.due) parts.push("지급예정 " + money(s.due, "KRW"));
+    const stNote = parts.length ? '<div class="mt-note">인세 지급 상태 · ' + esc(parts.join(" · ")) + '</div>' : "";
+    const mstat = function(k, v){ return '<div class="st"><span class="k">' + esc(k) + '</span><b>' + esc(v) + '</b></div>'; };
+    box.innerHTML =
+      '<div class="mtcard"><div class="mt-h">국내 도서 월 합계<span class="sub">종이책 + 전자책 · ' + esc(lab) + '</span></div>' +
+        '<div class="mt-stats">' + mstat("부수", qv(s.dq, "부")) + mstat("총 판매액", money(s.dg, "KRW")) + mstat("예상 인세", money(s.dr, "KRW")) + '</div>' + stNote + '</div>' +
+      '<div class="mtcard"><div class="mt-h">아마존 KDP 월 합계<span class="sub">eBook + Paperback + KENP · ' + esc(lab) + '</span></div>' +
+        '<div class="mt-stats">' + mstat("부수", qv(s.kQ, "부")) + mstat("총 로열티", money(s.kR, "USD")) + mstat("KENP 쪽수", qv(s.kPages, "쪽")) + '</div></div>' +
+      '<p class="mt-foot">※ 원화(KRW)와 달러(USD)는 환율로 억지 합산하지 않고 각각 표기합니다.</p>';
+    box.hidden = false;
+  }
+  function renderCompare(){
+    const box = $("sales-cmp");
+    const months = (DATA && DATA.months) || [];
+    if(!months.length){ box.hidden = true; box.innerHTML = ""; return; }
+    const sums = months.map(monthSums);
+    const tot = totalSums(sums);
+    const row = function(label, s, on){
+      const pSub = (s.pQ || s.pG) ? qv(s.pQ, "부") + "·" + money(s.pG, "KRW") : "";
+      const eSub = (s.eQ || s.eG) ? qv(s.eQ, "부") + "·" + money(s.eG, "KRW") : "";
+      const kp = [];
+      if(s.kQ) kp.push(qv(s.kQ, "부"));
+      if(s.kPages) kp.push("KENP " + qv(s.kPages, "쪽"));
+      const kSub = kp.join(" · ");
+      return '<tr' + (on ? ' class="on"' : '') + '><th scope="row">' + esc(label) + '</th>' +
+        cmpTd(s.pHas ? money(s.pR, "KRW") : "–", pSub) +
+        cmpTd(s.eHas ? money(s.eR, "KRW") : "–", eSub) +
+        cmpTd(money(s.kR, "USD"), kSub) +
+        cmpTd(money(s.dg, "KRW"), "인세 " + money(s.dr, "KRW")) +
+      '</tr>';
+    };
+    box.innerHTML = '<h4>월별 한눈에 비교</h4>' +
+      '<table role="table" aria-label="월별 매출·인세 비교표">' +
+        '<colgroup><col style="width:17.5%"><col style="width:21.5%"><col style="width:21.5%"><col style="width:13%"><col style="width:26.5%"></colgroup>' +
+        '<thead><tr><th scope="col">월</th><th scope="col">종이책<span class="u">(인세)</span></th><th scope="col">전자책<span class="u">(추정)</span></th><th scope="col">KDP($)</th><th scope="col">월 합계<span class="u">(국내)</span></th></tr></thead>' +
+        '<tbody>' + months.map(function(m, i){ return row(m, sums[i], MODE === "month" && m === MONTH); }).join("") + '</tbody>' +
+        '<tfoot>' + row("총 누적 합계", tot, false) + '</tfoot>' +
+      '</table>' +
+      '<p class="cmp-note">※ 종이책·전자책은 인세(전자책은 추정) 기준, 월 합계(국내)는 판매액 기준입니다. KDP는 달러(USD)라 국내 합계와 더하지 않았습니다.</p>';
+    box.hidden = false;
+  }
+  function renderAll(){ renderCompare(); renderMonthTotals(); renderChannels(); }
   function renderChannels(){
     if(!DATA) return;
     $("sales-channels").innerHTML = MODE === "month"
@@ -1047,7 +1183,7 @@ const MiaSales = (function(){
       if(!MONTH || months.indexOf(MONTH) < 0) MONTH = months.length ? months[months.length - 1] : null;
       renderMonths();
     }
-    renderChannels();
+    renderAll();
   }
   function showData(d){
     DATA = d;
@@ -1063,6 +1199,8 @@ const MiaSales = (function(){
     DATA = null; BLOB = null; MONTH = null; MODE = "total";
     try{ sessionStorage.removeItem(KEY_NAME); }catch(_){}
     $("sales-summary").innerHTML = "";
+    $("sales-cmp").innerHTML = ""; $("sales-cmp").hidden = true;
+    $("sales-mtot").innerHTML = ""; $("sales-mtot").hidden = true;
     $("sales-channels").innerHTML = "";
     $("sales-other").innerHTML = "";
     $("sales-view").hidden = true;
@@ -1120,7 +1258,7 @@ const MiaSales = (function(){
     $("sales-mode-month").addEventListener("click", function(){ setMode("month"); });
     $("sales-months").addEventListener("click", function(e){
       const b = e.target.closest(".chip"); if(!b) return;
-      MONTH = b.dataset.m; renderMonths(); renderChannels();
+      MONTH = b.dataset.m; renderMonths(); renderAll();
     });
     const f = $("at-file"), ta = $("at-in"), apin = $("at-pin"), go = $("at-go"), out = $("at-out"), msg = $("at-msg");
     f.addEventListener("change", function(){
