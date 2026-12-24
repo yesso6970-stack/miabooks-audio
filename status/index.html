@@ -255,6 +255,9 @@ a.slk:hover{filter:brightness(.96); text-decoration:underline}
 .admin-tool input[type="password"]{width:120px; font:inherit; font-size:14px; letter-spacing:.2em; padding:6px 8px; min-height:38px; border:1px solid var(--line); border-radius:9px; background:#fff; color:var(--navy)}
 .admin-tool button{appearance:none; font:inherit; font-size:12.5px; font-weight:800; cursor:pointer; background:var(--navy); color:#fff; border:0; border-radius:9px; padding:8px 13px; min-height:38px}
 .admin-tool .at-msg{font-size:11.5px; color:var(--muted)}
+.admin-tool .at-dl{display:inline-flex; align-items:center; font-size:12.5px; font-weight:800; color:#fff; background:var(--gold); border-radius:9px; padding:8px 13px; min-height:38px; text-decoration:none}
+.admin-tool .at-dl[hidden]{display:none}
+.admin-tool .at-dl:hover{filter:brightness(.95)}
 .admin-tool pre{margin:0; max-height:180px; overflow:auto; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11px; line-height:1.5; background:#F7F3EA; border:1px solid var(--line); border-radius:9px; padding:8px 10px; white-space:pre-wrap; word-break:break-all}
 .admin-tool pre[hidden]{display:none}
 .admin-tool input[type="file"]{max-width:100%; font-size:11.5px}
@@ -540,6 +543,7 @@ a.slk:hover{filter:brightness(.96); text-decoration:underline}
         <div class="at-row">
           <input id="at-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="암호화 비밀번호" placeholder="4자리 비밀번호">
           <button type="button" id="at-go">🔐 암호문 만들기</button>
+          <a id="at-dl" class="at-dl" download="sales.enc.json" hidden>⬇ sales.enc.json 내려받기</a>
         </div>
         <div class="at-msg" id="at-msg">암호문은 화면에만 표시됩니다. 이 도구는 아무것도 서버로 보내지 않습니다.</div>
         <pre id="at-out" hidden></pre>
@@ -1126,8 +1130,10 @@ const MiaSales = (function(){
       fr.onerror = function(){ msg.textContent = "파일을 읽지 못했습니다."; };
       fr.readAsText(file);
     });
+    let dlUrl = null;
     go.addEventListener("click", async function(){
-      out.hidden = true; out.textContent = "";
+      out.hidden = true; out.textContent = ""; $("at-dl").hidden = true;
+      if(dlUrl){ try{ URL.revokeObjectURL(dlUrl); }catch(_){} dlUrl = null; }
       try{
         const obj = JSON.parse(ta.value);
         const p = String(apin.value || "").trim();
@@ -1137,7 +1143,9 @@ const MiaSales = (function(){
         apin.value = "";
         out.textContent = JSON.stringify(blob);
         out.hidden = false;
-        msg.textContent = "암호문을 만들었습니다. 아래 내용 전체를 복사해 status/sales.enc.json 파일로 저장하세요.";
+        dlUrl = URL.createObjectURL(new Blob([out.textContent], {type:"application/json"}));
+        $("at-dl").href = dlUrl; $("at-dl").hidden = false;
+        msg.textContent = "암호문을 만들었습니다. 아래 버튼으로 sales.enc.json 파일을 내려받거나 내용 전체를 복사해 저장하세요.";
       }catch(ex){ msg.textContent = "암호화하지 못했습니다: " + (ex && ex.message ? ex.message : ex); }
     });
   }
