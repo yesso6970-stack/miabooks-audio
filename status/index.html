@@ -375,8 +375,8 @@ a.slk:hover{filter:brightness(.96); text-decoration:underline}
   .row > div{padding:0; margin:0 0 7px; text-align:left; display:flex; gap:8px; align-items:baseline; flex-wrap:wrap}
   .row > div:last-child{margin-bottom:0}
   .row > div::before{
-    content:attr(data-label); flex:0 0 auto; width:74px; font-size:10.5px; font-weight:800;
-    letter-spacing:.05em; color:var(--gold);
+    content:attr(data-label); flex:0 0 auto; width:82px; font-size:10.5px; font-weight:800;
+    letter-spacing:.05em; color:var(--gold); white-space:nowrap;
   }
   .c-title{display:block !important}
   .c-title::before{display:none}
@@ -616,7 +616,7 @@ a.slk:hover{filter:brightness(.96); text-decoration:underline}
 </main>
 
 <footer>
-  <div class="upd">마지막 업데이트: 2026-12-27 14:10 KST</div>
+  <div class="upd">마지막 업데이트: 2026-12-27 14:24 KST</div>
   <div class="upd2">전체 79종 · 종이책 10/30 · 전자책 18/31 · KDP Live 21/52 · 굿즈·앱 43</div>
   <details class="hist">
     <summary>▶ 지난 변경 기록 펼쳐 보기</summary>
@@ -724,10 +724,10 @@ const KDP = [
 
   {stage:"live", title:"Miru and the Red Apple (《미루》 영문 1권)", fmt:"Kindle · 영문", id:"B0HXXYNNHC", price:"$9.99", st:"🟢 Live", ss:"A+ Content Approved / Published (2026.12.27) · 70% 로열티(예상 $5.38/부)", note:"《미루 스토리타임》 1권 영문 전자책 · 시리즈 miru storytime Book 1 · 12-27 제출 → 13:19 Kindle Live(KDP ‘Your book is available in the Kindle Store!’ 메일) · ASIN B0HXXYNNHC · $9.99 · 70% 로열티(파일 15.36MB · 배송비 $2.30 → 예상 $5.38/부) · KDP Select 미가입 · DRM 미적용 · A+ Content 13:58 제출 → Approved / Published (2026.12.27 · ASIN status Published · Content ID 2088510b-1633-4188-9b3d-a8d475fb13bf) · amazon.com/dp/B0HXXYNNHC · 상세페이지 A+ 블록은 미국 시간 12-27 자정(17:00 KST) 이후 노출 예정"},
   {stage:"live", title:"Let’s Play with Little Bunny! (《미루》 영문 2권)", fmt:"Kindle · 영문", id:"B0HXXMT2GW", price:"$9.99", st:"🟢 Live", ss:"A+ Content Approved / Published (2026.12.27) · 70% 로열티(예상 $5.22/부)", note:"《미루 스토리타임》 2권 영문 전자책 · 시리즈 miru storytime Book 2 · 12-27 제출 → 13:13 Kindle Live(KDP ‘Your book is available in the Kindle Store!’ 메일) · ASIN B0HXXMT2GW · $9.99 · 70% 로열티(파일 16.96MB · 배송비 $2.54 → 예상 $5.22/부) · KDP Select 미가입 · DRM 미적용 · A+ Content 13:48 제출 → Approved / Published (2026.12.27 · ASIN status Published · Content ID e08aaa7a-bee1-45ed-8550-e8bb9588b0aa) · amazon.com/dp/B0HXXMT2GW · 상세페이지 A+ 블록은 미국 시간 12-27 자정(17:00 KST) 이후 노출 예정"},
-  {stage:"wait", title:"《미루와 빨간 사과》 (1권 영어–한국어)", fmt:"Paperback", id:"—", price:"$16.99", st:"🟣 등록 보류", ss:"준비 완료 · 12-20 보류", note:"12-20 결정: 볼로냐·런던 도서전 결과 확인 전까지 KDP 등록 보류 · 《미루 스토리타임》 1권 · Miru and the Red Apple · 5편 합본 66쪽 · 300dpi 전수 통과 + 풀블리드 표지 완료(12-16)"},
-  {stage:"wait", title:"《미루와 빨간 사과》 (1권 독일어–한국어)", fmt:"Paperback", id:"—", price:"€16.99", st:"🟣 등록 보류", ss:"준비 완료 · 12-20 보류", note:"12-20 결정: 볼로냐·런던 도서전 결과 확인 전까지 KDP 등록 보류 · 《미루 스토리타임》 1권 · Miru und der rote Apfel · 5편 합본 64쪽 · 300dpi 전수 통과 + 풀블리드 표지 완료(12-16)"},
-  {stage:"wait", title:"《아기 토끼와 놀아요》 (2권 영어–한국어)", fmt:"Paperback", id:"—", price:"$16.99", st:"🟣 등록 보류", ss:"준비 완료 · 12-20 보류", note:"12-20 결정: 볼로냐·런던 도서전 결과 확인 전까지 KDP 등록 보류 · 《미루 스토리타임》 2권 · Let’s Play with Little Bunny! · 5편 합본 62쪽 · 300dpi 전수 통과(최저 300.15dpi) + 풀블리드 표지 완료(12-16)"},
-  {stage:"wait", title:"《아기 토끼와 놀아요》 (2권 독일어–한국어)", fmt:"Paperback", id:"—", price:"€16.99", st:"🟣 등록 보류", ss:"준비 완료 · 12-20 보류", note:"12-20 결정: 볼로냐·런던 도서전 결과 확인 전까지 KDP 등록 보류 · 《미루 스토리타임》 2권 · Komm, kleines Häschen, wir spielen! · 5편 합본 62쪽 · 300dpi 전수 통과(최저 300.15dpi) + 풀블리드 표지 완료(12-16)"},
+  {stage:"wait", title:"《미루와 빨간 사과》 (1권 영어–한국어)", fmt:"Paperback", id:"—", price:"$16.99", st:"🟣 업로드 대기", ss:"12-24 보류 해제", note:"12-24 볼로냐·런던 미선정 발표로 보류 해제 · KDP 종이책 주 2권 한도 맞춰 순차 업로드 대기 · 《미루 스토리타임》 1권 · Miru and the Red Apple · 5편 합본 66쪽 · 300dpi 전수 통과 + 풀블리드 표지 완료(12-16)"},
+  {stage:"wait", title:"《미루와 빨간 사과》 (1권 독일어–한국어)", fmt:"Paperback", id:"—", price:"€16.99", st:"🟣 업로드 대기", ss:"12-24 보류 해제", note:"12-24 볼로냐·런던 미선정 발표로 보류 해제 · KDP 종이책 주 2권 한도 맞춰 순차 업로드 대기 · 《미루 스토리타임》 1권 · Miru und der rote Apfel · 5편 합본 64쪽 · 300dpi 전수 통과 + 풀블리드 표지 완료(12-16)"},
+  {stage:"wait", title:"《아기 토끼와 놀아요》 (2권 영어–한국어)", fmt:"Paperback", id:"—", price:"$16.99", st:"🟣 업로드 대기", ss:"12-24 보류 해제", note:"12-24 볼로냐·런던 미선정 발표로 보류 해제 · KDP 종이책 주 2권 한도 맞춰 순차 업로드 대기 · 《미루 스토리타임》 2권 · Let’s Play with Little Bunny! · 5편 합본 62쪽 · 300dpi 전수 통과(최저 300.15dpi) + 풀블리드 표지 완료(12-16)"},
+  {stage:"wait", title:"《아기 토끼와 놀아요》 (2권 독일어–한국어)", fmt:"Paperback", id:"—", price:"€16.99", st:"🟣 업로드 대기", ss:"12-24 보류 해제", note:"12-24 볼로냐·런던 미선정 발표로 보류 해제 · KDP 종이책 주 2권 한도 맞춰 순차 업로드 대기 · 《미루 스토리타임》 2권 · Komm, kleines Häschen, wir spielen! · 5편 합본 62쪽 · 300dpi 전수 통과(최저 300.15dpi) + 풀블리드 표지 완료(12-16)"},
   {stage:"making", title:"《코리안 슬랭툰 1권》 (영문·독문 오디오판)", fmt:"Kindle · Paperback", id:"—", price:"$4.99~6.99", st:"🟠 기획·준비", ss:"오디오 제작 예정", note:"〈정가 $4.99~$6.99 예정〉 지우와 민재의 한국어 슬랭툰 64편 1권(262쪽 최종본) · 국내 유페이퍼 전자책 제외 → 아마존 전용(영문·독문 + 한국어 슬랭 오디오) 확정(12-16) · 12-17 독일어 젊은 여성 목소리 비교 샘플 확인 후 오디오 제작 예정 · 샘플 1편(헐!) 한·영·한·독 mp3 완성(12-16)"},
   {stage:"making", title:"《코리안 슬랭툰 2권》 (영문·독문 오디오판)", fmt:"Kindle · Paperback", id:"—", price:"$4.99~6.99", st:"🟠 기획·준비", ss:"오디오 제작 예정", note:"〈정가 $4.99~$6.99 예정〉 지우와 민재의 한국어 슬랭툰 64편 2권(262쪽 최종본) · 국내 유페이퍼 전자책 제외 → 아마존 전용(영문·독문 + 한국어 슬랭 오디오) 확정(12-16) · 12-17 독일어 젊은 여성 목소리 비교 샘플 확인 후 2권 64편 오디오 제작부터 시작 예정"},
   {stage:"live", title:"Korean Slang 64 Vol.2", fmt:"Kindle", id:"B0HTKCSRYV", price:"$9.99", st:"🟢 Live", note:"12-13 출간(Live) · 시리즈 korean slang 64 2번 · amazon.com/dp/B0HTKCSRYV · 상품페이지 확인($9.99 · 12-13 발매)"},
@@ -908,7 +908,7 @@ function rowHTML(tab,r,n){
     return `<div class="row" role="row">
       <div class="c-title" role="cell" data-label="도서"><b>${no}${esc(r.title)}</b></div>
       <div class="c-store" role="cell" data-label="판본"><b>${esc(r.fmt)}</b></div>
-      <div class="c-isbn" role="cell" data-label="ASIN / ISBN">${esc(r.id)}</div>
+      <div class="c-isbn" role="cell" data-label="ASIN/ISBN">${esc(r.id)}</div>
       <div class="c-price" role="cell" data-label="정가">${esc(r.price)}${r.psub?`<span class="s">${esc(r.psub)}</span>`:""}</div>
       <div class="c-status" role="cell" data-label="상태"><span class="badge b-${r.stage}">${esc(r.st)}</span>${r.ss?`<span class="s">${esc(r.ss)}</span>`:""}</div>
       <div class="c-note" role="cell" data-label="비고">${esc(r.note)}</div>
